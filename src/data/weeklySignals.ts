@@ -15,6 +15,40 @@ export interface WeeklySignal {
 
 export const weeklySignals: WeeklySignal[] = [
   {
+    id: "week-50-2026",
+    week: "Week of December 7, 2026",
+    items: [
+      {
+        title: "It's Bad to Be a Tool",
+        source: "The Leverage (Evan Armstrong)",
+        url: "https://www.gettheleverage.com/p/its-bad-to-be-a-tool",
+        category: "SaaS & AI Agents",
+        takeaway: "Foundation model labs are in the 'hand' business while most SaaS companies are in the 'tool' business. With agents now driving 79% of token volume on OpenRouter (up from 19% a year ago) and blended token costs falling 84% in 11 months, models increasingly write code to solve tasks directly rather than clicking inside point-and-click software like Adobe."
+      },
+      {
+        title: "Which Marketing Skills Matter in 2027?",
+        source: "GrowthX",
+        url: "https://shorts.growthx.club/p/which-marketing-skills-matter-in",
+        category: "Growth & Marketing",
+        takeaway: "As generative AI fills feeds with polished filler and AI answers eat up Google search clicks, audiences are moving to high-trust community platforms like Reddit, YouTube, and LinkedIn. Standard copywriting and generic SEO how-tos are commoditized. The durable skills are strong points of view, original thesis design, and proprietary distribution."
+      },
+      {
+        title: "India AI Year in Review 2026",
+        source: "Activate Signal (Pratyush Choudhury)",
+        url: "https://activatesignal.substack.com/p/india-ai-year-in-review-2026",
+        category: "AI & India",
+        takeaway: "A grounded look at India's AI trajectory in 2026: while equity funding doubled to $1.6B across fewer, larger rounds, India still accounts for just 0.4% of global AI capital. Deconstructs the $250B in announced summit commitments vs. real deployed capacity, how IT services are shifting from headcount to AI leverage, and why India risks hosting data centers while global model labs capture the software margins."
+      },
+      {
+        title: "The AI Revolution in Biotech",
+        source: "Verdad Research (Anton Wintner, M.D.)",
+        url: "https://mailchi.mp/verdadcap/the-ai-revolution-in-biotech",
+        category: "Biotech & Investing",
+        takeaway: "While generalist funds and retail ETFs have rushed into AI drug discovery platforms, specialist biotech managers hold less than half their market-cap weight in AI-enabled biotechs. Predicting protein binding in silico is only the easy first step; it does not solve in vivo clinical trial failure rates, toxicity, or commercial viability. Real drug investing still happens one molecule at a time."
+      }
+    ]
+  },
+  {
     id: "week-46-2026",
     week: "Week of November 16, 2026",
     items: [
