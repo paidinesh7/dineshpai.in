@@ -5,323 +5,285 @@ interface StartupGrant {
   id: number;
   title: string;
   org: string;
-  type: string;
   amount: string;
   equity: string;
-  source: 'govt' | 'private';
   cycle: string;
   applicant: string;
   url: string;
   desc: string;
-  subnote: string;
+  howToApply: string;
   fields: string[];
-  highlight?: boolean;
 }
 
 const grantsData: StartupGrant[] = [
   {
     id: 1,
-    title: "Emergent Ventures India · Mercatus Center Grants",
+    title: "Emergent Ventures India",
     org: "Mercatus Center (George Mason University)",
-    type: "Fellowship & Moonshot Grant",
-    amount: "₹4 lakh to ₹42 lakh ($5K to $50K)",
-    equity: "0% Equity Grant",
-    highlight: true,
-    source: "private",
-    cycle: "Active · Rolling",
-    applicant: "Students, Hackers & Early Founders",
+    amount: "₹4L to ₹42L ($5K to $50K)",
+    equity: "0% Equity",
+    cycle: "Rolling Applications",
+    applicant: "Students, Hackers & Early Builders",
     url: "https://www.mercatus.org/emergent-ventures",
-    desc: "Low-bureaucracy, no-strings-attached grants curated by Shruti Rajagopalan and Tyler Cowen for ambitious Indian builders, student hackers, and researchers working on zero-to-one science, technology, AI, or hardware prototypes.",
-    subnote: "Simple written application with fast decisions, zero equity dilution, and access to the global Emergent Ventures cohort.",
+    desc: "No-strings-attached grants curated by Shruti Rajagopalan and Tyler Cowen for ambitious Indian builders, student hackers, and researchers working on zero-to-one science, AI, software, or hardware prototypes.",
+    howToApply: "Apply directly via a short written proposal on the Mercatus portal. Individuals can apply before registering a company.",
     fields: ["student", "deeptech", "software", "climate", "health"]
   },
   {
     id: 2,
-    title: "gradCapital · Atomic Fellowship & Feather Grants",
+    title: "gradCapital Atomic Fellowship",
     org: "gradCapital",
-    type: "Student Science & Engineering Grant",
-    amount: "Up to ₹4.2 lakh ($5,000) / ₹15K Feather",
-    equity: "0% Equity Grant",
-    highlight: true,
-    source: "private",
-    cycle: "Active · Rolling / Cohort",
+    amount: "~₹4.2L ($5,000 Grant)",
+    equity: "0% Equity",
+    cycle: "Rolling / Cohort",
     applicant: "College Students & Recent Grads",
     url: "https://www.gradcapital.in/",
-    desc: "Provides $5,000 no-strings-attached Atomic Fellowships (and ₹15,000 Feather micro-grants) to Indian college students building ambitious hardware, robotics, synthetic biology, physics, aerospace, or engineering projects.",
-    subnote: "Projects that graduate into commercial startups also get a direct pathway to gradCapital's $40,000 (~₹35 lakh) student venture cohort.",
+    desc: "Provides $5,000 no-strings-attached Atomic Fellowships (and ₹15,000 Feather micro-grants) to college students building hardware, robotics, synthetic biology, physics, aerospace, or engineering projects.",
+    howToApply: "Open to undergraduate, postgraduate, and PhD students across India. Projects that commercialize can also access gradCapital's $40K student seed cohort.",
     fields: ["student", "deeptech", "health", "climate", "software"]
   },
   {
     id: 3,
-    title: "NIDHI-PRAYAS 2.0 (Promoting and Accelerating Young and Aspiring Innovators)",
-    org: "DST (Govt of India)",
-    type: "Hardware & Deeptech Prototype Grant",
-    amount: "Up to ₹20 lakh (₹40L for Advance Deeptech)",
-    equity: "0% Equity Grant",
-    source: "govt",
-    cycle: "Active · Via IIT/IIM TBIs",
-    applicant: "Students, Individuals & Early Startups",
-    url: "https://nidhi.dst.gov.in/",
-    desc: "Provides up to ₹20 lakh at regular PRAYAS Centres and up to ₹40 lakh at Advance PRAYAS Centres (APC) plus fabrication lab access to turn an idea into a working physical prototype within 12 to 18 months.",
-    subnote: "Can be applied for before incorporating a company via PRAYAS hubs (SINE IIT Bombay, IIT Madras, IKP Eden, Venture Center).",
+    title: "DST NIDHI-PRAYAS 2.0",
+    org: "Dept of Science & Technology (DST)",
+    amount: "Up to ₹20L (₹40L DeepTech)",
+    equity: "0% Equity",
+    cycle: "Open via IIT/IIM TBIs",
+    applicant: "Students, Individuals & Startups",
+    url: "https://nidhi-prayas.org/",
+    desc: "Provides up to ₹20 lakh at regular PRAYAS Centres and up to ₹40 lakh at Advance PRAYAS Centres (APC) plus fabrication lab access to turn an idea into a working physical hardware prototype within 18 months.",
+    howToApply: "Individuals can apply before incorporating a company through designated PRAYAS hubs (SINE IIT Bombay, IIT Madras, IKP Eden, Venture Center).",
     fields: ["deeptech", "climate", "health", "student"]
   },
   {
     id: 4,
-    title: "Biotechnology Ignition Grant (BIG) Scheme",
+    title: "Biotechnology Ignition Grant (BIG)",
     org: "BIRAC (Dept of Biotechnology)",
-    type: "Innovation / Startup Grant",
-    amount: "Up to ₹50 lakh",
-    equity: "0% Equity Grant",
-    source: "govt",
-    cycle: "Active · Biannual (Jan & Jul)",
+    amount: "Up to ₹50 Lakh",
+    equity: "0% Equity",
+    cycle: "Biannual (Jan & Jul)",
     applicant: "Startups & Individual Scientists",
-    url: "https://indiagrants.org/grants/?institution=birac&type=innovation_startup",
-    desc: "India's premier scientific proof-of-concept grant supporting biotech, medtech, diagnostics, industrial bio, synthetic biology, and agri-biotech innovators over an 18-month validation window.",
-    subnote: "Indexed on indiagrants.org · Disbursed via BIRAC partner bio-incubators (C-CAMP, IKP, Venture Center, SIIC IIT Kanpur).",
+    url: "https://birac.nic.in/big.php",
+    desc: "India's premier scientific proof-of-concept grant supporting biotech, medical devices, diagnostics, industrial bio, synthetic biology, and agri-biotech innovators over an 18-month validation window.",
+    howToApply: "Calls open twice a year on the BIRAC portal in partnership with bio-incubators (C-CAMP, IKP Knowledge Park, Venture Center, SIIC IIT Kanpur).",
     fields: ["health", "climate", "deeptech"]
   },
   {
     id: 5,
     title: "Startup India Seed Fund Scheme (SISFS)",
     org: "DPIIT (Govt of India)",
-    type: "PoC Grant & Market Entry",
-    amount: "Up to ₹20 lakh Grant + ₹50L Conv.",
-    equity: "0% Equity on ₹20L PoC Grant",
-    source: "govt",
-    cycle: "Active · Rolling Year-Round",
-    applicant: "DPIIT Startups (<2 yrs old)",
+    amount: "Up to ₹20L Grant (+ ₹50L Conv.)",
+    equity: "0% Equity on ₹20L Grant",
+    cycle: "Rolling Year-Round",
+    applicant: "DPIIT Startups (<2 Yrs Old)",
     url: "https://seedfund.startupindia.gov.in/",
-    desc: "Provides up to ₹20 lakh as a non-dilutive grant for proof-of-concept, prototype development, and product trials, plus up to ₹50 lakh via convertible debentures for market launch.",
-    subnote: "Single central application portal lets you apply to 3 approved incubators simultaneously.",
+    desc: "Provides up to ₹20 lakh as a non-dilutive grant for proof-of-concept, prototype development, and product trials, plus up to ₹50 lakh via convertible debentures for market entry and commercialization.",
+    howToApply: "Single central online application on the Startup India Seed Fund portal lets you apply to 3 approved incubators simultaneously.",
     fields: ["deeptech", "climate", "health", "software", "student"]
   },
   {
     id: 6,
-    title: "Promoting Innovations in Individuals, Start-ups and MSMEs (PRISM)",
+    title: "DSIR PRISM Grant (Phase I & II)",
     org: "DSIR (Ministry of Science & Tech)",
-    type: "Innovation / Startup Grant",
-    amount: "₹2 lakh to ₹50 lakh",
-    equity: "0% Equity Grant",
-    source: "govt",
-    cycle: "Active · Rolling",
-    applicant: "Individuals, Students & Startups",
-    url: "https://indiagrants.org/grants/dsir/453/promoting-innovations-in-individuals-start-ups-and-msmes-prism/",
-    desc: "Supports individual innovators, students, and early startups to build functional prototypes in green technology, clean energy, water, affordable healthcare, and industrial automation.",
-    subnote: "Indexed on indiagrants.org · Phase I (up to ₹20L) for proof-of-concept and Phase II (up to ₹50L) for pre-commercialization.",
+    amount: "₹2L to ₹50 Lakh",
+    equity: "0% Equity",
+    cycle: "Rolling Applications",
+    applicant: "Individuals, Students & Innovators",
+    url: "https://www.dsir.gov.in/promoting-innovations-individuals-start-ups-and-msmes-prism",
+    desc: "Promoting Innovations in Individuals, Start-ups and MSMEs (PRISM) funds functional prototypes in green technology, clean energy, water, affordable healthcare, and industrial automation.",
+    howToApply: "Individual citizens and students can apply through DSIR's network of TePP Outreach cum Cluster Innovation Centres (TOCICs) across India.",
     fields: ["deeptech", "climate", "health", "student"]
   },
   {
     id: 7,
-    title: "Innovations for Defence Excellence (iDEX · SPARK & ADITI)",
-    org: "DIO / IIMA Ventures (CIIE)",
-    type: "Defence & Aerospace Prototype Grant",
-    amount: "Up to ₹1.5 Cr (SPARK) / ₹10 Cr (ADITI)",
-    equity: "0% Equity Prototype Grant",
-    source: "govt",
-    cycle: "Active · DISC / Open Calls",
-    applicant: "Startups, MSMEs & Innovators",
-    url: "https://indiagrants.org/grants/ciie/490/innovations-for-defence-excellence-idex/",
+    title: "iDEX SPARK & ADITI Grants",
+    org: "Defence Innovation Organisation (DIO)",
+    amount: "Up to ₹1.5 Cr (SPARK) / ₹10 Cr",
+    equity: "0% Equity Matching Grant",
+    cycle: "Open DISC Calls",
+    applicant: "Deeptech Startups & MSMEs",
+    url: "https://idex.gov.in/",
     desc: "Product development grants for startups building indigenized prototypes in drones, aerospace, quantum, AI computer vision, autonomous robotics, semiconductors, and rugged electronics.",
-    subnote: "Indexed on indiagrants.org · Includes direct testing and procurement pathway with the Indian Armed Forces and Defence PSUs.",
+    howToApply: "Apply to Defence India Startup Challenges (DISC) and Open Challenges on idex.gov.in; winners also gain direct trial and procurement access with the Armed Forces.",
     fields: ["deeptech", "software"]
   },
   {
     id: 8,
     title: "MeitY GENESIS (EiR 3.0 & Pilot Grants)",
     org: "Ministry of Electronics & IT (MeitY)",
-    type: "MVP & Pilot Validation Grant",
-    amount: "Up to ₹10 lakh Grant (+ ₹50L Matching)",
-    equity: "0% Equity on ₹10L Pilot Grant",
-    source: "govt",
-    cycle: "Active · Rolling Incubator Cohorts",
+    amount: "Up to ₹10L Pilot Grant",
+    equity: "0% Equity on Pilot Grant",
+    cycle: "Rolling Incubator Cohorts",
     applicant: "Students & Tier-2/3 Tech Startups",
-    url: "https://meitystartuphub.in/",
+    url: "https://msh.meity.gov.in/",
     desc: "Gen-Next Support for Innovative Startups (GENESIS) provides up to ₹10 lakh in non-equity grants for students and early founders to convert ideas into MVPs and run early customer pilots.",
-    subnote: "Active across partner incubators (AIC-ISB, Amrita TBI, IIT Patna, IIITs) with special focus on builders outside metro hubs.",
+    howToApply: "Tracked on the MeitY Startup Hub (msh.meity.gov.in) and disbursed via partner incubators (AIC-ISB, Amrita TBI, IIT Patna, IIITs).",
     fields: ["software", "deeptech", "student"]
   },
   {
     id: 9,
-    title: "MeitY TIDE 2.0 (Technology Incubation and Development of Entrepreneurs)",
+    title: "MeitY TIDE 2.0 Prototype Grants",
     org: "Ministry of Electronics & IT (MeitY)",
-    type: "EiR Fellowship & Prototype Grant",
-    amount: "₹4 lakh (EiR) to ₹7 lakh (PoC Grant)",
-    equity: "0% Equity on Fellowship/PoC",
-    source: "govt",
-    cycle: "Active · 51 Nodal Incubators",
+    amount: "₹4L (EiR) to ₹7L PoC Grant",
+    equity: "0% Equity",
+    cycle: "Open at 51 Nodal Hubs",
     applicant: "Students & Early Tech Startups",
-    url: "https://meitystartuphub.in/",
-    desc: "Supports student and early-stage builders validating prototypes in IoT, AI/ML, semiconductor design, robotics, cybersecurity, and digital health.",
-    subnote: "Administered across 51 IIIT, IIT, and NIT incubation centres across India.",
+    url: "https://msh.meity.gov.in/",
+    desc: "Supports student and early-stage builders validating hardware and software prototypes in IoT, AI/ML, semiconductor design, robotics, cybersecurity, and digital health.",
+    howToApply: "Administered across 51 IIT, IIIT, and NIT TIDE 2.0 incubation centres listed on the MeitY Startup Hub portal.",
     fields: ["deeptech", "software", "health", "student"]
   },
   {
     id: 10,
-    title: "IndiaAI Mission · Startup Innovation Grants & GPU Compute Subsidy",
+    title: "IndiaAI Mission Innovation Grants & GPU Subsidy",
     org: "IndiaAI (MeitY, Govt of India)",
-    type: "AI Model, Application & Compute Grant",
-    amount: "₹20 lakh to ₹2 crore+ (+ GPU Subsidy)",
-    equity: "Non-Dilutive Grant & Compute Credits",
-    source: "govt",
-    cycle: "Active · Rolling EoIs & Challenges",
-    applicant: "AI Researchers & Startups",
+    amount: "₹20L to ₹2 Cr+ (+ GPU Subsidy)",
+    equity: "Non-Dilutive Grant & Credits",
+    cycle: "Rolling EoIs & Challenges",
+    applicant: "AI Startups & Research Teams",
     url: "https://indiaai.gov.in/",
-    desc: "Funds Indian startups and student/research teams building indigenous foundational models, voice/vernacular AI, healthcare/agri AI applications, and provides up to 40%+ subsidized GPU compute.",
-    subnote: "Backed by the ₹10,372 Cr IndiaAI Mission (~₹1,942 Cr dedicated to startup financing and application challenges).",
+    desc: "Funds Indian startups and research teams building indigenous foundational models, voice/vernacular AI, and healthcare/agri AI applications, alongside 40%+ subsidized GPU compute access.",
+    howToApply: "Application challenges and GPU compute subsidy portals are published directly on indiaai.gov.in.",
     fields: ["software", "deeptech", "health", "climate", "student"]
   },
   {
     id: 11,
-    title: "Telecom Technology Development Fund (TTDF · Digital Bharat Nidhi)",
+    title: "Telecom Technology Development Fund (TTDF)",
     org: "Dept of Telecommunications (DoT)",
-    type: "Deep Telecom & Hardware R&D Grant",
-    amount: "₹50 lakh to ₹5 crore+",
+    amount: "₹50L to ₹5 Crore+",
     equity: "0% Equity R&D Grant",
-    source: "govt",
-    cycle: "Active · Rolling Proposals",
-    applicant: "Startups, MSMEs & Academic Spinouts",
+    cycle: "Rolling Proposals",
+    applicant: "Startups, MSMEs & Academia",
     url: "https://ttdf.usof.gov.in/",
-    desc: "Provides milestone-based non-dilutive grants to domestic startups and R&D teams building 5G/6G hardware, O-RAN, optical communication, satellite/NTN, photonics, and telecom chipsets.",
-    subnote: "Over 130 indigenous hardware and telecom R&D projects funded to date.",
+    desc: "Milestone-based non-dilutive R&D grants for domestic startups building 5G/6G hardware, O-RAN, optical communication, satellite/NTN systems, photonics, and telecom silicon.",
+    howToApply: "Submit proposals directly on the official Digital Bharat Nidhi / TTDF portal (ttdf.usof.gov.in).",
     fields: ["deeptech", "software"]
   },
   {
     id: 12,
-    title: "Bharat ClimateTech Initiative",
+    title: "Bharat ClimateTech & Net-Zero Grants",
     org: "IIMA Ventures (CIIE)",
-    type: "Innovation / Startup Grant",
-    amount: "Up to ₹40 lakh",
+    amount: "Up to ₹40 Lakh",
     equity: "Catalytic Climate Support",
-    source: "private",
-    cycle: "Active · Cohort Calls",
+    cycle: "Cohort Calls",
     applicant: "Early-Stage Climate Startups",
-    url: "https://indiagrants.org/grants/ciie/488/bharat-climatetech-initiative/",
+    url: "https://iimaventures.com/",
     desc: "Supports early-stage Indian startups developing scalable climate-tech, energy transition, battery storage, circular economy, and industrial decarbonization technologies.",
-    subnote: "Indexed on indiagrants.org · Pairs prototype capital with lab validation and corporate pilot access.",
+    howToApply: "Pairs prototype grant funding with lab validation and corporate pilot access through IIMA Ventures.",
     fields: ["climate", "deeptech"]
   },
   {
     id: 13,
-    title: "Aerospace & Defence Acceleration Fund",
+    title: "Aerospace & Defence Acceleration Grant",
     org: "IIMA Ventures (CIIE)",
-    type: "Innovation / Startup Grant",
-    amount: "Up to ₹3.68 crore ($400K)",
+    amount: "Up to ₹3.68 Cr ($400K)",
     equity: "Pre-Seed / Acceleration",
-    source: "private",
-    cycle: "Active · Rolling / Cohort",
+    cycle: "Rolling / Cohort",
     applicant: "Early Deeptech Startups",
-    url: "https://indiagrants.org/grants/ciie/487/aerospace-defence-acceleration-fund/",
-    desc: "Supports early-stage deeptech startups building TRL 3-to-7 hardware in aerospace, space-tech, autonomous systems, advanced materials, and dual-use defence.",
-    subnote: "Indexed on indiagrants.org · Includes defence testing and technical mentorship.",
+    url: "https://iimaventures.com/",
+    desc: "Backs early-stage deeptech startups building TRL 3-to-7 hardware in aerospace, space-tech, autonomous systems, advanced materials, and dual-use defence.",
+    howToApply: "Includes technical mentorship, lab testing, and defence ecosystem access via IIMA Ventures.",
     fields: ["deeptech"]
   },
   {
     id: 14,
-    title: "Small Business Innovation Research Initiative (SBIRI)",
+    title: "BIRAC SBIRI Validation Grant",
     org: "BIRAC (Dept of Biotechnology)",
-    type: "Innovation / Startup Grant",
-    amount: "Up to ₹50 lakh to ₹1 crore+",
+    amount: "₹50L to ₹1 Crore+",
     equity: "0% Equity Validation Grant",
-    source: "govt",
-    cycle: "Active · 3 Calls / Year",
+    cycle: "3 Calls / Year",
     applicant: "Biotech & Medtech Startups",
-    url: "https://indiagrants.org/grants/?institution=birac",
-    desc: "Supports high-risk pre-commercial R&D, clinical validation, and early-stage scaling for Indian biotech, medical devices, diagnostics, and bio-industrial companies.",
-    subnote: "Indexed on indiagrants.org · Ideal follow-on validation grant after initial proof-of-concept.",
+    url: "https://birac.nic.in/desc_new.php?id=89",
+    desc: "Small Business Innovation Research Initiative (SBIRI) supports high-risk pre-commercial R&D, clinical validation, and early-stage scaling for Indian biotech, medical device, and diagnostic companies.",
+    howToApply: "Ideal follow-on validation grant after initial proof-of-concept; applications open three times a year on birac.nic.in.",
     fields: ["health", "climate", "deeptech"]
   },
   {
     id: 15,
-    title: "Nexa Lighthouse & Interconnect Innovation Catalyst",
-    org: "India Health Fund (IHF) & BFI",
-    type: "Innovation / Startup Grant",
-    amount: "₹30 lakh to ₹2 crore+",
-    equity: "0% Equity Catalytic Grant",
-    source: "private",
-    cycle: "Active · Periodic RFPs",
-    applicant: "Medtech, Bio & Climate-Health Startups",
-    url: "https://indiagrants.org/grants/indiahealthfund/1311/nexa-lighthouse-climate-x-health-innovation-asia-and-the-pacific/",
-    desc: "Funds translational health innovations, point-of-care diagnostics, infectious disease tools, and climate-resilient public health technologies across India.",
-    subnote: "Indexed on indiagrants.org · Backed by Tata Trusts / Global Fund (IHF) and Blockchain For Impact (BFI).",
+    title: "India Health Fund (IHF) Catalytic Grants",
+    org: "India Health Fund (Tata Trusts & Global Fund)",
+    amount: "₹30L to ₹2 Crore+",
+    equity: "0% Equity Grant",
+    cycle: "Periodic RFP Calls",
+    applicant: "Medtech, Diagnostics & Climate-Health",
+    url: "https://www.indiahealthfund.org/",
+    desc: "Funds translational health innovations, point-of-care diagnostics, infectious disease surveillance tools, and climate-resilient public health technologies across India.",
+    howToApply: "Connects startups and researchers with clinical validation and public health deployment networks via indiahealthfund.org.",
     fields: ["health", "climate", "deeptech"]
   },
   {
     id: 16,
-    title: "HDFC Bank Parivartan Startup Grants",
-    org: "HDFC Bank Parivartan (via Partner TBIs)",
-    type: "Incubator-Led Impact & Tech Grant",
-    amount: "₹10 lakh to ₹25 lakh+",
-    equity: "0% Equity CSR Grant",
-    source: "private",
-    cycle: "Active · Annual Incubator Cohorts",
-    applicant: "Early-Stage Impact & Deeptech Startups",
-    url: "https://www.hdfcbank.com/personal/about-us/corporate-social-responsibility",
-    desc: "Disburses ~₹20 Cr annually in non-dilutive grants through 20+ premier incubators (IIT Madras, SINE, IIMCIP, C-CAMP, Villgro) for startups in climate, agri, healthcare, AI for social good, and financial inclusion.",
-    subnote: "Apply directly through participating IIT/IIM partner incubator open calls.",
-    fields: ["climate", "health", "software", "deeptech"]
-  },
-  {
-    id: 17,
-    title: "RKVY-RAFTAAR (Agri-Business Incubation Grant)",
+    title: "RKVY-RAFTAAR Agri-Startup Grant",
     org: "Ministry of Agriculture (Govt of India)",
-    type: "Idea & Seed Stage Grant",
     amount: "Up to ₹5L (Idea) / ₹25L (Seed)",
     equity: "0% Equity Grant",
-    source: "govt",
-    cycle: "Active · Via 29 R-ABI Incubators",
+    cycle: "Via 29 R-ABI Incubators",
     applicant: "Students & Agri-Tech Startups",
-    url: "https://rkvy.nic.in/",
-    desc: "Provides non-dilutive grants up to ₹5 lakh at idea/pre-seed stage and up to ₹25 lakh at seed stage for agri-tech, precision farming, farm robotics, cold-chain, and rural supply-chain startups.",
-    subnote: "Disbursed through 29 agricultural universities and incubators (IARI Pusa Krishi, MANAGE, ICRISAT).",
+    url: "https://rkvy.da.gov.in/",
+    desc: "Provides non-dilutive grants up to ₹5 lakh at the idea/pre-seed stage and up to ₹25 lakh at the seed stage for agri-tech, precision farming, farm robotics, cold-chain, and rural supply-chain startups.",
+    howToApply: "Disbursed after an 8-week orientation through 29 RKVY Agri-Business Incubators (IARI Pusa Krishi, MANAGE Hyderabad, ICRISAT).",
     fields: ["climate", "deeptech", "student"]
   },
   {
-    id: 18,
-    title: "ACT Grants (Climate, Public Health & Education)",
+    id: 17,
+    title: "ACT Grants (Climate, Health & Education)",
     org: "Action COVID-19 Team (ACT)",
-    type: "Catalytic Venture Philanthropy",
-    amount: "₹10 lakh to ₹1 crore",
+    amount: "₹10L to ₹1 Crore",
     equity: "0% Equity Grant",
-    source: "private",
-    cycle: "Active · Rolling",
+    cycle: "Rolling Applications",
     applicant: "Impact Startups & Non-Profits",
     url: "https://actgrants.in/",
-    desc: "Provides catalytic non-dilutive grants and field-pilot introductions to startups validating scalable tech solutions in Climate Action, Public Health, Education, and Women's Livelihoods.",
-    subnote: "Backed by India's startup and VC community to fund early proof-of-impact pilots.",
+    desc: "Catalytic venture philanthropy grants and field-pilot introductions for startups validating scalable tech solutions in Climate Action, Public Health, Education, and Women's Livelihoods.",
+    howToApply: "Pitch directly via actgrants.in across their 4 dedicated vertical tracks (ACT For Environment, Health, Education, Women).",
     fields: ["climate", "health", "software"]
   },
   {
-    id: 19,
-    title: "Karnataka ELEVATE (Idea2PoC Grant) & TANSEED / KSUM Grants",
-    org: "Startup Karnataka, StartupTN & KSUM",
-    type: "State Product Validation Grants",
-    amount: "Up to ₹50 lakh (ELEVATE) / ₹15L (TANSEED)",
+    id: 18,
+    title: "Karnataka ELEVATE (Idea2PoC Grant)",
+    org: "Dept of Electronics, IT & Bt (Govt of Karnataka)",
+    amount: "Up to ₹50 Lakh",
     equity: "0% Equity State Grant",
-    source: "govt",
-    cycle: "Active · Annual Cohorts",
-    applicant: "Early Product Startups & Students",
-    url: "https://missionstartupkarnataka.org/",
-    desc: "Flagship state-level prototype and productization grants providing up to ₹50 lakh in Karnataka (ELEVATE), up to ₹15 lakh in Tamil Nadu (TANSEED), and up to ₹12 lakh in Kerala (KSUM).",
-    subnote: "Includes dedicated student innovation tracks and government pilot procurement pathways.",
+    cycle: "Annual Cohorts",
+    applicant: "Karnataka-Registered Startups",
+    url: "https://eitbt.karnataka.gov.in/",
+    desc: "One of India's largest pure non-dilutive state startup schemes, providing up to ₹50 lakh in one-time grant funding for early-stage tech, biotech, EV, clean-energy, and rural-impact startups.",
+    howToApply: "Includes ELEVATE Unnati and student tracks administered by the Department of Electronics, IT, Bt and S&T, Karnataka.",
     fields: ["deeptech", "climate", "health", "software", "student"]
   },
   {
+    id: 19,
+    title: "TANSEED (Tamil Nadu) & KSUM (Kerala) Grants",
+    org: "StartupTN & Kerala Startup Mission",
+    amount: "₹10L to ₹15 Lakh",
+    equity: "Prototype & Seed Support",
+    cycle: "Multiple Cohorts / Year",
+    applicant: "Early Product Startups & Students",
+    url: "https://startuptn.in/",
+    desc: "Provides ₹10 lakh to ₹15 lakh in Tamil Nadu (TANSEED, with ₹15L for green-tech and women-led startups) and up to ₹12 lakh in Kerala (KSUM Productization Grant) to validate early products.",
+    howToApply: "Apply via startuptn.in (Tamil Nadu) or startupmission.kerala.gov.in (Kerala, which also offers ₹2L student innovation grants).",
+    fields: ["deeptech", "climate", "software", "student"]
+  },
+  {
     id: 20,
-    title: "NIDHI-EIR (Entrepreneur-in-Residence Fellowship)",
-    org: "DST (Govt of India)",
-    type: "Founder Sustenance Fellowship",
-    amount: "Up to ₹3.6 lakh / year (₹30K/mo)",
+    title: "DST NIDHI-EIR Founder Fellowship",
+    org: "Dept of Science & Technology (DST)",
+    amount: "Up to ₹3.6L / Yr (₹30K/mo)",
     equity: "0% Equity Fellowship",
-    source: "govt",
-    cycle: "Active · Open via DST Incubators",
+    cycle: "Open via DST Incubators",
     applicant: "Students & First-Time Founders",
-    url: "https://nidhi-eir.in/",
+    url: "https://www.nidhi-eir.in/",
     desc: "Provides a monthly living stipend of up to ₹30,000 for 12 months plus incubator lab access so graduating students and technical founders can validate a startup idea without taking a corporate job.",
-    subnote: "Can be combined with NIDHI-PRAYAS prototype grants at participating IIT/IIM incubators.",
+    howToApply: "Can be combined with NIDHI-PRAYAS prototype grants at participating DST Technology Business Incubators (nidhi-eir.in).",
     fields: ["student", "deeptech", "software", "health", "climate"]
   }
 ];
+
+const totalGrants = grantsData.length;
+const studentCount = grantsData.filter(g => g.fields.includes('student')).length;
+const deeptechCount = grantsData.filter(g => g.fields.includes('deeptech')).length;
+const climateCount = grantsData.filter(g => g.fields.includes('climate')).length;
+const healthCount = grantsData.filter(g => g.fields.includes('health')).length;
+const softwareCount = grantsData.filter(g => g.fields.includes('software')).length;
 
 const faqs = [
   {
@@ -385,320 +347,211 @@ const structuredData = {
 ---
 
 <BaseLayout
-  title="20 Active Startup Grants in India (0% Equity Prototype & Early-Stage Funding)"
+  title="Startup Grants in India · 20 Active Non-Dilutive Programs (0% Equity)"
   description="A verified directory of 20 active non-dilutive startup grants and fellowships in India (Mercatus Emergent Ventures, gradCapital Atomic Fellowship, NIDHI-PRAYAS 2.0, BIRAC BIG, SISFS, iDEX, and MeitY GENESIS) to prove your product before raising VC."
 >
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-  <div class="space-y-8 py-2 font-serif">
-    <!-- PAGE HEADER -->
+  <div class="space-y-10 py-2 font-serif">
+
+    <!-- TITLE & OVERVIEW -->
     <header class="space-y-3 max-w-3xl">
-      <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
-        <span class="font-bold text-brand-light dark:text-brand-dark">Non-Dilutive Capital Directory</span>
-        <span class="text-stone-300 dark:text-stone-700">&middot;</span>
-        <span>20 Active Grants</span>
-        <span class="text-stone-300 dark:text-stone-700">&middot;</span>
-        <span>0% Equity Prototype Funding</span>
-      </div>
-
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-100 leading-tight">
-        20 Active Grants for Indian Startups to Prove Their Product
+        Startup Grants in India
       </h1>
-
-      <p class="text-stone-700 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
-        If you are a student, researcher, or early-stage founder building a prototype, non-dilutive grants are often the smartest way to validate your product before raising venture capital. Equity is the most expensive thing you will ever give away at the idea stage. This directory tracks 20 active Indian and global grant programs (curated alongside open data from <a href="https://indiagrants.org/grants/?type=innovation_startup" target="_blank" rel="noopener noreferrer" class="text-brand-light dark:text-brand-dark underline underline-offset-2">indiagrants.org</a>) that fund zero-to-one prototypes without taking your cap table.
+      <p class="text-stone-700 dark:text-stone-300 text-base leading-relaxed">
+        If you are a student, researcher, or early-stage founder building a prototype, non-dilutive grants are often the best way to validate your product before raising venture capital. Equity is the most expensive asset you give away at the idea stage. Below are 20 active Indian and global grant programs (curated alongside open data from <a href="https://indiagrants.org/" target="_blank" rel="noopener noreferrer" class="text-brand-light dark:text-brand-dark font-bold hover:underline">indiagrants.org</a>) that fund zero-to-one prototypes with zero equity dilution.
       </p>
     </header>
 
-    <!-- SUMMARY STATS STRIP -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="editorial-card p-3 sm:p-4">
-        <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-          Active Programs
-        </div>
-        <div class="font-mono text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100 mt-1">
-          20 Grants
-        </div>
-        <div class="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
-          13 Govt &middot; 7 Private/Fellowships
-        </div>
+    <!-- FILTER BAR & 2-COLUMN EDITORIAL DIRECTORY (MATCHING PORTFOLIO.ASTRO) -->
+    <section class="space-y-6">
+      <div class="section-rule">
+        <h2 class="section-heading">Active Grants Directory (0% Equity)</h2>
+        <span id="filtered-count" class="section-meta">
+          Showing {totalGrants} of {totalGrants} grants
+        </span>
       </div>
 
-      <div class="editorial-card p-3 sm:p-4">
-        <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-          Student / Pre-Incubated
+      <!-- COMPACT INLINE CONTROLS -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
+        <div class="flex flex-wrap gap-2">
+          <button class="sector-btn mono-pill mono-pill-active cursor-pointer" data-sector="all">
+            All ({totalGrants})
+          </button>
+          <button class="sector-btn mono-pill cursor-pointer hover:border-stone-500" data-sector="student">
+            Student / Individual ({studentCount})
+          </button>
+          <button class="sector-btn mono-pill cursor-pointer hover:border-stone-500" data-sector="deeptech">
+            Deeptech &amp; Hardware ({deeptechCount})
+          </button>
+          <button class="sector-btn mono-pill cursor-pointer hover:border-stone-500" data-sector="climate">
+            Climate &amp; Agri ({climateCount})
+          </button>
+          <button class="sector-btn mono-pill cursor-pointer hover:border-stone-500" data-sector="health">
+            Biotech &amp; Health ({healthCount})
+          </button>
+          <button class="sector-btn mono-pill cursor-pointer hover:border-stone-500" data-sector="software">
+            AI, Telecom &amp; Software ({softwareCount})
+          </button>
         </div>
-        <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-700 dark:text-emerald-400 mt-1">
-          10 Open
-        </div>
-        <div class="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
-          Apply before incorporation
-        </div>
-      </div>
 
-      <div class="editorial-card p-3 sm:p-4">
-        <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-          Typical PoC Ticket
-        </div>
-        <div class="font-mono text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100 mt-1">
-          ₹4L to ₹50L
-        </div>
-        <div class="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
-          Up to ₹1.5 Cr+ for Defence/R&amp;D
-        </div>
-      </div>
-
-      <div class="editorial-card p-3 sm:p-4">
-        <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-          Equity Dilution
-        </div>
-        <div class="font-mono text-xl sm:text-2xl font-bold text-brand-light dark:text-brand-dark mt-1">
-          0% Equity
-        </div>
-        <div class="text-[11px] text-stone-600 dark:text-stone-400 mt-0.5">
-          Non-dilutive prototype capital
-        </div>
-      </div>
-    </div>
-
-    <!-- 2-COLUMN INDIAGRANTS.ORG STYLE LAYOUT -->
-    <div class="grid grid-cols-1 md:grid-cols-[235px_minmax(0,1fr)] gap-6 items-start">
-      <!-- LEFT SIDEBAR: SEARCH & FACETS -->
-      <aside class="editorial-card p-4 space-y-5 md:sticky md:top-24 font-sans" aria-label="Grant filters">
-        <div class="space-y-1.5 pb-4 border-b border-stone-200 dark:border-stone-800">
-          <label for="grant-search" class="block font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            Search Directory
-          </label>
+        <div class="w-full md:w-64 shrink-0">
           <input
+            type="text"
             id="grant-search"
-            type="search"
-            placeholder="Grant, institution, sector..."
-            class="w-full px-2.5 py-2 rounded-[4px] border border-stone-300 dark:border-stone-700 bg-[#f7f5f0] dark:bg-[#121210] text-stone-900 dark:text-stone-100 text-base sm:text-xs focus:outline-none focus:border-stone-900 dark:focus:border-stone-300"
+            placeholder="Filter by grant or institution..."
+            aria-label="Filter grants by name, institution, or topic"
+            class="w-full px-3 py-1.5 rounded border border-stone-300 dark:border-stone-700 bg-white/80 dark:bg-stone-900/70 font-mono text-base sm:text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-brand-light dark:focus:border-brand-dark"
           />
         </div>
+      </div>
 
-        <div class="space-y-1.5 pb-4 border-b border-stone-200 dark:border-stone-800">
-          <span class="block font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            Field / Sector
-          </span>
-          <div class="flex flex-col gap-1" id="sector-facets">
-            <button type="button" data-field="all" class="facet-item active flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs font-medium bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 cursor-pointer">
-              <span>All active grants</span>
-              <span class="font-mono text-[11px] opacity-80">20</span>
-            </button>
-            <button type="button" data-field="student" class="facet-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>Students &amp; Individuals</span>
-              <span class="font-mono text-[11px] text-stone-500">10</span>
-            </button>
-            <button type="button" data-field="deeptech" class="facet-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>Deeptech &amp; Hardware</span>
-              <span class="font-mono text-[11px] text-stone-500">15</span>
-            </button>
-            <button type="button" data-field="climate" class="facet-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>Climate, Energy &amp; Agri</span>
-              <span class="font-mono text-[11px] text-stone-500">12</span>
-            </button>
-            <button type="button" data-field="health" class="facet-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>Biotech, Health &amp; Medtech</span>
-              <span class="font-mono text-[11px] text-stone-500">11</span>
-            </button>
-            <button type="button" data-field="software" class="facet-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>AI, Telecom &amp; Software</span>
-              <span class="font-mono text-[11px] text-stone-500">10</span>
-            </button>
-          </div>
-        </div>
+      <!-- 2-COLUMN EDITORIAL CARDS GRID -->
+      <div id="grants-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {grantsData.map((g) => {
+          const searchCorpus = `${g.title} ${g.org} ${g.amount} ${g.applicant} ${g.desc} ${g.howToApply}`.toLowerCase();
 
-        <div class="space-y-1.5">
-          <span class="block font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            Grant Provider
-          </span>
-          <div class="flex flex-col gap-1" id="source-facets">
-            <button type="button" data-source="all" class="source-item active flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs font-medium bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 cursor-pointer">
-              <span>All providers</span>
-              <span class="font-mono text-[11px] opacity-80">20</span>
-            </button>
-            <button type="button" data-source="govt" class="source-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>National / State Govt</span>
-              <span class="font-mono text-[11px] text-stone-500">13</span>
-            </button>
-            <button type="button" data-source="private" class="source-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer">
-              <span>Private / Fellowships</span>
-              <span class="font-mono text-[11px] text-stone-500">7</span>
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <!-- RIGHT COLUMN: SERVER-RENDERED SEMANTIC LISTING FOR SEO & GEO -->
-      <section aria-labelledby="grants-heading">
-        <div class="section-rule mb-2">
-          <h2 id="grants-heading" class="section-heading">All Active Startup &amp; Prototype Grants</h2>
-          <span id="grants-count-label" class="section-meta">20 grants</span>
-        </div>
-
-        <ol id="grants-list" class="divide-y divide-stone-200/90 dark:divide-stone-800/90 list-none m-0 p-0">
-          {grantsData.map((g) => (
-            <li
-              class="grant-card py-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_170px] gap-3 sm:gap-5 items-start"
+          return (
+            <a
+              href={g.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="grant-card editorial-card p-4 sm:p-5 hover:border-stone-900 dark:hover:border-stone-300 transition-colors flex flex-col justify-between no-underline group"
               data-fields={g.fields.join(',')}
-              data-source={g.source}
-              data-search={`${g.title} ${g.org} ${g.desc} ${g.subnote} ${g.amount} ${g.applicant}`.toLowerCase()}
+              data-search={searchCorpus}
             >
-              <div class="space-y-1.5">
-                <h3 class="font-serif text-base sm:text-[17px] font-bold text-stone-900 dark:text-stone-100 leading-snug">
-                  <a
-                    href={g.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:text-brand-light dark:hover:text-brand-dark hover:underline"
-                  >
-                    {String(g.id).padStart(2, '0')}. {g.title}
-                  </a>
-                </h3>
+              <div class="space-y-3">
+                <!-- TOP ROW: NUMBER, TITLE, INSTITUTION & AMOUNT -->
+                <div class="space-y-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 class="font-serif text-base sm:text-[17px] font-bold text-stone-900 dark:text-stone-100 group-hover:text-brand-light dark:group-hover:text-brand-dark transition-colors leading-snug">
+                      <span class="font-mono text-xs text-stone-400 dark:text-stone-500 mr-1">{String(g.id).padStart(2, '0')}.</span>
+                      {g.title}
+                    </h3>
+                    <span class="text-stone-400 text-xs shrink-0">&nearr;</span>
+                  </div>
 
-                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-stone-500 dark:text-stone-400">
-                  <span class="px-1.5 py-0.5 rounded bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-stone-200 font-medium">
-                    {g.org}
-                  </span>
-                  <span>&middot;</span>
-                  <span>{g.type}</span>
-                  <span>&middot;</span>
-                  <span>{g.applicant}</span>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-stone-500 dark:text-stone-400">
+                    <span class="text-stone-700 dark:text-stone-300 font-medium">{g.org}</span>
+                    <span>&middot;</span>
+                    <span>{g.cycle}</span>
+                  </div>
                 </div>
 
-                <p class="text-stone-700 dark:text-stone-300 text-xs sm:text-[13.5px] leading-relaxed font-sans">
+                <!-- KEY METRIC PILLS -->
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span class="mono-pill mono-pill-active">
+                    {g.amount}
+                  </span>
+                  <span class="mono-pill">
+                    {g.equity}
+                  </span>
+                  <span class="mono-pill">
+                    {g.applicant}
+                  </span>
+                </div>
+
+                <!-- WHAT IT FUNDS -->
+                <p class="text-stone-800 dark:text-stone-200 text-xs sm:text-[13.5px] leading-relaxed">
                   {g.desc}
                 </p>
 
-                <p class="text-stone-500 dark:text-stone-400 text-xs leading-relaxed font-sans">
-                  {g.subnote}
-                </p>
-
-                <div class="pt-1 flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                  <strong class="px-2 py-0.5 rounded border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 font-medium">
-                    {g.amount}
-                  </strong>
-                  <span class="px-2 py-0.5 rounded border border-emerald-300 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300">
-                    {g.equity}
-                  </span>
+                <!-- HOW TO APPLY -->
+                <div class="pt-2.5 border-t border-stone-200/80 dark:border-stone-800">
+                  <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                    <strong class="text-stone-800 dark:text-stone-200">How to apply:</strong> {g.howToApply}
+                  </p>
                 </div>
               </div>
+            </a>
+          );
+        })}
+      </div>
 
-              <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 font-mono text-[11px] pt-1 sm:pt-0">
-                <span class="text-emerald-800 dark:text-emerald-400 font-medium">
-                  {g.cycle}
-                </span>
-                <a
-                  href={g.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-2.5 py-1 rounded border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300 hover:border-stone-900 dark:hover:border-stone-300 no-underline"
-                >
-                  Official Portal &nearr;
-                </a>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </div>
+      <!-- NO RESULTS -->
+      <div id="no-grant-results" class="hidden text-center py-12 text-stone-500 dark:text-stone-400 font-serif italic text-sm">
+        No grants match that filter.
+      </div>
+    </section>
 
-    <!-- SEO & GEO STRUCTURED FAQ SECTION -->
-    <section class="pt-6 border-t border-stone-300/80 dark:border-stone-800 space-y-4 max-w-3xl">
+    <!-- FAQ SECTION FOR FOUNDERS & SEARCH / GEO -->
+    <section class="space-y-4 max-w-3xl pt-2">
       <div class="section-rule">
-        <h2 class="section-heading">Frequently Asked Questions on Startup Grants in India</h2>
+        <h2 class="section-heading">Common Questions on Startup Grants</h2>
         <span class="section-meta">Non-Dilutive Capital Guide</span>
       </div>
 
-      <div class="space-y-4">
+      <div class="divide-y divide-stone-200/90 dark:divide-stone-800/90">
         {faqs.map((f) => (
-          <article class="editorial-card p-4 sm:p-5 space-y-1.5">
-            <h3 class="font-serif text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">
+          <article class="py-4 space-y-1.5">
+            <h3 class="font-serif text-[15px] sm:text-base font-bold text-stone-900 dark:text-stone-100">
               {f.q}
             </h3>
-            <p class="text-stone-600 dark:text-stone-400 text-xs sm:text-sm leading-relaxed font-sans">
+            <p class="text-stone-600 dark:text-stone-400 text-xs sm:text-sm leading-relaxed">
               {f.a}
             </p>
           </article>
         ))}
       </div>
     </section>
+
   </div>
 </BaseLayout>
 
 <script>
   document.addEventListener('astro:page-load', () => {
     const searchInput = document.getElementById('grant-search') as HTMLInputElement | null;
-    const cards = Array.from(document.querySelectorAll('.grant-card')) as HTMLElement[];
-    const countLabel = document.getElementById('grants-count-label');
-    const headingEl = document.getElementById('grants-heading');
-    const sectorBtns = Array.from(document.querySelectorAll('.facet-item')) as HTMLElement[];
-    const sourceBtns = Array.from(document.querySelectorAll('.source-item')) as HTMLElement[];
+    const sectorButtons = document.querySelectorAll<HTMLButtonElement>('.sector-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.grant-card');
+    const countLabel = document.getElementById('filtered-count');
+    const noResults = document.getElementById('no-grant-results');
 
-    let activeField = 'all';
-    let activeSource = 'all';
+    let currentSector = 'all';
+    let searchQuery = '';
+    const totalCount = cards.length;
 
-    const titles: Record<string, string> = {
-      all: 'All Active Startup & Prototype Grants',
-      student: 'Student & Individual Innovator Grants',
-      deeptech: 'Deeptech & Hardware Prototype Grants',
-      climate: 'Climate, Energy & Agri Startup Grants',
-      health: 'Biotech, Health & Medtech Grants',
-      software: 'AI, Telecom & Software Product Grants'
-    };
-
-    function applyFilters() {
-      const q = (searchInput?.value || '').toLowerCase().trim();
+    function filterGrid() {
       let visibleCount = 0;
 
       cards.forEach((card) => {
-        const fields = (card.getAttribute('data-fields') || '').split(',');
-        const source = card.getAttribute('data-source') || '';
-        const searchBlob = card.getAttribute('data-search') || '';
+        const fields = (card.dataset.fields || '').split(',');
+        const searchCorpus = card.dataset.search || '';
 
-        const fieldMatch = activeField === 'all' || fields.includes(activeField);
-        const sourceMatch = activeSource === 'all' || source === activeSource;
-        const queryMatch = !q || searchBlob.includes(q);
+        const matchesSector = currentSector === 'all' || fields.includes(currentSector);
+        const matchesSearch = !searchQuery || searchCorpus.includes(searchQuery.toLowerCase());
 
-        const show = fieldMatch && sourceMatch && queryMatch;
-        card.classList.toggle('hidden', !show);
-        if (show) visibleCount++;
+        if (matchesSector && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
       });
 
       if (countLabel) {
-        countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? 'grant' : 'grants'}`;
+        countLabel.textContent = `Showing ${visibleCount} of ${totalCount} grants`;
       }
-      if (headingEl && titles[activeField]) {
-        headingEl.textContent = titles[activeField];
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', visibleCount > 0);
       }
     }
 
-    function updateButtonStyles(buttons: HTMLElement[], activeAttr: string, activeVal: string) {
-      buttons.forEach((btn) => {
-        const isCurrent = btn.getAttribute(activeAttr) === activeVal;
-        btn.className = isCurrent
-          ? 'facet-item active flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs font-medium bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 cursor-pointer'
-          : 'facet-item flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-[4px] text-xs text-stone-700 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-stone-800/60 cursor-pointer';
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = (e.target as HTMLInputElement).value.trim();
+        filterGrid();
       });
     }
 
-    sectorBtns.forEach((btn) => {
+    sectorButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeField = btn.getAttribute('data-field') || 'all';
-        updateButtonStyles(sectorBtns, 'data-field', activeField);
-        applyFilters();
+        sectorButtons.forEach((b) => b.classList.remove('mono-pill-active'));
+        btn.classList.add('mono-pill-active');
+        currentSector = btn.dataset.sector || 'all';
+        filterGrid();
       });
     });
-
-    sourceBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeSource = btn.getAttribute('data-source') || 'all';
-        updateButtonStyles(sourceBtns, 'data-source', activeSource);
-        applyFilters();
-      });
-    });
-
-    searchInput?.addEventListener('input', applyFilters);
   });
 </script>
