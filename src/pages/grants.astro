@@ -285,6 +285,59 @@ const climateCount = grantsData.filter(g => g.fields.includes('climate')).length
 const healthCount = grantsData.filter(g => g.fields.includes('health')).length;
 const softwareCount = grantsData.filter(g => g.fields.includes('software')).length;
 
+interface GrantSuccessStory {
+  company: string;
+  sector: string;
+  grantsUsed: string;
+  story: string;
+  outcome: string;
+}
+
+const successStories: GrantSuccessStory[] = [
+  {
+    company: "Blackfrog Technologies (Emvólio)",
+    sector: "Medtech Hardware",
+    grantsUsed: "BIRAC BIG (₹50L) · DST NIDHI-PRAYAS · Karnataka ELEVATE",
+    story: "Used non-dilutive prototype grants at Venture Center and Manipal to engineer a solid-state portable vaccine carrier that maintains strict 2°C to 8°C control without ice.",
+    outcome: "Deployed across 20+ Indian states and WHO/UNICEF immunisation networks; backed by Rainmatter and social impact investors."
+  },
+  {
+    company: "Molbio Diagnostics (Truenat)",
+    sector: "Molecular Diagnostics",
+    grantsUsed: "BIRAC SBIRI / BIPP · India Health Fund (IHF)",
+    story: "Validated a rugged, battery-operated point-of-care PCR platform for tuberculosis and infectious diseases across rural primary health centres using early DBT/BIRAC and IHF grants.",
+    outcome: "Became a profitable medtech unicorn endorsed by the WHO and deployed in 40+ countries."
+  },
+  {
+    company: "GalaxEye & Spacefields",
+    sector: "SpaceTech & Defence Propulsion",
+    grantsUsed: "iDEX SPARK & ADITI (₹1.5 Cr+) · IITM / IISc Incubation",
+    story: "Used iDEX defence innovation grants to build and test multi-sensor SAR + optical satellite payloads (GalaxEye) and hot-fire indigenous solid rocket propulsion systems (Spacefields).",
+    outcome: "Retired early physics and hardware risk on grants before raising institutional rounds from Rainmatter, Speciale Invest, and Jamwant Ventures."
+  },
+  {
+    company: "Dozee (Turtle Shell Technologies)",
+    sector: "Clinical AI & Remote Monitoring",
+    grantsUsed: "BIRAC BIG (₹50L) · DST NIDHI-PRAYAS",
+    story: "Built and clinically validated a contact-free under-mattress ballistocardiography sensor sheet on early prototype grants, turning general hospital beds into step-down ICUs.",
+    outcome: "Scaled to 400+ hospitals across India and raised over $16M from Prime Venture Partners and 3one4 Capital."
+  },
+  {
+    company: "BugWorks Research & String Bio",
+    sector: "Deep Biotech & SynBio",
+    grantsUsed: "BIRAC BIG (₹50L) · C-CAMP Translational Grants",
+    story: "Used 18-month BIRAC BIG wet-lab grants at C-CAMP Bengaluru to prove novel broad-spectrum antibiotic molecules (BugWorks) and methane-to-protein fermentation (String Bio).",
+    outcome: "Graduated from ₹50L grants to raising $20M to $30M+ from global life-science and climate investors."
+  },
+  {
+    company: "Mindgrove Technologies & Ather Energy",
+    sector: "Semiconductors & EV Hardware",
+    grantsUsed: "DST / IITM Incubation & MeitY Chips-to-Startup (C2S)",
+    story: "Ather built its first lithium-ion battery pack prototype using an early DST / IIT Madras grant; a decade later, Mindgrove used IITM Pravartak and MeitY R&D support to tape out India's first commercial 28nm RISC-V SoC.",
+    outcome: "Proved that deep hardware and silicon spinouts in India can validate TRL 4-to-6 prototypes before taking heavy venture dilution."
+  }
+];
+
 const faqs = [
   {
     q: "What are the best non-dilutive startup grants in India for early-stage and student founders?",
@@ -467,6 +520,51 @@ const structuredData = {
       <!-- NO RESULTS -->
       <div id="no-grant-results" class="hidden text-center py-12 text-stone-500 dark:text-stone-400 font-serif italic text-sm">
         No grants match that filter.
+      </div>
+    </section>
+
+    <!-- GRANT-TO-SCALE SUCCESS STORIES -->
+    <section class="space-y-5 pt-2">
+      <div class="section-rule">
+        <h2 class="section-heading">Startups That Proved Their Product on Grants First</h2>
+        <span class="section-meta">Grant-to-Scale Case Studies</span>
+      </div>
+
+      <p class="text-stone-700 dark:text-stone-300 text-sm sm:text-[15px] leading-relaxed max-w-3xl">
+        A common misconception is that government and foundation grants are only for academic papers. Some of India's strongest deeptech, medtech, space, and biotech companies used these exact grants to retire their early engineering risk before raising venture capital:
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {successStories.map((s) => (
+          <article class="editorial-card p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 block">
+                  {s.sector}
+                </span>
+                <h3 class="font-serif text-base font-bold text-stone-900 dark:text-stone-100 leading-snug mt-0.5">
+                  {s.company}
+                </h3>
+              </div>
+
+              <div class="pt-0.5">
+                <span class="mono-pill mono-pill-active">
+                  {s.grantsUsed}
+                </span>
+              </div>
+
+              <p class="text-stone-700 dark:text-stone-300 text-xs sm:text-[13px] leading-relaxed">
+                {s.story}
+              </p>
+            </div>
+
+            <div class="pt-2.5 border-t border-stone-200/80 dark:border-stone-800">
+              <p class="text-xs text-stone-600 dark:text-stone-400 leading-relaxed">
+                <strong class="text-stone-900 dark:text-stone-100">Where they are now:</strong> {s.outcome}
+              </p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
 
