@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where to Build Bio-CNG Plants in India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root {
+    --bg-page: #f7f5f0;
+    --surface: #ffffff;
+    --surface-warm: #faf9f5;
+    --map-sea: #ebe7de;
+    --map-land: #fcfbf9;
+    --ink: #1c1917;
+    --ink-secondary: #57534e;
+    --ink-muted: #78716c;
+    --border: #e4e0d6;
+    --border-strong: #d0cbbd;
+    --forest: #2c5e43;
+    --forest-bg: #eef5f0;
+    --slate-blue: #365880;
+    --slate-bg: #eff4f9;
+    --ochre: #9a5b13;
+    --ochre-bg: #fdf6ec;
+    --brick: #a82828;
+    --brick-bg: #fbeeee;
+  }
+
+  *::selection {
+    background-color: #fde047;
+    color: #1c1917;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    background-color: var(--bg-page);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+  }
+
+  body {
+    padding: 28px 20px 48px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .page-wrap {
+    width: 100%;
+    max-width: 1180px;
+  }
+
+  /* EDITORIAL HEADER */
+  header {
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0 18px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+    max-width: 680px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .btn-quiet {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+
+  .btn-quiet:hover {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  /* INTRO & HOW TO USE BLOCK */
+  .howto-box {
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--forest);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .howto-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forest);
+    margin-bottom: 6px;
+  }
+
+  .howto-lead {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 6px;
+  }
+
+  .howto-sub {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .howto-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+
+  .howto-step {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    line-height: 1.42;
+  }
+
+  .howto-step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* 4-STEP UNIT ECONOMICS BAR */
+  .unit-strip-wrap {
+    margin-bottom: 18px;
+  }
+
+  .unit-strip-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .unit-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 13px 18px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .unit-step {
+    border-right: 1px solid var(--border);
+    padding-right: 14px;
+  }
+
+  .unit-step:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .unit-step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+
+  .unit-step-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .unit-step-desc {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  /* FILTER & CONTROLS BAR */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .belt-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .pill-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--border-strong);
+    padding: 5px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+
+  .pill-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .pill-btn.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  .dot-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .toolbar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .district-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 5px 10px;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .map-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 5px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .map-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* MAIN WORKSPACE: MAP + RIGHT CARD */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr 410px;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .map-frame {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #map {
+    width: 100%;
+    height: 550px;
+    border-radius: 4px;
+    background: var(--map-sea);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .map-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px 2px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .legend-inline {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  /* MAP LABELS & PINS */
+  .state-label-icon {
+    background: transparent;
+    border: none;
+    pointer-events: none;
+  }
+
+  .state-label-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    color: #8c857b;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: 0 0 3px var(--map-land), 0 0 5px var(--map-land);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .pin-wrap {
+    background: transparent;
+    border: none;
+  }
+
+  .pin-marker {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(28, 25, 23, 0.35);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+  }
+
+  .pin-marker:hover {
+    transform: scale(1.28);
+    z-index: 1000 !important;
+  }
+
+  .pin-marker.is-active {
+    width: 22px;
+    height: 22px;
+    margin-left: -2px;
+    margin-top: -2px;
+    border: 2.5px solid var(--ink);
+    box-shadow: 0 0 0 5px rgba(28, 25, 23, 0.16), 0 2px 6px rgba(0,0,0,0.35);
+    z-index: 1001 !important;
+  }
+
+  .pin-label-tag {
+    position: absolute;
+    left: 24px;
+    top: -3px;
+    background: rgba(28, 25, 23, 0.92);
+    color: #ffffff;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .c-sugar { background-color: var(--forest); }
+  .c-grain { background-color: var(--slate-blue); }
+  .c-dairy { background-color: var(--ochre); }
+  .c-stubble { background-color: var(--brick); }
+
+  /* RIGHT COLUMN: SELECTED DISTRICT DOSSIER */
+  .dossier-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dossier-top {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dossier-belt-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  .dossier-title {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .dossier-state {
+    font-size: 13px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .score-box {
+    text-align: right;
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 4px;
+    min-width: 78px;
+  }
+
+  .score-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--forest);
+    display: block;
+  }
+
+  .score-num.warn {
+    color: var(--brick);
+  }
+
+  .score-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .dossier-body {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  /* 3 CORE CHECKS WITH VISUAL BARS */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .check-item {
+    padding-bottom: 11px;
+    border-bottom: 1px solid #f0ede6;
+  }
+
+  .check-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .check-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .check-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .check-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 5px;
+    background: #ece8df;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.25s ease;
+  }
+
+  .check-hint {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* FIELD NOTES */
+  .field-note {
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ink);
+    padding: 12px 14px;
+    border-radius: 4px;
+  }
+
+  .field-note-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .field-note-text {
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* DISTRICT CAPACITY FOOTER */
+  .capacity-box {
+    border-top: 1px solid var(--border);
+    background: var(--surface-warm);
+    padding: 13px 20px;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .cap-heading {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .cap-stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cap-stat-lbl {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* ALL 24 DISTRICTS TABLE SECTION */
+  .directory-section {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+
+  .dir-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dir-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .dir-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow-x: auto;
+  }
+
+  .dir-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+  }
+
+  .dir-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    background: var(--surface-warm);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dir-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #f2efe9;
+    color: var(--ink-secondary);
+  }
+
+  .dir-table tbody tr {
+    cursor: pointer;
+    transition: background 0.1s ease;
+  }
+
+  .dir-table tbody tr:hover {
+    background: var(--surface-warm);
+  }
+
+  .dir-table tbody tr.active-row {
+    background: #f3f0e6;
+  }
+
+  .dir-table td.strong-cell {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .dir-table td.mono-cell {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  .status-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .tag-safe {
+    background: var(--forest-bg);
+    color: var(--forest);
+  }
+
+  .tag-semi {
+    background: var(--ochre-bg);
+    color: var(--ochre);
+  }
+
+  .tag-over {
+    background: var(--brick-bg);
+    color: var(--brick);
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  footer a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* MODAL ("HOW THIS WAS BUILT") */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.55);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    background: var(--bg-page);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+    overflow: hidden;
+  }
+
+  .modal-top {
+    background: var(--surface);
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .modal-top h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .modal-close-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 4px 9px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+
+  .modal-close-btn:hover {
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .modal-content {
+    padding: 22px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  .modal-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px 18px;
+  }
+
+  .modal-block h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .modal-block p {
+    margin-bottom: 8px;
+    line-height: 1.55;
+  }
+
+  .modal-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .mini-box {
+    background: var(--surface-warm);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 4px;
+  }
+
+  .mini-box strong {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .mini-box span {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .howto-box {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .unit-strip {
+      grid-template-columns: 1fr 1fr;
+    }
+    .unit-step:nth-child(2) {
+      border-right: none;
+    }
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    #map {
+      height: 440px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding: 16px 14px 36px;
+    }
+    h1 {
+      font-size: 23px;
+    }
+    .howto-steps {
+      grid-template-columns: 1fr;
+    }
+    .unit-strip {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .unit-step {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding-right: 0;
+      padding-bottom: 10px;
+    }
+    .unit-step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .district-select {
+      font-size: 16px;
+      width: 100%;
+    }
+    .mini-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="eyebrow"><a href="/" style="color: inherit; text-decoration: none;">Dinesh Pai</a> &middot; Field Notes &middot; Clean Energy &amp; Biomass Logistics</div>
+      <h1>Where to build Bio-CNG plants in India</h1>
+      <div class="subtitle">An interactive siting tool built on HFN (maps.hfn.ag) crop and groundwater data across 24 districts.</div>
+    </div>
+    <div class="header-actions">
+      <a href="/" class="btn-quiet">&larr; Home</a>
+      <button class="btn-quiet" onclick="openModal()">How this was built</button>
+    </div>
+  </header>
+
+  <!-- INITIAL EXPLAINER: WHAT THIS IS & HOW TO USE IT -->
+  <div class="howto-box">
+    <div>
+      <div class="howto-title">What this map solves</div>
+      <div class="howto-lead">Most Bio-CNG plants fail on local trucking and water permits, not digester technology.</div>
+      <div class="howto-sub">
+        To run profitably, a plant needs <strong>55 tonnes of farm waste every day within 15 km</strong> (beyond 15 km, diesel freight eats the margin) and a <strong>safe groundwater block</strong> (digesters need 2,500 litres of water per tonne of waste). We combined crop residue and groundwater data to rank India's top 24 districts.
+      </div>
+    </div>
+    <div>
+      <div class="howto-title">How to use this tool (3 steps)</div>
+      <div class="howto-steps">
+        <div class="howto-step">
+          <span class="howto-step-num">Step 1: Filter by waste</span>
+          Use the buttons below to compare mill-gate waste (sugar pressmud, dairy dung) against field-baled paddy straw.
+        </div>
+        <div class="howto-step">
+          <span class="howto-step-num">Step 2: Click a pin or row</span>
+          Click any dot on the map (or row in the table below) to check that district's haul radius and CGWB water status.
+        </div>
+        <div class="howto-step">
+          <span class="howto-step-num">Step 3: Check capacity</span>
+          See the right-hand card for how many 5 TPD plants that single district can support and their total gas value.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-STEP UNIT ECONOMICS STRIP -->
+  <div class="unit-strip-wrap">
+    <div class="unit-strip-label">
+      <span>Reference Benchmark: How 1 Single Plant (5 TPD Standard Unit) Works</span>
+      <span>SATAT ₹60/kg Gas Floor &middot; MDA ₹3/kg Manure</span>
+    </div>
+    <div class="unit-strip">
+      <div class="unit-step">
+        <div class="unit-step-num">01 / Daily Input</div>
+        <div class="unit-step-val">55 tonnes / day</div>
+        <div class="unit-step-desc">Pressmud, animal dung, or crop straw gathered within a 15 km radius.</div>
+      </div>
+      <div class="unit-step">
+        <div class="unit-step-num">02 / Daily Output</div>
+        <div class="unit-step-val">5,000 kg gas + 15t manure</div>
+        <div class="unit-step-desc">Compressed biogas sold to IOCL/BPCL (@ ₹60/kg) plus organic manure (@ ₹3/kg).</div>
+      </div>
+      <div class="unit-step">
+        <div class="unit-step-num">03 / Annual Revenue (1 Plant)</div>
+        <div class="unit-step-val">₹12.6 Cr / yr</div>
+        <div class="unit-step-desc">₹11.0 Cr from green gas off-take + ₹1.6 Cr from fermented organic manure.</div>
+      </div>
+      <div class="unit-step">
+        <div class="unit-step-num">04 / Operating Profit (1 Plant)</div>
+        <div class="unit-step-val">₹7.4 Cr EBITDA</div>
+        <div class="unit-step-desc">On a ₹35 Cr plant setup cost (~4.5 year payback before central subsidy).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER & CONTROLS TOOLBAR -->
+  <div class="toolbar">
+    <div class="belt-pills">
+      <button class="pill-btn active" onclick="setBeltFilter('all', this)">All 24 Districts</button>
+      <button class="pill-btn" onclick="setBeltFilter('sugar', this)">
+        <span class="dot-indicator c-sugar"></span>Sugar Mill Pressmud (10)
+      </button>
+      <button class="pill-btn" onclick="setBeltFilter('grain', this)">
+        <span class="dot-indicator c-grain"></span>Maize &amp; Paddy Belts (6)
+      </button>
+      <button class="pill-btn" onclick="setBeltFilter('dairy', this)">
+        <span class="dot-indicator c-dairy"></span>Dairy Co-op Dung (4)
+      </button>
+      <button class="pill-btn" onclick="setBeltFilter('stubble', this)">
+        <span class="dot-indicator c-stubble"></span>Stubble Belt / Water Alert (4)
+      </button>
+    </div>
+
+    <div class="toolbar-right">
+      <select class="district-select" id="districtSelector" onchange="onSelectDropdown(this.value)">
+        <option value="">Jump to district...</option>
+      </select>
+      <button class="map-btn" onclick="zoomToSelected()">Zoom to Pin</button>
+      <button class="map-btn" onclick="resetMapView()">Full India View</button>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE: MAP + DOSSIER CARD -->
+  <div class="workspace">
+
+    <div class="map-frame">
+      <div id="map"></div>
+      <div class="map-footer-bar">
+        <div class="legend-inline">
+          <span class="legend-item"><span class="dot-indicator c-sugar"></span>Sugar pressmud (mill gate)</span>
+          <span class="legend-item"><span class="dot-indicator c-grain"></span>Grain &amp; delta straw (safe water)</span>
+          <span class="legend-item"><span class="dot-indicator c-dairy"></span>Dairy dung co-op</span>
+          <span class="legend-item"><span class="dot-indicator c-stubble"></span>Stubble belt (over-exploited water)</span>
+        </div>
+        <span>Click any pin or table row to inspect</span>
+      </div>
+    </div>
+
+    <!-- SELECTED DISTRICT DOSSIER -->
+    <div class="dossier-card">
+      <div>
+        <div class="dossier-top">
+          <div>
+            <span class="dossier-belt-tag" id="p-belt-tag">Sugar Mill Belt</span>
+            <div class="dossier-title" id="p-name">Muzaffarnagar</div>
+            <div class="dossier-state" id="p-state">Uttar Pradesh</div>
+          </div>
+          <div class="score-box">
+            <span class="score-num" id="p-score">94 / 100</span>
+            <span class="score-sub">Siting Score</span>
+          </div>
+        </div>
+
+        <div class="dossier-body">
+          <div class="check-list">
+            <!-- Check 1: Feedstock -->
+            <div class="check-item">
+              <div class="check-row">
+                <span class="check-label">1. Primary Feedstock</span>
+                <span class="check-val" id="p-feedstock">Sugar Pressmud</span>
+              </div>
+              <div class="check-hint" id="p-risk">Collection: Ready at sugar mill gate (zero field baling)</div>
+            </div>
+
+            <!-- Check 2: Haul Radius -->
+            <div class="check-item">
+              <div class="check-row">
+                <span class="check-label">2. Average Haul Radius (55 TPD)</span>
+                <span class="check-val" id="p-radius">12 km</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="p-radius-bar" style="width: 48%; background: var(--forest);"></div>
+              </div>
+              <div class="check-hint">Viable limit is under 20 to 25 km one-way</div>
+            </div>
+
+            <!-- Check 3: Water -->
+            <div class="check-item">
+              <div class="check-row">
+                <span class="check-label">3. Groundwater Extraction (CGWB)</span>
+                <span class="check-val" id="p-water">82% (Semi-critical)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="p-water-bar" style="width: 82%; background: var(--ochre);"></div>
+              </div>
+              <div class="check-hint" id="p-water-hint">Under 70% is safe; over 100% faces strict NOC hurdles</div>
+            </div>
+          </div>
+
+          <div class="field-note">
+            <div class="field-note-label">Why this district works (or gets stuck)</div>
+            <div class="field-note-text" id="p-desc">
+              Co-located with sugar mill clusters. Zero farmgate baling friction; pressmud is produced on-site during the 150-day crushing season. Direct highway connectivity enables cascade delivery to the Delhi-NCR gas grid.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="capacity-box">
+        <div class="cap-heading">District Capacity (at 5 TPD per plant)</div>
+        <div class="cap-grid">
+          <div>
+            <div class="cap-stat-val" id="p-plants">8 to 10 Plants</div>
+            <div class="cap-stat-lbl">Viable units</div>
+          </div>
+          <div>
+            <div class="cap-stat-val" id="p-gas-val">₹95 to ₹115 Cr</div>
+            <div class="cap-stat-lbl">Annual gas value</div>
+          </div>
+          <div>
+            <div class="cap-stat-val" id="p-diesel">~20M Litres</div>
+            <div class="cap-stat-lbl">Diesel replaced/yr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ALL 24 DISTRICTS AT A GLANCE TABLE -->
+  <div class="directory-section">
+    <div class="dir-header">
+      <div class="dir-title">All 24 Districts at a Glance</div>
+      <div class="dir-sub">Click any row to highlight the district on the map above</div>
+    </div>
+    <div class="table-wrap">
+      <table class="dir-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>District</th>
+            <th>State</th>
+            <th>Primary Waste</th>
+            <th>Collection</th>
+            <th>Haul Radius</th>
+            <th>Groundwater (CGWB)</th>
+            <th>Capacity</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="directoryBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Built on <a href="https://maps.hfn.ag/" target="_blank" rel="noopener">HFN Maps (maps.hfn.ag)</a> APIs &middot; UPAg Crop Statistics &middot; CGWB (2025) &middot; MoPNG SATAT Policy</span>
+    <span>
+      <a href="javascript:void(0)" onclick="openModal()" style="margin-right: 14px;">How this was built</a>
+      <a href="biocng-instructions.html">Standalone methodology note &rarr;</a>
+    </span>
+  </footer>
+
+</div>
+
+<!-- MODAL: HOW THIS WAS BUILT -->
+<div class="modal-backdrop" id="readmeModal" onclick="closeModalOnBackdrop(event)">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">Methodology &amp; Data Notes</div>
+        <h2 id="modalTitle">How we built the Bio-CNG siting map</h2>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="biocng-instructions.html" class="btn-quiet">Open full page &rarr;</a>
+        <button class="modal-close-btn" onclick="closeModal()">Close (Esc)</button>
+      </div>
+    </div>
+
+    <div class="modal-content">
+      <div class="modal-block">
+        <h3>1. The real-world bottleneck</h3>
+        <p>
+          India's SATAT policy targets 5,000 Bio-CNG plants, but fewer than 150 run at scale today. When we looked at plants across Uttar Pradesh, Maharashtra, and Punjab, we found they rarely fail because of digester chemistry. They fail because of two siting mistakes made before construction starts:
+        </p>
+        <p>
+          <strong>First, transport distance:</strong> Wet farm waste (sugar pressmud or cattle dung) is heavy and low in energy density. Hauling 55 tonnes a day beyond 15 to 25 km pushes trucking costs past ₹350/tonne and wipes out operating profit.<br>
+          <strong>Second, groundwater permits:</strong> A 5 TPD plant needs roughly 2,500 litres of water per tonne of waste to mix digester slurry. Siting in an over-exploited water block (&gt;100% extraction) leads to Central Ground Water Board (CGWB) permit rejections.
+        </p>
+      </div>
+
+      <div class="modal-block">
+        <h3>2. How each district is scored</h3>
+        <p>Every district is scored out of 100 across three practical checks:</p>
+        <div class="mini-grid">
+          <div class="mini-box">
+            <strong>Haul Radius (40%)</strong>
+            <span>How far a plant must reach to gather 20,000 tonnes/year of waste (using UPAg crop production data).</span>
+          </div>
+          <div class="mini-box">
+            <strong>Collection Ease (30%)</strong>
+            <span>Sugar mill pressmud and dairy co-op dung score highest because waste is already gathered at one point.</span>
+          </div>
+          <div class="mini-box">
+            <strong>Water Safety (30%)</strong>
+            <span>Cross-checked with the CGWB 2025 groundwater report (&lt;70% is safe; &gt;100% triggers a water alert).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-block">
+        <h3>3. One 5 TPD plant: simple unit economics</h3>
+        <p>
+          Numbers are based on a standard 5 Tonnes Per Day (5 TPD) compressed biogas plant under Ministry of Petroleum (SATAT) pricing:
+        </p>
+        <div class="mini-grid">
+          <div class="mini-box">
+            <strong>₹10.95 Cr / yr</strong>
+            <span>Gas revenue: 5,000 kg/day &times; 365 days sold to oil companies at ₹60/kg floor price.</span>
+          </div>
+          <div class="mini-box">
+            <strong>₹1.64 Cr / yr</strong>
+            <span>Manure revenue: 15 tonnes/day of organic manure sold at ₹3/kg.</span>
+          </div>
+          <div class="mini-box">
+            <strong>₹7.40 Cr EBITDA</strong>
+            <span>After ₹5.20 Cr operating expenses on a ₹35 Cr plant (~4.5 year payback).</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-block">
+        <h3>4. Built on HFN Maps (maps.hfn.ag) APIs &amp; Survey of India Boundary</h3>
+        <p>
+          <strong>Credit to HFN APIs:</strong> This tool is built directly on top of the open agricultural and hydrogeological spatial layers published by <a href="https://maps.hfn.ag/" target="_blank" rel="noopener" style="color: var(--ink); font-weight: 600;">HFN Maps (maps.hfn.ag)</a>, which aggregates district-level crop acreage (from the Ministry of Agriculture UPAg portal) and block-level groundwater extraction telemetry (from the Central Ground Water Board CGWB 2025 report).
+        </p>
+        <p>
+          <strong>Map boundary:</strong> Standard international map tiles draw disputed dashed lines over Jammu &amp; Kashmir and Ladakh. To follow the Government of India (Survey of India) boundary mandate, this page uses a self-contained vector polygon of India showing the complete, undivided borders of Jammu &amp; Kashmir, Ladakh, and Arunachal Pradesh, with zero external API keys.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const INDIA_SURVEY_GEOJSON = {
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "India", "type": "national" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [75.35, 32.30], [74.85, 32.50], [74.45, 32.75], [74.05, 32.85], [73.75, 33.10],
+          [73.55, 33.45], [73.48, 33.85], [73.40, 34.25], [73.65, 34.60], [73.85, 34.85],
+          [73.50, 35.15], [73.10, 35.35], [72.75, 35.65], [72.55, 36.05], [72.65, 36.35],
+          [73.15, 36.65], [73.65, 36.85], [74.15, 36.95], [74.55, 37.08], [74.88, 37.05],
+          [75.15, 36.92], [75.50, 36.65], [75.85, 36.35], [76.20, 36.15], [76.60, 35.95],
+          [77.10, 35.75], [77.55, 35.55], [77.85, 35.60], [78.15, 35.85], [78.55, 36.02],
+          [79.05, 35.98], [79.55, 35.85], [79.95, 35.62], [80.25, 35.35], [80.38, 35.00],
+          [80.20, 34.60], [79.85, 34.28], [79.60, 33.95], [79.50, 33.55], [79.48, 33.15],
+          [79.15, 32.85], [78.85, 32.65], [78.55, 32.55],
+          [78.65, 32.10], [78.90, 31.70], [79.10, 31.40], [79.65, 31.05], [80.15, 30.75],
+          [80.55, 30.45], [81.02, 30.22], [80.10, 29.35], [80.05, 28.80],
+          [81.00, 28.35], [81.80, 27.95], [82.70, 27.65], [83.50, 27.45], [84.35, 27.35],
+          [85.15, 26.85], [86.00, 26.65], [87.00, 26.55], [88.05, 26.65], [88.15, 27.15],
+          [88.08, 27.60], [88.18, 27.95], [88.62, 28.12], [88.90, 27.80], [88.92, 27.32],
+          [89.05, 26.85], [89.80, 26.75], [90.65, 26.80], [91.60, 26.85], [92.05, 26.92],
+          [91.62, 27.48], [91.75, 27.78], [92.25, 27.95], [92.85, 28.25], [93.45, 28.55],
+          [94.10, 28.88], [94.65, 29.22], [95.25, 29.30], [95.85, 29.18], [96.35, 28.85],
+          [96.62, 28.45], [97.12, 28.25], [97.40, 27.95], [97.15, 27.60], [96.55, 27.15],
+          [95.45, 26.75], [95.15, 26.15], [94.75, 25.55], [94.55, 24.85], [94.30, 24.15],
+          [93.90, 23.80], [93.45, 23.15], [93.15, 22.35], [92.90, 21.95],
+          [92.55, 22.35], [92.35, 23.15], [92.15, 23.85], [91.85, 24.25], [91.25, 23.35],
+          [91.15, 23.55], [91.25, 24.20], [91.75, 25.15], [90.65, 25.22], [89.85, 25.35],
+          [89.70, 25.95], [89.35, 26.25], [88.90, 26.40], [88.45, 26.35], [88.10, 25.75],
+          [88.55, 25.15], [88.35, 24.45], [88.75, 23.75], [88.90, 22.85], [89.05, 21.65],
+          [88.15, 21.65], [87.50, 21.55], [86.95, 21.10], [86.80, 20.35], [85.85, 19.80],
+          [84.90, 19.25], [83.95, 18.30], [83.30, 17.70], [82.30, 16.95], [81.80, 16.35],
+          [80.90, 15.80], [80.15, 15.15], [80.20, 14.15], [80.30, 13.10], [79.85, 11.95],
+          [79.85, 10.75], [79.88, 10.30], [79.25, 10.05], [79.15, 9.28], [78.15, 8.80],
+          [77.55, 8.08],
+          [77.05, 8.35], [76.55, 8.90], [76.25, 9.95], [75.80, 11.25], [75.35, 11.90],
+          [74.85, 12.85], [74.45, 14.15], [74.15, 14.85], [73.80, 15.50], [73.45, 16.60],
+          [73.15, 17.80], [72.82, 18.95], [72.75, 19.95], [72.85, 20.95], [72.65, 21.65],
+          [72.15, 21.60], [71.55, 20.90], [70.90, 20.75], [70.05, 21.25], [69.05, 22.25],
+          [69.65, 22.48], [70.20, 22.85], [69.50, 22.85], [68.55, 23.25], [68.15, 23.65],
+          [68.85, 24.30],
+          [70.65, 24.45], [71.10, 24.90], [70.35, 25.50], [70.15, 26.30], [69.55, 26.90],
+          [70.25, 27.60], [71.05, 28.05], [72.10, 28.65], [73.05, 29.40], [73.85, 30.15],
+          [74.45, 30.95], [74.55, 31.65], [75.05, 32.05], [75.35, 32.30]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "type": "state_border" },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [[75.35, 32.30], [75.85, 32.55], [76.25, 32.95], [76.75, 33.20], [78.55, 32.55]],
+          [[76.25, 32.95], [75.95, 33.55], [75.65, 34.15], [75.45, 34.65], [74.95, 35.15], [74.55, 35.85], [74.15, 36.95]],
+          [[74.45, 30.95], [75.35, 30.35], [76.25, 30.35], [76.75, 30.75], [75.85, 32.55]],
+          [[76.75, 30.75], [77.55, 30.40], [78.65, 32.10]],
+          [[77.55, 30.40], [78.05, 29.95], [78.95, 29.45], [80.10, 29.35]],
+          [[73.85, 30.15], [74.85, 29.65], [75.85, 28.95], [76.85, 28.15], [77.35, 28.45], [77.55, 30.40]],
+          [[70.65, 24.45], [72.65, 24.40], [74.45, 23.55], [75.85, 24.65], [76.85, 25.25], [77.85, 26.65], [77.35, 28.45]],
+          [[77.85, 26.65], [78.55, 25.35], [79.95, 25.15], [81.45, 24.95], [82.85, 24.35], [83.45, 24.55], [83.85, 25.55], [84.35, 27.35]],
+          [[83.85, 25.55], [83.45, 24.55], [84.85, 24.25], [86.45, 24.55], [87.65, 24.95], [88.10, 25.75]],
+          [[72.85, 20.95], [73.75, 21.55], [74.45, 21.85], [74.45, 23.55]],
+          [[74.45, 21.85], [76.25, 21.45], [78.15, 21.65], [80.35, 21.55], [82.85, 24.35]],
+          [[80.35, 21.55], [80.65, 19.85], [80.25, 18.75], [81.35, 17.80], [82.45, 18.45], [83.55, 21.25], [84.85, 22.15], [84.85, 24.25]],
+          [[83.30, 17.70], [82.45, 18.45]],
+          [[84.85, 22.15], [86.55, 22.15], [87.50, 21.55]],
+          [[73.80, 15.50], [74.65, 15.95], [75.95, 17.25], [77.55, 18.65], [78.95, 19.65], [80.65, 19.85]],
+          [[77.55, 18.65], [77.45, 16.45], [78.25, 16.05], [79.65, 16.65], [80.85, 17.25], [81.35, 17.80]],
+          [[77.45, 16.45], [77.15, 14.85], [78.15, 13.85], [78.55, 12.85], [80.30, 13.10]],
+          [[74.85, 12.85], [75.85, 12.15], [76.65, 11.65], [77.55, 12.25], [78.55, 12.85]],
+          [[76.65, 11.65], [76.95, 10.65], [77.25, 9.65], [77.55, 8.08]]
+        ]
+      }
+    }
+  ]
+};
+
+const STATE_LABELS = [
+  { name: "JAMMU & KASHMIR", lat: 34.25, lon: 74.55 },
+  { name: "LADAKH", lat: 34.45, lon: 77.95 },
+  { name: "PUNJAB", lat: 30.90, lon: 75.35 },
+  { name: "HARYANA", lat: 29.15, lon: 76.10 },
+  { name: "UTTAR PRADESH", lat: 27.10, lon: 80.50 },
+  { name: "RAJASTHAN", lat: 26.60, lon: 73.40 },
+  { name: "GUJARAT", lat: 22.80, lon: 71.30 },
+  { name: "MADHYA PRADESH", lat: 23.45, lon: 77.90 },
+  { name: "BIHAR", lat: 25.80, lon: 85.80 },
+  { name: "MAHARASHTRA", lat: 19.30, lon: 75.80 },
+  { name: "TELANGANA", lat: 17.90, lon: 79.05 },
+  { name: "KARNATAKA", lat: 14.65, lon: 75.75 },
+  { name: "ANDHRA PRADESH", lat: 15.40, lon: 79.40 },
+  { name: "TAMIL NADU", lat: 11.00, lon: 78.35 },
+  { name: "ODISHA", lat: 20.50, lon: 84.40 },
+  { name: "ARUNACHAL PRADESH", lat: 28.15, lon: 94.60 }
+];
+
+const HOTSPOTS = [
+  {
+    id: "muzaffarnagar",
+    name: "Muzaffarnagar",
+    state: "Uttar Pradesh",
+    lat: 29.47,
+    lon: 77.70,
+    belt: "sugar",
+    score: 94,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 12,
+    waterPct: 82,
+    waterLabel: "82% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "8 to 10 Plants",
+    gasVal: "₹95 to ₹115 Cr",
+    diesel: "~20M Litres",
+    desc: "Co-located with large sugar mills. Pressmud is generated at the mill gate during the 150-day crushing season with zero field baling needed. Direct highway access to the Delhi-NCR gas grid."
+  },
+  {
+    id: "kolhapur",
+    name: "Kolhapur",
+    state: "Maharashtra",
+    lat: 16.70,
+    lon: 74.24,
+    belt: "sugar",
+    score: 92,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 11,
+    waterPct: 64,
+    waterLabel: "64% (Safe)",
+    waterStatus: "safe",
+    plants: "10 to 12 Plants",
+    gasVal: "₹120 to ₹140 Cr",
+    diesel: "~24M Litres",
+    desc: "Safe groundwater table (64% extraction) fed by Western Ghats rivers. Dense cooperative sugar mills supply pressmud reliably, and local cane growers actively buy organic manure."
+  },
+  {
+    id: "belagavi",
+    name: "Belagavi",
+    state: "Karnataka",
+    lat: 15.85,
+    lon: 74.50,
+    belt: "sugar",
+    score: 90,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 14,
+    waterPct: 68,
+    waterLabel: "68% (Safe)",
+    waterStatus: "safe",
+    plants: "10 to 14 Plants",
+    gasVal: "₹120 to ₹150 Cr",
+    diesel: "~26M Litres",
+    desc: "Over 25 active sugar factories provide high pressmud volume. Safe water extraction (68%) allows smooth pollution board permits, and the NH-48 highway offers steady truck CNG demand."
+  },
+  {
+    id: "bijnor",
+    name: "Bijnor",
+    state: "Uttar Pradesh",
+    lat: 29.37,
+    lon: 78.13,
+    belt: "sugar",
+    score: 89,
+    feedstock: "Cane & Paddy Straw",
+    collection: "Mill gate + local fields",
+    radiusKm: 13,
+    waterPct: 74,
+    waterLabel: "74% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "8 to 10 Plants",
+    gasVal: "₹95 to ₹115 Cr",
+    diesel: "~20M Litres",
+    desc: "Combines pressmud from 9 sugar mills with winter paddy straw. Plants here need a dry storage yard to hold baled cane trash and straw through the monsoon."
+  },
+  {
+    id: "lakhimpur",
+    name: "Lakhimpur Kheri",
+    state: "Uttar Pradesh",
+    lat: 27.95,
+    lon: 80.78,
+    belt: "sugar",
+    score: 88,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 14,
+    waterPct: 51,
+    waterLabel: "51% (Safe)",
+    waterStatus: "safe",
+    plants: "8 to 11 Plants",
+    gasVal: "₹95 to ₹125 Cr",
+    diesel: "~22M Litres",
+    desc: "Very safe water table (51% extraction) paired with Uttar Pradesh's largest sugarcane acreage. Siting on the Sitapur-Lakhimpur highway connects directly to Lucknow's city gas network."
+  },
+  {
+    id: "ahmednagar",
+    name: "Ahmednagar",
+    state: "Maharashtra",
+    lat: 19.09,
+    lon: 74.74,
+    belt: "sugar",
+    score: 88,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 13,
+    waterPct: 76,
+    waterLabel: "76% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "8 to 11 Plants",
+    gasVal: "₹95 to ₹130 Cr",
+    diesel: "~22M Litres",
+    desc: "Heart of Maharashtra's cooperative sugar belt. Over 20 mills generate 350,000+ tonnes of pressmud a year, with direct road links to Pune and Aurangabad CNG stations."
+  },
+  {
+    id: "purnia",
+    name: "Purnia",
+    state: "Bihar",
+    lat: 25.77,
+    lon: 87.47,
+    belt: "grain",
+    score: 88,
+    feedstock: "Maize Stover & Husk",
+    collection: "Mandi & dryer hubs",
+    radiusKm: 15,
+    waterPct: 42,
+    waterLabel: "42% (Very Safe)",
+    waterStatus: "safe",
+    plants: "6 to 8 Plants",
+    gasVal: "₹70 to ₹90 Cr",
+    diesel: "~16M Litres",
+    desc: "India's largest rabi maize hub. Abundant groundwater (42% extraction) makes water clearances straightforward, and three crop cycles a year keep feedstock flowing."
+  },
+  {
+    id: "banaskantha",
+    name: "Banaskantha",
+    state: "Gujarat",
+    lat: 24.17,
+    lon: 72.43,
+    belt: "dairy",
+    score: 88,
+    feedstock: "Bovine Dung Slurry",
+    collection: "Daily dairy co-op route",
+    radiusKm: 12,
+    waterPct: 72,
+    waterLabel: "72% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "7 to 9 Plants",
+    gasVal: "₹85 to ₹110 Cr",
+    diesel: "~18M Litres",
+    desc: "Home to Banas Dairy, Asia's largest milk cooperative. Over 500,000 cattle across organized village societies allow daily dung collection along existing milk routes."
+  },
+  {
+    id: "pune",
+    name: "Pune",
+    state: "Maharashtra",
+    lat: 18.52,
+    lon: 73.85,
+    belt: "sugar",
+    score: 87,
+    feedstock: "Cane & Dairy Waste",
+    collection: "Mill gate + dairy hubs",
+    radiusKm: 15,
+    waterPct: 71,
+    waterLabel: "71% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "6 to 8 Plants",
+    gasVal: "₹75 to ₹95 Cr",
+    diesel: "~16M Litres",
+    desc: "Close proximity to Pune's urban CNG grid guarantees full gas off-take without long truck cascades. Local horticulture farmers pay well for organic manure."
+  },
+  {
+    id: "meerut",
+    name: "Meerut",
+    state: "Uttar Pradesh",
+    lat: 28.98,
+    lon: 77.70,
+    belt: "sugar",
+    score: 87,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 11,
+    waterPct: 83,
+    waterLabel: "83% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "6 to 8 Plants",
+    gasVal: "₹70 to ₹95 Cr",
+    diesel: "~15M Litres",
+    desc: "Dense sugar belt just 65 km from Delhi. Direct pipeline injection into the Indraprastha Gas (IGL) network removes road transport costs for compressed gas."
+  },
+  {
+    id: "mandya",
+    name: "Mandya",
+    state: "Karnataka",
+    lat: 12.52,
+    lon: 76.90,
+    belt: "sugar",
+    score: 86,
+    feedstock: "Sugar Pressmud",
+    collection: "Mill gate (Zero baling)",
+    radiusKm: 12,
+    waterPct: 63,
+    waterLabel: "63% (Safe)",
+    waterStatus: "safe",
+    plants: "5 to 7 Plants",
+    gasVal: "₹60 to ₹85 Cr",
+    diesel: "~14M Litres",
+    desc: "Cauvery canal irrigation keeps groundwater safe (63%). Siting near the Bengaluru-Mysuru highway gives immediate access to commercial vehicle CNG pumps."
+  },
+  {
+    id: "east_godavari",
+    name: "East Godavari",
+    state: "Andhra Pradesh",
+    lat: 17.00,
+    lon: 81.80,
+    belt: "grain",
+    score: 86,
+    feedstock: "Delta Paddy Straw",
+    collection: "Double-crop field baling",
+    radiusKm: 15,
+    waterPct: 46,
+    waterLabel: "46% (Safe)",
+    waterStatus: "safe",
+    plants: "6 to 8 Plants",
+    gasVal: "₹70 to ₹90 Cr",
+    diesel: "~16M Litres",
+    desc: "Two paddy harvests a year cut down the need for 10-month straw storage. Abundant delta canal water means minimal reliance on borewell extraction."
+  },
+  {
+    id: "anand",
+    name: "Anand",
+    state: "Gujarat",
+    lat: 22.56,
+    lon: 72.95,
+    belt: "dairy",
+    score: 86,
+    feedstock: "Dairy Dung & Crop Waste",
+    collection: "Co-op milk societies",
+    radiusKm: 13,
+    waterPct: 79,
+    waterLabel: "79% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "5 to 7 Plants",
+    gasVal: "₹60 to ₹85 Cr",
+    diesel: "~14M Litres",
+    desc: "Amul's home district. Mixing daily cattle dung with shredded crop stalks balances the carbon-to-nitrogen ratio in the digester and boosts methane yield."
+  },
+  {
+    id: "bareilly",
+    name: "Bareilly",
+    state: "Uttar Pradesh",
+    lat: 28.36,
+    lon: 79.41,
+    belt: "sugar",
+    score: 85,
+    feedstock: "Cane & Paddy Straw",
+    collection: "Mill gate + local fields",
+    radiusKm: 14,
+    waterPct: 66,
+    waterLabel: "66% (Safe)",
+    waterStatus: "safe",
+    plants: "6 to 8 Plants",
+    gasVal: "₹70 to ₹95 Cr",
+    diesel: "~16M Litres",
+    desc: "Rohilkhand belt with both sugar mills and paddy rotation. Safe groundwater (66%) and NH-24 connectivity make year-round plant operations reliable."
+  },
+  {
+    id: "mehsana",
+    name: "Mehsana",
+    state: "Gujarat",
+    lat: 23.60,
+    lon: 72.40,
+    belt: "dairy",
+    score: 85,
+    feedstock: "Dairy Dung & Castor",
+    collection: "Co-op milk chilling hubs",
+    radiusKm: 14,
+    waterPct: 81,
+    waterLabel: "81% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "5 to 7 Plants",
+    gasVal: "₹60 to ₹80 Cr",
+    diesel: "~14M Litres",
+    desc: "Dudhsagar Dairy network provides steady village-level dung collection. Existing Gujarat Gas pipeline network allows direct grid injection."
+  },
+  {
+    id: "chhindwara",
+    name: "Chhindwara",
+    state: "Madhya Pradesh",
+    lat: 22.05,
+    lon: 78.93,
+    belt: "grain",
+    score: 84,
+    feedstock: "Maize Stover & Stalks",
+    collection: "Shredding & aggregation",
+    radiusKm: 17,
+    waterPct: 58,
+    waterLabel: "58% (Safe)",
+    waterStatus: "safe",
+    plants: "5 to 7 Plants",
+    gasVal: "₹60 to ₹80 Cr",
+    diesel: "~14M Litres",
+    desc: "Safe groundwater (58%) and high maize acreage. Located 110 km north of Nagpur, giving easy access to central India's highway trucking fleets."
+  },
+  {
+    id: "katihar",
+    name: "Katihar",
+    state: "Bihar",
+    lat: 25.54,
+    lon: 87.57,
+    belt: "grain",
+    score: 84,
+    feedstock: "Maize Cobs & Stover",
+    collection: "Grain dryer hubs",
+    radiusKm: 16,
+    waterPct: 44,
+    waterLabel: "44% (Very Safe)",
+    waterStatus: "safe",
+    plants: "5 to 7 Plants",
+    gasVal: "₹60 to ₹80 Cr",
+    diesel: "~14M Litres",
+    desc: "Adjacent to Purnia in Bihar's maize belt with abundant groundwater (44% extraction). Commercial grain shelling hubs centralize corn cob and husk waste."
+  },
+  {
+    id: "sabarkantha",
+    name: "Sabarkantha",
+    state: "Gujarat",
+    lat: 23.53,
+    lon: 73.06,
+    belt: "dairy",
+    score: 84,
+    feedstock: "Bovine Dung Slurry",
+    collection: "Sabar Dairy societies",
+    radiusKm: 15,
+    waterPct: 78,
+    waterLabel: "78% (Semi-critical)",
+    waterStatus: "semi",
+    plants: "4 to 6 Plants",
+    gasVal: "₹50 to ₹75 Cr",
+    diesel: "~12M Litres",
+    desc: "Organized Sabar Dairy collection centers simplify daily slurry procurement, with direct highway access to Ahmedabad's municipal and industrial gas grid."
+  },
+  {
+    id: "thanjavur",
+    name: "Thanjavur",
+    state: "Tamil Nadu",
+    lat: 10.78,
+    lon: 79.13,
+    belt: "grain",
+    score: 82,
+    feedstock: "Cauvery Paddy Straw",
+    collection: "Multi-crop baling",
+    radiusKm: 16,
+    waterPct: 59,
+    waterLabel: "59% (Safe)",
+    waterStatus: "safe",
+    plants: "5 to 7 Plants",
+    gasVal: "₹60 to ₹80 Cr",
+    diesel: "~14M Litres",
+    desc: "Multiple paddy cycles in the Cauvery delta spread straw availability across the year, reducing storage costs while safe water (59%) eases permitting."
+  },
+  {
+    id: "warangal",
+    name: "Warangal",
+    state: "Telangana",
+    lat: 17.96,
+    lon: 79.60,
+    belt: "grain",
+    score: 81,
+    feedstock: "Paddy Straw & Cotton",
+    collection: "Field baling & shredding",
+    radiusKm: 18,
+    waterPct: 62,
+    waterLabel: "62% (Safe)",
+    waterStatus: "safe",
+    plants: "4 to 6 Plants",
+    gasVal: "₹50 to ₹70 Cr",
+    diesel: "~12M Litres",
+    desc: "Safe water table (62%) supported by canal irrigation. Requires heavy-duty shredders to pre-treat woody cotton stalks alongside paddy straw."
+  },
+  {
+    id: "karnal",
+    name: "Karnal",
+    state: "Haryana",
+    lat: 29.68,
+    lon: 76.99,
+    belt: "stubble",
+    score: 80,
+    feedstock: "Paddy Stubble Straw",
+    collection: "20-day baler sprint",
+    radiusKm: 12,
+    waterPct: 132,
+    waterLabel: "132% (Over-exploited)",
+    waterStatus: "over",
+    plants: "8 to 10 Plants",
+    gasVal: "₹95 to ₹120 Cr",
+    diesel: "~20M Litres",
+    desc: "High straw density on NH-44, but groundwater is over-exploited (132%). Plants must secure canal water or treated municipal sewage to get environmental clearance."
+  },
+  {
+    id: "sangrur",
+    name: "Sangrur",
+    state: "Punjab",
+    lat: 30.24,
+    lon: 75.84,
+    belt: "stubble",
+    score: 78,
+    feedstock: "Paddy Stubble Straw",
+    collection: "20-day baler sprint",
+    radiusKm: 9,
+    waterPct: 148,
+    waterLabel: "148% (Over-exploited)",
+    waterStatus: "over",
+    plants: "10 to 14 Plants",
+    gasVal: "₹120 to ₹160 Cr",
+    diesel: "~26M Litres",
+    desc: "India's densest paddy stubble belt (55 TPD available within 9 km). However, 148% groundwater extraction means fresh borewell permits are blocked; surface water tie-up is mandatory."
+  },
+  {
+    id: "ludhiana",
+    name: "Ludhiana",
+    state: "Punjab",
+    lat: 30.90,
+    lon: 75.85,
+    belt: "stubble",
+    score: 77,
+    feedstock: "Paddy Stubble Straw",
+    collection: "20-day baler sprint",
+    radiusKm: 10,
+    waterPct: 156,
+    waterLabel: "156% (Over-exploited)",
+    waterStatus: "over",
+    plants: "8 to 12 Plants",
+    gasVal: "₹95 to ₹140 Cr",
+    diesel: "~22M Litres",
+    desc: "Strong local industrial gas demand and dense straw supply, but severe water depletion (156%). Viable only when linked to treated municipal STP water."
+  },
+  {
+    id: "kaithal",
+    name: "Kaithal",
+    state: "Haryana",
+    lat: 29.80,
+    lon: 76.40,
+    belt: "stubble",
+    score: 76,
+    feedstock: "Paddy Stubble Straw",
+    collection: "20-day baler sprint",
+    radiusKm: 11,
+    waterPct: 141,
+    waterLabel: "141% (Over-exploited)",
+    waterStatus: "over",
+    plants: "6 to 8 Plants",
+    gasVal: "₹70 to ₹95 Cr",
+    diesel: "~16M Litres",
+    desc: "Requires 100+ balers operating in a 20-day window after harvest, plus canal water linkage to bypass the 141% over-exploited groundwater block."
+  }
+];
+
+let map;
+let markers = [];
+let indiaGeoLayer = null;
+let radiusCircle = null;
+let currentBelt = "all";
+let selectedDistrictId = "muzaffarnagar";
+
+function initMap() {
+  map = L.map('map', {
+    zoomControl: true,
+    scrollWheelZoom: true,
+    attributionControl: false
+  }).setView([22.8, 80.0], 4.6);
+
+  indiaGeoLayer = L.geoJSON(INDIA_SURVEY_GEOJSON, {
+    style: function(feature) {
+      if (feature.properties.type === "national") {
+        return {
+          color: "#292524",
+          weight: 1.8,
+          opacity: 1,
+          fillColor: "#fcfbf9",
+          fillOpacity: 1.0
+        };
+      } else {
+        return {
+          color: "#cfc9bc",
+          weight: 1.0,
+          opacity: 0.9,
+          dashArray: "3, 3",
+          fill: false
+        };
+      }
+    }
+  }).addTo(map);
+
+  STATE_LABELS.forEach(s => {
+    const icon = L.divIcon({
+      className: 'state-label-icon',
+      html: `<div class="state-label-text">${s.name}</div>`,
+      iconSize: [120, 14],
+      iconAnchor: [60, 7]
+    });
+    L.marker([s.lat, s.lon], { icon: icon, interactive: false }).addTo(map);
+  });
+
+  populateDropdown();
+  renderPinsAndTable();
+  selectDistrict(HOTSPOTS[0], false);
+  resetMapView();
+}
+
+function getColorClass(belt) {
+  if (belt === "sugar") return "c-sugar";
+  if (belt === "grain") return "c-grain";
+  if (belt === "dairy") return "c-dairy";
+  return "c-stubble";
+}
+
+function getBeltLabel(belt) {
+  if (belt === "sugar") return "Sugar Mill Belt";
+  if (belt === "grain") return "Maize & Delta Grain Belt";
+  if (belt === "dairy") return "Dairy Cooperative Belt";
+  return "Paddy Stubble Belt (Water Alert)";
+}
+
+function populateDropdown() {
+  const sel = document.getElementById("districtSelector");
+  sel.innerHTML = '<option value="">Jump to district (24)...</option>';
+  HOTSPOTS.forEach(d => {
+    const opt = document.createElement("option");
+    opt.value = d.id;
+    opt.textContent = `${d.name}, ${d.state} (${d.score})`;
+    sel.appendChild(opt);
+  });
+}
+
+function onSelectDropdown(id) {
+  if (!id) return;
+  const target = HOTSPOTS.find(d => d.id === id);
+  if (target) {
+    selectDistrict(target, true);
+  }
+}
+
+function zoomToSelected() {
+  const target = HOTSPOTS.find(d => d.id === selectedDistrictId);
+  if (target && map) {
+    map.setView([target.lat, target.lon], 6.5, { animate: true });
+  }
+}
+
+function resetMapView() {
+  if (currentBelt === "all" && indiaGeoLayer) {
+    map.fitBounds(indiaGeoLayer.getBounds(), { padding: [14, 14] });
+  } else if (markers.length > 0) {
+    const group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds(), { padding: [40, 40] });
+  }
+}
+
+function renderPinsAndTable() {
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+
+  const filtered = HOTSPOTS.filter(d => currentBelt === "all" || d.belt === currentBelt);
+
+  filtered.forEach(d => {
+    const colorClass = getColorClass(d.belt);
+    const isActive = (d.id === selectedDistrictId);
+    const activeClass = isActive ? " is-active" : "";
+    const labelHtml = isActive ? `<span class="pin-label-tag">${d.name}</span>` : "";
+
+    const icon = L.divIcon({
+      className: 'pin-wrap',
+      html: `<div class="pin-marker ${colorClass}${activeClass}" id="pin-${d.id}">${labelHtml}</div>`,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+
+    const marker = L.marker([d.lat, d.lon], { icon: icon }).addTo(map);
+    marker.bindTooltip(`<strong>${d.name}</strong> (${d.state})<br>${d.feedstock} &middot; Score: ${d.score}/100`, {
+      direction: 'top',
+      offset: [0, -10]
+    });
+
+    marker.on('click', () => {
+      selectDistrict(d, false);
+    });
+
+    markers.push(marker);
+  });
+
+  // Render directory table
+  const tbody = document.getElementById("directoryBody");
+  tbody.innerHTML = "";
+  filtered.forEach((d, idx) => {
+    const tr = document.createElement("tr");
+    tr.id = `row-${d.id}`;
+    if (d.id === selectedDistrictId) tr.classList.add("active-row");
+
+    let waterTagClass = "tag-safe";
+    if (d.waterStatus === "semi") waterTagClass = "tag-semi";
+    if (d.waterStatus === "over") waterTagClass = "tag-over";
+
+    tr.innerHTML = `
+      <td class="mono-cell">${idx + 1}</td>
+      <td class="strong-cell">${d.name}</td>
+      <td>${d.state}</td>
+      <td><span class="dot-indicator ${getColorClass(d.belt)}" style="margin-right:6px;"></span>${d.feedstock}</td>
+      <td>${d.collection}</td>
+      <td class="mono-cell">${d.radiusKm} km</td>
+      <td><span class="status-tag ${waterTagClass}">${d.waterLabel}</span></td>
+      <td class="mono-cell">${d.plants}</td>
+      <td class="mono-cell strong-cell">${d.score} / 100</td>
+    `;
+
+    tr.addEventListener("click", () => {
+      selectDistrict(d, true);
+      window.scrollTo({ top: 140, behavior: 'smooth' });
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function selectDistrict(d, panMap) {
+  selectedDistrictId = d.id;
+
+  // Re-render pins so active label moves cleanly
+  renderPinsAndTable();
+
+  // Draw subtle radius ring on map
+  if (radiusCircle) {
+    map.removeLayer(radiusCircle);
+  }
+  radiusCircle = L.circle([d.lat, d.lon], {
+    radius: d.radiusKm * 3200,
+    color: "#1c1917",
+    weight: 1,
+    fillColor: "#1c1917",
+    fillOpacity: 0.06,
+    interactive: false
+  }).addTo(map);
+
+  if (panMap && map) {
+    map.panTo([d.lat, d.lon], { animate: true });
+  }
+
+  // Update right-hand dossier card
+  document.getElementById("p-belt-tag").textContent = getBeltLabel(d.belt);
+  document.getElementById("p-name").textContent = d.name;
+  document.getElementById("p-state").textContent = d.state;
+
+  const scoreEl = document.getElementById("p-score");
+  scoreEl.textContent = `${d.score} / 100`;
+  scoreEl.className = "score-num" + (d.waterStatus === "over" ? " warn" : "");
+
+  document.getElementById("p-feedstock").textContent = d.feedstock;
+  document.getElementById("p-risk").textContent = `Collection: ${d.collection}`;
+  document.getElementById("p-radius").textContent = `${d.radiusKm} km`;
+
+  const radBar = document.getElementById("p-radius-bar");
+  const radPct = Math.min(100, Math.round((d.radiusKm / 25) * 100));
+  radBar.style.width = `${radPct}%`;
+  radBar.style.background = d.radiusKm <= 15 ? "var(--forest)" : "var(--ochre)";
+
+  document.getElementById("p-water").textContent = d.waterLabel;
+  const waterBar = document.getElementById("p-water-bar");
+  const waterWidth = Math.min(100, Math.round((d.waterPct / 160) * 100));
+  waterBar.style.width = `${waterWidth}%`;
+  if (d.waterStatus === "safe") {
+    waterBar.style.background = "var(--forest)";
+    document.getElementById("p-water-hint").textContent = "Safe aquifer (<70%): smooth groundwater clearance";
+  } else if (d.waterStatus === "semi") {
+    waterBar.style.background = "var(--ochre)";
+    document.getElementById("p-water-hint").textContent = "Semi-critical (70% to 90%): requires water recycling loop";
+  } else {
+    waterBar.style.background = "var(--brick)";
+    document.getElementById("p-water-hint").textContent = "Over-exploited (>100%): requires canal or STP water linkage";
+  }
+
+  document.getElementById("p-desc").textContent = d.desc;
+  document.getElementById("p-plants").textContent = d.plants;
+  document.getElementById("p-gas-val").textContent = d.gasVal;
+  document.getElementById("p-diesel").textContent = d.diesel;
+
+  const sel = document.getElementById("districtSelector");
+  if (sel) sel.value = d.id;
+}
+
+function setBeltFilter(belt, btn) {
+  currentBelt = belt;
+  document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  const filtered = HOTSPOTS.filter(d => currentBelt === "all" || d.belt === currentBelt);
+  if (filtered.length > 0 && !filtered.some(d => d.id === selectedDistrictId)) {
+    selectedDistrictId = filtered[0].id;
+    selectDistrict(filtered[0], false);
+  } else {
+    renderPinsAndTable();
+  }
+  resetMapView();
+}
+
+function openModal() {
+  document.getElementById("readmeModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("readmeModal").classList.remove("open");
+  document.body.style.overflow = "auto";
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === "readmeModal") {
+    closeModal();
+  }
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeModal();
+});
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initMap);
+} else {
+  initMap();
+}
+
+window.addEventListener("resize", () => {
+  if (map) map.invalidateSize();
+});
+</script>
+
+</body>
+</html>
