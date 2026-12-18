@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Built the Bio-CNG Siting Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #f7f5f0;
+    --surface: #ffffff;
+    --surface-warm: #faf9f5;
+    --ink: #1c1917;
+    --ink-secondary: #57534e;
+    --ink-muted: #78716c;
+    --border: #e4e0d6;
+    --border-strong: #d0cbbd;
+    --forest: #2c5e43;
+    --forest-bg: #eef5f0;
+    --brick: #a82828;
+  }
+
+  *::selection {
+    background-color: #fde047;
+    color: #1c1917;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 36px 20px 60px;
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.65;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 780px;
+  }
+
+  header {
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0 20px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+  }
+
+  .btn-back {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .btn-back:hover {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  .section {
+    margin-bottom: 30px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 12px;
+    padding-bottom: 0;
+  }
+
+  .sec-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    margin-bottom: 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px 16px;
+  }
+
+  .card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .card-stat {
+    font-family: 'DM Mono', monospace;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+
+  .econ-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .econ-table th {
+    background: var(--surface-warm);
+    padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .econ-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f2efe9;
+    color: var(--ink-secondary);
+  }
+
+  .econ-table td.mono {
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .econ-table tr.highlight {
+    background: var(--forest-bg);
+  }
+
+  .econ-table tr.highlight td {
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  .note-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ink);
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    margin-top: 12px;
+  }
+
+  footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 680px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Methodology &amp; Data Notes</div>
+      <h1>How we built the Bio-CNG siting map</h1>
+      <div class="subtitle">The siting rules, 5 TPD plant economics, data sources, and map setup behind the tool.</div>
+    </div>
+    <a href="biocng-hotspots-map.html" class="btn-back">&larr; Back to map</a>
+  </header>
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <span class="sec-num">01 / The Problem</span>
+    <h2>Why Bio-CNG plants struggle after commissioning</h2>
+    <p>
+      India's SATAT policy targets 5,000 Compressed Biogas (Bio-CNG) plants, yet fewer than 150 run at commercial scale today. When you look at plants across Uttar Pradesh, Maharashtra, and Punjab, they rarely fail because of digester chemistry. They fail because of two basic siting errors made before construction starts:
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Constraint 1: Transport Distance</div>
+        <div class="card-stat" style="color: var(--brick);">Under 15 km radius</div>
+        <div class="card-desc">
+          Wet agricultural waste (sugar pressmud, cattle dung, or green residue) is heavy and low in energy density. Hauling 55 tonnes per day beyond 15 to 25 km pushes trucking costs past ₹350 per tonne and wipes out operating margins.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Constraint 2: Groundwater Permits</div>
+        <div class="card-stat">2,500 litres / tonne</div>
+        <div class="card-desc">
+          Anaerobic digesters require roughly 2,500 litres of water per tonne of dry feedstock to keep the slurry flowing. Siting inside an over-exploited water block (&gt;100% extraction) leads to permit rejections from the Central Ground Water Board (CGWB).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <span class="sec-num">02 / The Scoring Model</span>
+    <h2>How the 24 districts are scored</h2>
+    <p>
+      Instead of plotting raw crop acreage alone, each district is scored out of 100 across three practical checks:
+    </p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">1. Haul Radius (40%)</div>
+        <div class="card-stat">55 TPD supply</div>
+        <div class="card-desc">
+          Uses district crop production data from UPAg to estimate how many kilometres a plant must reach to gather 20,000 tonnes of waste a year.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Collection Ease (30%)</div>
+        <div class="card-stat">Mill vs. Field</div>
+        <div class="card-desc">
+          Sugar mills (pressmud) and dairy co-ops (dung) score highest because waste is already gathered at one point. Field paddy straw requires 100+ balers in a 20-day harvest window.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">3. Water Safety (30%)</div>
+        <div class="card-stat">CGWB 2025</div>
+        <div class="card-desc">
+          Cross-checks each district against the CGWB 2025 groundwater report. Safe blocks (&lt;70% extraction) get smooth permits; over-exploited blocks (&gt;100%) trigger a water alert.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <span class="sec-num">03 / Unit Economics</span>
+    <h2>How one 5 TPD plant makes money</h2>
+    <p>
+      All revenue and capacity numbers on the map are based on a standard <strong>5 Tonnes Per Day (5 TPD)</strong> Compressed Biogas plant under Ministry of Petroleum (SATAT) and Ministry of Chemicals (MDA) pricing:
+    </p>
+    <div class="table-wrap">
+      <table class="econ-table">
+        <thead>
+          <tr>
+            <th>Line Item</th>
+            <th>Volume / Calculation</th>
+            <th>Annual Figure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Raw waste input</strong></td>
+            <td>55 tonnes/day of pressmud, straw, or dung slurry</td>
+            <td class="mono">20,075 tonnes / yr</td>
+          </tr>
+          <tr>
+            <td><strong>Revenue 1: Green gas (CBG)</strong></td>
+            <td>5,000 kg/day &times; 365 days sold to IOCL/BPCL @ ₹60/kg</td>
+            <td class="mono">₹10.95 Cr / yr</td>
+          </tr>
+          <tr>
+            <td><strong>Revenue 2: Organic manure (FOM)</strong></td>
+            <td>15 tonnes/day solid manure &times; 365 days @ ₹3/kg</td>
+            <td class="mono">₹1.64 Cr / yr</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Total annual revenue</strong></td>
+            <td>Combined compressed gas + fermented organic manure</td>
+            <td class="mono">₹12.60 Cr / yr</td>
+          </tr>
+          <tr>
+            <td><strong>Operating expenses (OPEX)</strong></td>
+            <td>Raw waste purchase, local trucking, power, enzymes, staff</td>
+            <td class="mono">₹5.20 Cr / yr</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>Operating profit (EBITDA)</strong></td>
+            <td>~58% operating margin at steady capacity</td>
+            <td class="mono">₹7.40 Cr / yr</td>
+          </tr>
+          <tr>
+            <td><strong>Plant setup cost (CAPEX)</strong></td>
+            <td>Digesters, gas upgrading, cascades, civil works</td>
+            <td class="mono">₹35.0 Cr (~4.5 yr payback)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <span class="sec-num">04 / Built on HFN Maps &amp; Open APIs</span>
+    <h2>Credit to HFN (maps.hfn.ag) and underlying data layers</h2>
+    <p>
+      This siting tool was conceived and built directly on top of the open agricultural and groundwater spatial layers published by <strong><a href="https://maps.hfn.ag/" target="_blank" rel="noopener" style="color: var(--ink);">HFN Maps (maps.hfn.ag)</a></strong>.
+    </p>
+    <div class="note-box" style="margin-bottom: 14px;">
+      <strong>How we used HFN APIs &amp; spatial layers:</strong><br>
+      <code>maps.hfn.ag</code> cleans and exposes district-level Indian agricultural production data (from the Ministry of Agriculture UPAg portal) alongside block-level hydrogeological extraction data (from the Central Ground Water Board CGWB 2025 report). By combining HFN's crop acreage layers with groundwater extraction percentages, we were able to filter out districts that look rich in crop waste on paper but would fail groundwater NOC permits in practice.
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">HFN &amp; Public Data Layers</div>
+        <div class="card-desc">
+          &bull; <strong><a href="https://maps.hfn.ag/" target="_blank" rel="noopener" style="color: var(--ink);">HFN Maps (maps.hfn.ag)</a>:</strong> Core spatial API and district data aggregation for crop production and water stress.<br>
+          &bull; <strong>UPAg Portal:</strong> District crop acreage, yield, and biomass residue ratios.<br>
+          &bull; <strong>CGWB 2025:</strong> Central Ground Water Board groundwater extraction telemetry.<br>
+          &bull; <strong>SATAT &amp; MDA Circulars:</strong> MoPNG ₹60/kg CBG floor price and ₹3/kg organic manure norms.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Map &amp; Frontend Setup</div>
+        <div class="card-desc">
+          &bull; <strong>Survey of India Boundary:</strong> Uses an embedded vector polygon showing the complete official Government of India borders for Jammu &amp; Kashmir, Ladakh, and Arunachal Pradesh.<br>
+          &bull; <strong>Leaflet 1.9.4 + Vanilla JS:</strong> Self-contained HTML file with synchronized map pins, 15 km collection rings, and district directory table.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Bio-CNG Siting Map &middot; Methodology &amp; Data Notes</span>
+    <span><a href="biocng-hotspots-map.html">&larr; Return to interactive map</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
