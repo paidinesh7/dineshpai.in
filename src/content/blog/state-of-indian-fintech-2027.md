@@ -1,62 +1,52 @@
 ---
 date: '2026-12-18'
-title: "The State of Indian Fintech for 2027: In Numbers"
+title: "Indian financial services in numbers: 2027 edition"
 tags: [fintech, markets, economics, data]
 author: dinesh
-description: "Revisiting my 2023 financial services numbers: how UPI crossed 25 billion monthly transactions, mutual fund SIPs doubled to ₹32,490 Cr/month, and RBI and SEBI forced fintech from free distribution into balance-sheet reality."
+description: "An update to my 2023 post on Indian financial services. Looking at the numbers for UPI, mutual funds, F&O, lending, and insurance as we head into 2027."
 ---
 
-<div class="blog-tldr">
-  <div class="blog-tldr-label">TL;DR</div>
-  <ul>
-    <li><strong>Phase 1 (2016 to 2023) was about free distribution; Phase 2 (2024 to 2027) is about balance-sheet reality:</strong> Onboarding users via UPI and eKYC is now a commodity. Between RBI's lending rules and SEBI's derivatives curbs, regulatory arbitrage is over.</li>
-    <li><strong>Capital markets pivoted from F&amp;O turnover to SIP compounding:</strong> Since my September 2023 post, mutual fund AUM nearly doubled from ₹46.4 lakh crore to ₹82.6 lakh crore and monthly SIP inflows more than doubled from ₹15,245 crore to ₹32,490 crore, while SEBI's 6-step F&amp;O curbs cut index options volume by 51% in FY26.</li>
-    <li><strong>Unsecured BNPL stalled while Account Aggregator and secured credit scaled:</strong> RBI's 125% to 150% risk-weight hike and 5% FLDG cap cooled unsecured personal loan growth from 31% to 12% YoY. Meanwhile, Account Aggregator (Sahamati) enabled ₹3.82 lakh crore across 3.68 crore loans in FY26 (8.4% of all retail and MSME credit).</li>
-    <li><strong>Payments monetizes through hardware and credit, not MDR:</strong> UPI crossed 25.47 billion monthly transactions (₹31.53 lakh crore/month), with 63% of volume in merchant scans. With debit MDR at zero, the profit pool lives in 5 crore+ Soundboxes, daily-deducted merchant loans (EDI), and RuPay Credit Cards on UPI.</li>
-  </ul>
-</div>
+Back in September 2023, right before the Cricket World Cup here in India, I wrote a post called [Indian financial services in numbers](/blog/indian-financial-service-in-numbers). The whole reason I wrote it was pretty simple. I had blanked on a couple of basic economy stats at a speaking event the month before, and I wanted one place where I could write down the market sizes for banking, debt, insurance, stock markets, and fintech.
 
-In September 2023, right before the Cricket World Cup in India, I wrote a long post titled [Indian financial services in numbers](/blog/indian-financial-service-in-numbers) to document the size of our banking, debt, insurance, capital markets, and fintech sectors.
+Three and a half years have passed since then. A few weeks ago, I went back and read that post again.
 
-At the time, demat accounts had just crossed 10 crore, monthly mutual fund SIP inflows were ₹15,245 crore, Mutual Fund AUM stood at ₹46.37 lakh crore, and UPI had recently hit 10 billion transactions a month.
+What surprised me wasn't just how much the numbers grew. Almost every big metric has roughly doubled since 2023. What really changed is how financial services businesses in India actually make money, and what regulators will and won't allow anymore.
 
-Looking back three and a half years later as we head into 2027, two things happened at the same time. First, the sheer scale of digital financial adoption in India roughly doubled again. Second, the rules of how you build and monetize a fintech company in India changed completely.
+Until 2023, most of fintech in India was a distribution game. Thanks to Aadhaar, eKYC, and UPI, getting a user to download an app and open an account became very cheap. Venture capital was easy to raise, so if you gave away free payments, free stock trades, or quick ₹10,000 personal loans, you could show a great user growth chart and raise your next round.
 
-From 2016 to 2023, Indian fintech was largely a **distribution land-grab**. India Stack (Aadhaar, eKYC, UPI) dropped the cost of onboarding a customer by 90%, and cheap venture capital funded customer acquisition. If you built a clean mobile app and gave away free payments, zero-fee trading, or instant ₹10,000 personal loans, you could put up a hockey-stick user chart.
+The last three years were a reality check. Between the RBI and SEBI, almost every business model built on regulatory gray areas got shut down. Today, getting someone to install an app is the easy part. Keeping your licence clean, managing credit risk when borrowers default, and actually making a profit after all costs is where the real work is.
 
-Between late 2023 and 2026, the Reserve Bank of India (RBI) and the Securities and Exchange Board of India (SEBI) systematically closed every business model that relied on regulatory gray zones or retail over-leverage. Heading into 2027, UI and distribution are table stakes. The only thing that matters now is **what sits behind the glass**: your cost of capital, underwriting quality, regulatory license, and net profit (PAT).
-
-Here is where Indian financial services and fintech stand today in verified numbers, and how they compare to my 2023 notes. *(You can also flip through the companion 6-slide visual brief on the [Data page](/data#state-of-indian-fintech-2027)).*
+So I thought I would redo the exercise from 2023 and put the latest numbers in one place. *(I have also put the charts into a short [6-slide deck on the Data page](/data#state-of-indian-fintech-2027) if you prefer flipping through slides).*
 
 ---
 
-## 1. The 2023 vs. 2027 Scoreboard
+## How the numbers moved since 2023
 
-Before diving into each vertical, here is how the core numbers from my September 2023 post have moved over the past three and a half years:
+Here is a quick look at the numbers I quoted in September 2023 compared to where we are now at the end of 2026:
 
-| Metric | Sept 2023 Post | Late 2026 / Heading Into 2027 | Change | Primary Source |
-| :--- | :--- | :--- | :--- | :--- |
-| **UPI Monthly Volume** | 10.0 Billion txns | **25.47 Billion txns** | **+155%** | NPCI |
-| **UPI Annual Value (FY26)** | ~₹139 Lakh Cr | **₹314.23 Lakh Cr** (24,162 Cr txns) | **+126%** | NPCI |
-| **Total Demat Accounts** | 10.0 Crore | **23.77 Crore** (13.7 Cr unique PANs) | **+138%** | CDSL / NSDL / NSE |
-| **Mutual Fund Industry AUM** | ₹46.37 Lakh Cr | **₹82.64 Lakh Cr** (6.14 Cr unique PANs) | **+78%** | AMFI |
-| **Monthly SIP Inflow** | ₹15,245 Crore | **₹32,490 Crore** (10.06 Cr SIP accounts) | **+113%** | AMFI |
-| **Account Aggregator Credit** | <₹0.25 Lakh Cr | **₹3.82 Lakh Cr** (3.68 Cr loans in FY26) | **15x+** | Sahamati / DFS |
-| **Index F&O Contract Volume** | Multi-year peak | **Down 51% YoY in FY26** | **-51%** | SEBI Annual Report |
-| **Unsecured Personal Loan Growth** | +31% YoY | **+11% to 13% YoY** | **-1900 bps** | RBI FSR / CARE |
-| **Insurance Penetration (% GDP)** | 4.2% of GDP | **3.8% of GDP** (Global avg: 7.0%) | **-40 bps** | IRDAI / Swiss Re |
+| Sector / Metric | Sept 2023 Post | Late 2026 | Source |
+| :--- | :--- | :--- | :--- |
+| **UPI monthly volume** | 10.0 billion txns | **25.47 billion txns** | NPCI |
+| **UPI annual value** | ~₹139 lakh cr | **₹314.23 lakh cr** (FY26) | NPCI |
+| **Total demat accounts** | 10.0 crore | **23.77 crore** (13.7 cr unique PANs) | CDSL / NSDL / NSE |
+| **Mutual fund AUM** | ₹46.37 lakh cr | **₹82.64 lakh cr** | AMFI |
+| **Monthly SIP inflows** | ₹15,245 crore | **₹32,490 crore** (10.06 cr accounts) | AMFI |
+| **Loans via Account Aggregator** | <₹25,000 crore | **₹3.82 lakh cr** (3.68 cr loans in FY26) | Sahamati |
+| **Index F&O contract volume** | Multi-year peak | **Down 51% YoY in FY26** | SEBI Annual Report |
+| **Unsecured personal loan growth** | 31% YoY | **11% to 13% YoY** | RBI / CARE |
+| **Insurance penetration (% of GDP)** | 4.2% | **3.8%** (World avg: 7.0%) | IRDAI |
 
 ---
 
-## 2. Capital Markets & Wealth: Speculation Halved, SIPs Doubled
+## 1. Stock markets and mutual funds
 
-In 2023, the biggest debate in Indian capital markets was whether the post-COVID retail boom was just a passing speculative phase. Looking at the data at the end of 2026, the market split into two very different tracks.
+When I wrote the 2023 post, mutual fund AUM had grown four-fold in nine years, from ₹10 lakh crore in May 2014 to ₹46.37 lakh crore in July 2023. Monthly SIP inflows had just hit ₹15,245 crore.
 
-On the long-term savings side, household participation compounded faster than almost anyone expected. Total Mutual Fund AUM grew from ₹10 lakh crore in May 2014 to ₹46.37 lakh crore in July 2023, and crossed **₹82.64 lakh crore** in 2026. Contributing SIP accounts passed the **10.06 crore** mark, bringing in **₹32,490 crore every single month** (~₹3.9 lakh crore a year). SIP assets alone now stand at **₹17.86 lakh crore**, or more than a fifth of the entire mutual fund industry.
+Look at those numbers today. Mutual fund AUM has crossed **₹82.64 lakh crore**. Active SIP accounts crossed **10.06 crore**, and monthly SIP money coming in every month is now **₹32,490 crore**. That is nearly ₹3.9 lakh crore a year of steady domestic money entering the market like clockwork.
 
 <div class="blog-chart">
-  <div class="blog-chart-title">Indian Mutual Fund AUM (2014 to 2026)</div>
-  <p class="blog-chart-sub">Total industry Assets Under Management (₹ Lakh Crore) &middot; AMFI</p>
+  <div class="blog-chart-title">Mutual Fund AUM in India (2014 to 2026)</div>
+  <p class="blog-chart-sub">Total assets under management (₹ Lakh Crore) &middot; AMFI</p>
   <div class="blog-bars">
     <div class="blog-bar-row">
       <span class="blog-bar-label">May 2014</span>
@@ -73,49 +63,48 @@ On the long-term savings side, household participation compounded faster than al
       </div>
     </div>
     <div class="blog-bar-row">
-      <span class="blog-bar-label">July 2023 (Previous Blog)</span>
+      <span class="blog-bar-label">July 2023 (My last post)</span>
       <div class="blog-bar-track">
         <span class="blog-bar-fill amber" style="width: 56%;"></span>
         <span class="blog-bar-val" style="left: calc(56% + 8px);">₹46.4L Cr</span>
       </div>
     </div>
     <div class="blog-bar-row">
-      <span class="blog-bar-label">Late 2026 (Current)</span>
+      <span class="blog-bar-label">Late 2026</span>
       <div class="blog-bar-track">
         <span class="blog-bar-fill green" style="width: 92%;"></span>
         <span class="blog-bar-val" style="left: calc(92% + 8px);">₹82.6L Cr</span>
       </div>
     </div>
   </div>
-  <p class="blog-chart-note">Individual investors now hold 64% of total Mutual Fund AUM, with 10.06 crore active SIP accounts contributing ₹32,490 Cr/month.</p>
+  <p class="blog-chart-note">Individual investors hold 64% of total mutual fund assets. Still, unique mutual fund investors by PAN are only 6.14 crore.</p>
 </div>
 
-At the same time, the headline demat number (**23.77 crore accounts**, with 19.10 crore on CDSL and 4.67 crore on NSDL) still needs the same reality check Nithin wrote about in 2021. Because many active traders open accounts across two or three brokers, unique registered investors by PAN on the NSE sit at **13.7 crore**, and unique mutual fund investors sit at **6.14 crore** (still just ~4.2% of our population).
+On the broking side, total demat accounts went from 4.1 crore in FY20 to 10 crore in 2023, and sit at **23.77 crore** today (19.10 crore with CDSL and 4.67 crore with NSDL).
 
-The biggest structural change in capital markets over the last two years came from SEBI. After SEBI's multi-year study confirmed that 93% of individual F&O traders lost money (losing over ₹1.8 lakh crore in aggregate over three years), SEBI stepped in with six strict derivatives rules: raising minimum contract sizes, restricting weekly index expiries to a single benchmark index per exchange, mandating upfront collection of option premiums, and removing calendar-spread margin benefits on expiry day, alongside the Union Budget's STT hike.
+Of course, the caveat Nithin pointed out back in 2021 still holds true. Demat accounts are not unique people. If you check NSE's unique registered investors by PAN, the number is **13.7 crore**. And if you look at unique people who have invested in mutual funds, it is **6.14 crore**. So even after this huge run, only about 4% to 5% of India's population truly invests in financial markets.
 
-The impact was immediate: **overall index options contract volumes dropped by 51% in FY26**, and the number of active individual F&O traders shrank for the first time in a decade.
+The other big story in capital markets was F&O. For three years after COVID, weekly index options volume grew at a crazy pace. Then SEBI published its study showing that 93% of individual F&O traders lost money, with total retail losses crossing ₹1.8 lakh crore over three years.
 
-For stockbrokers and wealthtech platforms heading into 2027, the takeaway is clear: you can no longer build a brokerage business model assuming weekly zero-day-to-expiry (0DTE) option turnover will grow 40% a year forever. The profit pool in capital markets is shifting toward:
-1. **Margin Trading Facility (MTF):** Financing cash-equity delivery positions for investors with skin in the game.
-2. **Loan Against Mutual Funds and Shares (LAMF):** Unlocking low-cost liquidity against the ₹82.6 lakh crore sitting in mutual funds and demat holdings.
-3. **Conflict-free wealth and advisory:** Helping households who graduated via ₹5,000 SIPs manage ₹25 lakh to ₹2 crore portfolios across equities, bonds, REITs, and global assets.
+SEBI stepped in hard. They increased minimum lot sizes, limited weekly index expiries to one benchmark per exchange, required upfront collection of option premiums, and removed expiry-day calendar spread benefits. The government also raised STT on derivatives.
+
+The result? **Options contract volumes across the market fell by 51% in FY26**, and the number of individual F&O traders dropped for the first time in ten years.
+
+For anyone building in capital markets, this changes the math. For a few years, brokers could rely on weekly options trading to pay for everything else. With F&O volumes coming down to earth, brokers have had to focus on Margin Trading Facility (MTF), loans against mutual funds and shares, and helping people manage their long-term portfolios.
 
 ---
 
-## 3. Lending & Credit: Unsecured BNPL Stalled; Account Aggregator & Secured Credit Took Over
+## 2. Lending: What happened after the unsecured loan boom?
 
-Between 2021 and 2023, the most popular pitch in Indian fintech was "digital lending to the new-to-credit user." Hundreds of apps partnered with NBFCs, offered 100% First Loss Default Guarantees (FLDG) behind the scenes, and disbursed ₹10,000 to ₹50,000 unsecured personal loans in three clicks.
+If you attended any fintech event in 2022 or 2023, half the startups were doing unsecured personal loans or Buy Now Pay Later (BNPL). The playbook was simple. Partner with an NBFC, give them a 100% default guarantee (FLDG) on the side, and hand out ₹10,000 to ₹50,000 loans in two minutes on an app.
 
-In late 2023, the RBI pulled the emergency brake in two ways:
-1. **The Digital Lending Guidelines & 5% FLDG Cap:** The RBI capped default guarantees between fintechs (LSPs) and regulated lenders (REs) at **5.0%** of the loan portfolio, killing the "rent-a-license" model overnight.
-2. **The Risk-Weight Hike:** The RBI increased risk weights on unsecured consumer credit, credit cards, and bank lending to NBFCs by 25 percentage points (to 125% and 150%).
+Then two things happened. First, the RBI capped FLDG at **5%** under its Digital Lending Guidelines. Second, in November 2023, the RBI raised risk weights on unsecured personal loans and bank loans to NBFCs by 25 percentage points (to 125% and 150%).
 
-As bank funding to NBFCs became more expensive and over-leveraged retail borrowers (many holding 4 or more concurrent app loans) began defaulting on small-ticket personal loans, **unsecured personal loan growth slowed sharply from over 31% YoY in FY23 down to 11% to 13% YoY in FY26**.
+That one move by the RBI cooled down the entire market. Bank loans to NBFCs got pricier, and small fintech lenders started seeing defaults from borrowers who had taken four or five separate app loans at the same time. Growth in unsecured personal loans dropped from **31% YoY in FY23 to around 12% YoY in FY26**.
 
 <div class="blog-chart">
-  <div class="blog-chart-title">The Great Indian Credit Pivot (FY23 vs. FY26)</div>
-  <p class="blog-chart-sub">How regulatory tightening shifted digital lending from unsecured BNPL to AA &amp; secured assets</p>
+  <div class="blog-chart-title">How Lending Shifted (FY23 vs. FY26)</div>
+  <p class="blog-chart-sub">Unsecured consumer credit slowed down, while Account Aggregator lending took off</p>
   <div class="blog-bars">
     <div class="blog-bar-row">
       <span class="blog-bar-label">Unsecured Personal Loan Growth (FY23)</span>
@@ -132,64 +121,74 @@ As bank funding to NBFCs became more expensive and over-leveraged retail borrowe
       </div>
     </div>
     <div class="blog-bar-row">
-      <span class="blog-bar-label">Account Aggregator Loans (FY23)</span>
+      <span class="blog-bar-label">Loans via Account Aggregator (FY23)</span>
       <div class="blog-bar-track">
         <span class="blog-bar-fill" style="width: 6%;"></span>
         <span class="blog-bar-val" style="left: calc(6% + 8px);">₹0.22L Cr</span>
       </div>
     </div>
     <div class="blog-bar-row">
-      <span class="blog-bar-label">Account Aggregator Loans (FY26)</span>
+      <span class="blog-bar-label">Loans via Account Aggregator (FY26)</span>
       <div class="blog-bar-track">
         <span class="blog-bar-fill green" style="width: 92%;"></span>
         <span class="blog-bar-val" style="left: calc(92% + 8px);">₹3.82L Cr</span>
       </div>
     </div>
   </div>
-  <p class="blog-chart-note">Source: RBI Financial Stability Report &amp; Sahamati FY26 Annual Data (3.68 Cr loans disbursed via AA in FY26).</p>
+  <p class="blog-chart-note">Source: RBI Financial Stability Report &amp; Sahamati FY26 data.</p>
 </div>
 
-While flashy BNPL apps struggled, two much healthier shifts happened underneath:
+While small unsecured loans slowed down, two other parts of lending grew quietly:
 
-* **Account Aggregator (AA) became real underwriting infrastructure:** According to Sahamati data, Indian users have now linked **35.2 crore bank accounts** and fulfilled over **50 crore data consents**. In FY26 alone, lenders disbursed **₹3.82 lakh crore (~$45B+) across 3.68 crore loans** using Account Aggregator data. That represents **8.4% of all retail and MSME lending in India**. Instead of underwriting tamper-prone PDF bank statements, lenders now pull cryptographically verified cash-flow, GST, and investment data in seconds.
-* **The pivot to secured and cash-flow backed credit:** To protect their return on equity under higher risk weights, NBFCs and fintechs shifted toward **Gold Loans**, **Loan Against Mutual Funds/Securities (LAMF)**, **Secured MSME Loan Against Property (LAP)**, and **productive green assets** (rooftop solar and commercial EV fleets where fuel/electricity savings pay the EMI).
+First, **Account Aggregator (AA)** actually started working at scale. Back in 2022, AA was mostly a slide in pitch decks. According to Sahamati, Indians have now linked **35.2 crore bank accounts** and approved over **50 crore consent requests**. In FY26 alone, **₹3.82 lakh crore of loans** (across 3.68 crore loan accounts) were disbursed using AA data. That is **8.4% of all retail and MSME lending in India**. Instead of asking borrowers to email PDF bank statements that can easily be doctored, banks and NBFCs pull verified cash-flow and GST data directly.
 
----
-
-## 4. Payments: 25.5 Billion UPI Scans a Month, Zero MDR, and Where the Money Is Made
-
-In January 2023, UPI had just crossed 10 billion monthly transactions. By late 2026, UPI crossed **25.47 billion transactions a month** worth **₹31.53 lakh crore a month** (processing over **₹1 lakh crore every single day**). For the full financial year FY26, UPI processed **24,162 crore (241.6 billion) transactions** totaling **₹314.23 lakh crore**.
-
-Beneath the headline numbers, the split between volume and value tells the real story of how Indians use UPI:
-* **63% of all UPI transactions by volume** are Person-to-Merchant (P2M) scans, mostly small-ticket purchases under ₹500.
-* **71% of all UPI transactions by rupee value** are still Person-to-Person (P2P) transfers.
-
-Because the government and RBI kept Merchant Discount Rates (MDR) at zero for standard bank-to-bank UPI transactions, pure consumer payment apps cannot make money on payments alone. Instead, the entire payments profit pool in India migrated into three adjacent layers:
-
-1. **Merchant Hardware Subscriptions (Soundboxes & Smart POS):** Over 5 crore audio soundboxes and smart POS devices sit on kirana counters across India, generating ₹100 to ₹250 per month in hardware rental fees and locking in the merchant relationship.
-2. **Merchant Working Capital via Equated Daily Instalments (EDI):** Because a payment aggregator sees a shopkeeper's daily QR code cash flows every evening, they can originate ₹50,000 to ₹5 lakh merchant working capital loans and automatically deduct ₹300 a day from the evening settlement before it hits the bank account.
-3. **RuPay Credit Cards on UPI:** By linking RuPay credit cards directly to UPI QR codes, banks and payment apps brought 1.5% to 2.0% merchant MDR (for transactions above ₹2,000) and revolving credit interest yields onto standard UPI rails without needing physical card swipe machines.
+Second, lenders moved back to **secured loans**. Gold loans grew rapidly as gold prices went up. Loans against mutual funds (LAMF) also picked up, because with ₹82.6 lakh crore sitting in mutual funds, letting an investor borrow at 10.5% against their units is much safer than giving them an unsecured personal loan at 24%.
 
 ---
 
-## 5. Banking & Insurance: Strong Balance Sheets, Stubborn Penetration
+## 3. Payments: 25 billion UPI transactions and zero MDR
 
-In my 2023 post, I noted that Indian bank credit had hovered around 50% to 53% of GDP for over a decade. Today, Indian banks are in their best balance-sheet shape in twenty years, with system Gross NPAs down to a 15-year low of **2.4%** (which is why foreign strategic investors poured ₹1.81 lakh crore into Indian private banks and NBFCs across 9 major deals in 2025 and 2026).
+In my 2023 post, I wrote that UPI had grown 200x in six years to hit 10 billion transactions a month, and that it might touch 1 billion transactions a day by 2025.
 
-Yet two structural bottlenecks remain wide open:
-* **The Deposit & MSME Credit Gap:** Even with healthy balance sheets, India's bank credit-to-GDP ratio is still only **~56%** (compared to 150%+ in major economies). At the same time, household money moving into mutual funds and equities has tightened bank deposit growth, pushing the banking system's Credit-Deposit (CD) ratio near 80%. Extending affordable production credit to rural entrepreneurs and small manufacturers outside the top 15 cities remains India's largest unsolved financial problem.
-* **The Insurance Penetration Paradox:** In 2021-22, India's insurance penetration was 4.2% of GDP. By 2025-26, IRDAI data shows penetration actually dipped to **~3.8% of GDP** (~2.8% Life, ~1.0% Non-Life), compared to the global average of 7.0%.
+We are pretty close. In October 2026, UPI crossed **25.47 billion transactions in a single month**, moving **₹31.53 lakh crore** (over ₹1 lakh crore a day). For the full year FY26, UPI processed **24,162 crore transactions worth ₹314.23 lakh crore**.
 
-Why did insurance penetration stay flat despite thousands of insurtech apps? Because term life and comprehensive retail health insurance are high-trust, high-anxiety products. Nobody wakes up and buys a ₹25,000 health policy impulse-style from a banner ad. The companies that succeeded in India (like PB Fintech in public markets and our portfolio company Ditto) proved that **unconflicted human advisory and hands-on claims support** are essential. With hospital medical inflation running at 12% to 14% a year in India, fixing hospital claims workflows, cashless outpatient (OPD) care, and preventive diagnostics is where the real work lies over the next decade.
+What is interesting is the split between paying shops and sending money to friends:
+* **63% of all UPI transactions by count** are merchant payments (P2M), mostly small payments under ₹500.
+* **71% of the total rupee value** is still person-to-person (P2P) transfers.
+
+Since MDR on normal bank-to-bank UPI transactions is still zero, payment apps had to figure out how to pay their server bills and make a profit. Practically all the revenue in payments now comes from three places:
+
+1. **Soundboxes and POS devices:** More than 5 crore merchants now pay ₹100 to ₹250 a month for audio soundboxes and card machines.
+2. **Merchant daily-deduction loans (EDI):** Payment companies lend ₹50,000 to ₹3 lakh to small shopkeepers and deduct ₹200 or ₹300 every evening directly from their QR code settlement.
+3. **RuPay credit cards on UPI:** Linking RuPay credit cards to UPI brought 1.5% to 2% merchant MDR back into the picture for transactions above ₹2,000.
+
+Without merchant hardware or credit, a standalone consumer UPI app still has no way to make money.
 
 ---
 
-## 6. Five Takeaways for Founders and Investors Heading Into 2027
+## 4. Banking and insurance: The gap that hasn't closed
 
-If we step back and look at what changed between 2023 and 2027, five rules stand out for anyone building or investing in Indian fintech:
+In 2023, I wrote about how Indian banks had cleaned up their bad loans from the 2010s, with PSU banks crossing ₹1 lakh crore in annual profit.
 
-1. **Distribution is a commodity; underwriting and compliance are the moat:** Getting 5 million downloads via UPI or eKYC is no longer a defensible business. Durable fintechs own either a regulated balance sheet, a proprietary underwriting/collections loop, or deep B2B software lock-in inside banks and enterprises.
-2. **Never build a business model on regulatory arbitrage:** Every startup that treated an RBI or SEBI gray zone as a "growth hack" (100% FLDG rent-a-NBFC models, prepaid card loading loops, non-compliant KYC wallets, or gamified 0DTE options) was forced to pivot or shut down. Align with the regulator's intent on Day 1.
-3. **Asset-backed credit beats subprime unsecured lending:** With ₹82.6 lakh crore in Mutual Fund AUM, 23.7 crore demat accounts, and rising household gold values, building low-cost secured credit rails (like LAMF, MTF, and secured MSME working capital) is far more durable than chasing 36% APR payday loans.
-4. **Public markets reward PAT and operating leverage, not GMV:** The performance of listed Indian fintechs (PB Fintech, Paytm's post-restructuring turnaround to net profitability, Groww, and incoming IPOs) proved that once customer acquisition costs stabilize and cross-sell kicks in, Indian digital financial platforms generate strong operating leverage. Public investors will pay a premium for real net profit, and nothing for subsidized volume.
-5. **The hinterland and MSME opportunity is still Day 1:** Most consumer fintech apps still fight over the same 1.62 crore Indians who file income tax returns above ₹10 lakh. Building low-cost credit, crop/weather protection, and supply-chain financing that actually works for small manufacturers, traders, and farmers in semi-urban and rural India is the real ten-year prize.
+Today, Indian bank balance sheets are even cleaner. Gross NPAs across the banking system are down to a 15-year low of **2.4%**. That is a big reason why foreign banks and financial groups (like SMBC, Emirates NBD, and MUFG) put ₹1.81 lakh crore into buying stakes in Indian private banks and NBFCs over the last two years.
+
+Still, the underlying problem I mentioned in 2023 hasn't changed much. Total bank credit in India is still around **56% of GDP**, which is tiny compared to developed countries (and China at 180%+). And because households are putting more of their savings into mutual funds instead of low-interest savings accounts, banks are having to fight hard for deposits, pushing the system credit-to-deposit ratio close to 80%. Small businesses and rural entrepreneurs outside big cities are still starved for affordable working capital.
+
+Insurance is a similar story. In 2021-22, India's insurance penetration was 4.2% of GDP. By 2025-26, IRDAI numbers show it actually slipped to **3.8% of GDP** (about 2.8% for life insurance and 1.0% for non-life), while the world average sits around 7%.
+
+Why hasn't digital distribution fixed insurance penetration the way it fixed demat accounts or payments?
+
+Because people don't buy term life or health insurance for fun. It is a complicated product where the fine print matters when someone is in a hospital bed. Pure self-serve apps didn't work here. What has worked, both for listed players like Policybazaar (PB Fintech) and for our portfolio company Ditto, is **patient, no-spam human advice** paired with real help when a family actually has to file a claim. With hospital bills rising 12% to 14% a year in India, solving claims processing and outpatient (OPD) care is still wide open.
+
+---
+
+## Where does this leave us for 2027?
+
+Looking across all these numbers, a few simple lessons stand out for me:
+
+* **Building the app is no longer the hard part.** Ten years ago, getting KYC and payments to work on a phone was a real technical moat. Today, anyone can plug into India Stack in a couple of weeks. What separates durable financial businesses now is how they underwrite risk, how low they keep their customer acquisition cost, and how seriously they take compliance.
+* **Regulators set the boundaries.** Whether it was RBI stopping 100% FLDG arrangements, pausing Paytm Payments Bank over KYC issues, raising risk weights on unsecured loans, or SEBI cutting down weekly options speculation, the message is consistent. If a business model relies on a loophole or hurts retail customers, the regulator will eventually shut it down.
+* **Public markets reward real profits.** Over the last two years, listed fintechs in India (like PB Fintech, Paytm turning profitable after cutting burn, and Groww) showed that once you stop subsidizing users and start cross-selling, digital distribution has huge operating leverage. Indian public market investors are happy to pay good multiples for real PAT, and zero for fake GMV.
+* **The real work outside the top 1.6 crore taxpayers is barely 10% done.** Most fintech startups still fight over the same 1.62 crore Indians who file income tax returns above ₹10 lakh. Figuring out how to lend to small manufacturers, local traders, and farmers in Tier-3 towns and villages without losing your shirt on collections is a much harder problem. And that is probably where the best financial companies of the next decade will be built.
+
+As always, I might have missed a few nuances here. If you spot any numbers that need correcting or have thoughts on where things are headed, do drop me a note on [X (@dineshpaii)](https://x.com/dineshpaii) or [LinkedIn](https://www.linkedin.com/in/paidinesh1/).
