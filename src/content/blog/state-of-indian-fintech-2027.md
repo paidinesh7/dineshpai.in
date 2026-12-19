@@ -28,13 +28,14 @@ Here is a quick look at the numbers I quoted in September 2023 compared to where
 | :--- | :--- | :--- | :--- |
 | **UPI monthly volume** | 10.0 billion txns | **25.47 billion txns** | NPCI |
 | **UPI annual value** | ~₹139 lakh cr | **₹314.23 lakh cr** (FY26) | NPCI |
-| **Total demat accounts** | 10.0 crore | **23.77 crore** (13.7 cr unique PANs) | CDSL / NSDL / NSE |
-| **Mutual fund AUM** | ₹46.37 lakh cr | **₹82.64 lakh cr** | AMFI |
-| **Monthly SIP inflows** | ₹15,245 crore | **₹32,490 crore** (10.06 cr accounts) | AMFI |
+| **Total demat accounts** | 10.0 crore | **23.8 crore** (~13.0 cr unique NSE PANs) | CDSL / NSDL / NSE |
+| **NSE active trading clients (12M)** | ~3.1 crore (1.6 cr in 2021) | **~4.7 crore** | NSE |
+| **Mutual fund AUM & unique PANs** | ₹46.37 lakh cr (~4.0 cr PANs) | **₹82.6 lakh cr** (6.14 cr unique PANs) | AMFI |
+| **Monthly SIP inflows** | ₹15,245 crore | **₹32,490 crore** (10.06 cr SIP accounts) | AMFI |
 | **Loans via Account Aggregator** | <₹25,000 crore | **₹3.82 lakh cr** (3.68 cr loans in FY26) | Sahamati |
-| **Index F&O contract volume** | Multi-year peak | **Down 51% YoY in FY26** | SEBI Annual Report |
-| **Unsecured personal loan growth** | 31% YoY | **11% to 13% YoY** | RBI / CARE |
-| **Insurance penetration (% of GDP)** | 4.2% | **3.8%** (World avg: 7.0%) | IRDAI |
+| **Index F&O turnover & active traders** | Multi-year peak | **Notional ADTO down ~29%; traders down ~20%** | SEBI / NSE |
+| **Unsecured personal loan growth** | ~28% to 31% YoY | **~11% to 12% YoY** | RBI FSR |
+| **Insurance penetration (% of GDP)** | 4.2% | **3.7%** (Life 2.7%, Non-Life 1.0%) | IRDAI |
 
 ---
 
@@ -80,15 +81,18 @@ Look at those numbers today. Mutual fund AUM has crossed **₹82.64 lakh crore**
   <p class="blog-chart-note">Individual investors hold 64% of total mutual fund assets. Still, unique mutual fund investors by PAN are only 6.14 crore.</p>
 </div>
 
-On the broking side, total demat accounts went from 4.1 crore in FY20 to 10 crore in 2023, and sit at **23.77 crore** today (19.10 crore with CDSL and 4.67 crore with NSDL).
+On the broking side, it helps to separate four numbers that often get mixed up in headlines:
 
-Of course, the caveat Nithin pointed out back in 2021 still holds true. Demat accounts are not unique people. If you check NSE's unique registered investors by PAN, the number is **13.7 crore**. And if you look at unique people who have invested in mutual funds, it is **6.14 crore**. So even after this huge run, only about 4% to 5% of India's population truly invests in financial markets.
+* **Total demat accounts (CDSL + NSDL):** Went from 4.1 crore in FY20 to 10 crore in 2023, and sit at **23.8 crore** today (~19.1 crore with CDSL and ~4.7 crore with NSDL).
+* **Unique registered investors on NSE (by PAN):** Because many people hold accounts across two or three brokers, the actual number of unique human beings registered on the NSE crossed **13 crore unique PANs** in 2026 (about 9% of India's population).
+* **Unique mutual fund investors (by PAN):** According to AMFI, **6.14 crore unique PANs** invest in mutual funds across 28.7 crore folios (up from ~4.0 crore unique investors in 2023).
+* **Active trading clients on NSE (traded at least once in 12 months):** In my 2023 post, I quoted Nithin's note from 2021 when NSE had 1.6 crore yearly active client codes. Today, that number sits between **4.5 crore and 4.9 crore** active client codes across all brokers.
 
-The other big story in capital markets was F&O. For three years after COVID, weekly index options volume grew at a crazy pace. Then SEBI published its study showing that 93% of individual F&O traders lost money, with total retail losses crossing ₹1.8 lakh crore over three years.
+The other big story in capital markets was F&O. For three years after COVID, weekly index options volume grew at a crazy pace. Then SEBI published its studies showing that **93% of individual F&O traders lost money** between FY22 and FY24 (losing ₹1.81 lakh crore), and **91% lost money in FY25** (losing ₹1.06 lakh crore in a single year).
 
-SEBI stepped in hard. They increased minimum lot sizes, limited weekly index expiries to one benchmark per exchange, required upfront collection of option premiums, and removed expiry-day calendar spread benefits. The government also raised STT on derivatives.
+SEBI stepped in hard in late 2024. They increased minimum lot sizes (nearly tripling Nifty contract sizes), limited weekly index expiries to one benchmark per exchange, required upfront collection of option premiums, and removed expiry-day calendar spread benefits. The government also raised STT on derivatives.
 
-The result? **Options contract volumes across the market fell by 51% in FY26**, and the number of individual F&O traders dropped for the first time in ten years.
+The result? After those rules kicked in, **index options notional turnover dropped by ~29% (expiry-day premium turnover fell ~26%)**, active individual F&O traders dropped by roughly **20%** (from over 1.06 crore down to ~80 to 87 lakh in FY26), and aggregate retail losses came down from ₹1.06 lakh crore in FY25 to ₹91,685 crore in FY26.
 
 For anyone building in capital markets, this changes the math. For a few years, brokers could rely on weekly options trading to pay for everything else. With F&O volumes coming down to earth, brokers have had to focus on Margin Trading Facility (MTF), loans against mutual funds and shares, and helping people manage their long-term portfolios.
 
@@ -140,7 +144,7 @@ That one move by the RBI cooled down the entire market. Bank loans to NBFCs got 
 
 While small unsecured loans slowed down, two other parts of lending grew quietly:
 
-First, **Account Aggregator (AA)** actually started working at scale. Back in 2022, AA was mostly a slide in pitch decks. According to Sahamati, Indians have now linked **35.2 crore bank accounts** and approved over **50 crore consent requests**. In FY26 alone, **₹3.82 lakh crore of loans** (across 3.68 crore loan accounts) were disbursed using AA data. That is **8.4% of all retail and MSME lending in India**. Instead of asking borrowers to email PDF bank statements that can easily be doctored, banks and NBFCs pull verified cash-flow and GST data directly.
+First, **Account Aggregator (AA)** actually started working at scale. Back in 2022, AA was mostly a slide in pitch decks. According to Sahamati, over **212 crore bank accounts** are now enabled to share data, and Indians have cumulatively linked **over 26 crore financial accounts** on the AA network. Loan disbursals using AA data grew from ₹1.67 lakh crore in FY25 to **₹3.82 lakh crore in FY26** (across 3.68 crore loan accounts). That is **8.4% of all retail and MSME lending in India**. Instead of asking borrowers to email PDF bank statements that can easily be doctored, banks and NBFCs pull verified cash-flow and GST data directly.
 
 Second, lenders moved back to **secured loans**. Gold loans grew rapidly as gold prices went up. Loans against mutual funds (LAMF) also picked up, because with ₹82.6 lakh crore sitting in mutual funds, letting an investor borrow at 10.5% against their units is much safer than giving them an unsecured personal loan at 24%.
 
@@ -174,7 +178,7 @@ Today, Indian bank balance sheets are even cleaner. Gross NPAs across the bankin
 
 Still, the underlying problem I mentioned in 2023 hasn't changed much. Total bank credit in India is still around **56% of GDP**, which is tiny compared to developed countries (and China at 180%+). And because households are putting more of their savings into mutual funds instead of low-interest savings accounts, banks are having to fight hard for deposits, pushing the system credit-to-deposit ratio close to 80%. Small businesses and rural entrepreneurs outside big cities are still starved for affordable working capital.
 
-Insurance is a similar story. In 2021-22, India's insurance penetration was 4.2% of GDP. By 2025-26, IRDAI numbers show it actually slipped to **3.8% of GDP** (about 2.8% for life insurance and 1.0% for non-life), while the world average sits around 7%.
+Insurance is a similar story. In 2021-22, India's insurance penetration was 4.2% of GDP. In the latest IRDAI Annual Report, it actually slipped to **3.7% of GDP** (2.7% for life insurance and 1.0% for non-life), while the world average sits around 7%. And according to the National Health Accounts (NHA), Indian families still pay **43.4% of all healthcare expenses (₹3.83 lakh crore a year) out of their own pockets**.
 
 Why hasn't digital distribution fixed insurance penetration the way it fixed demat accounts or payments?
 
