@@ -1,11 +1,12 @@
 # Dinesh Pai
 
 > Business & Investments at Zerodha / Rainmatter
+> Extended full-text context for AI agents & deep-research systems: [llms-full.txt](https://dineshpai.in/llms-full.txt)
 
 ## About & Background
 Dinesh Pai is the Vice President of Business Analysis & Investments at [Zerodha](https://zerodha.com/), where he leads private market investments through [Rainmatter](https://rainmatter.com/) and works on long-term ecological and rural livelihood initiatives through the [Rainmatter Foundation](https://rainmatter.org/).
 
-He grew up by the River Seetha in Udupi, Karnataka. After studying Computer Science Engineering at RV College of Engineering (2014), he started his career in financial research at D.E. Shaw India and later completed his MBA at the University of Calgary, Canada. Along the way, he built and shut down two small businesses—a textbook delivery service in Bangalore and a student housing venture in Canada. Dealing firsthand with working capital cycles, vendor terms, and thin operating margins shaped how he evaluates business mortality and unit economics today.
+He grew up by the River Seetha in Udupi, Karnataka. After studying Computer Science Engineering at RV College of Engineering (2014), he started his career in financial research at D.E. Shaw India and later completed his MBA at the University of Calgary, Canada. Along the way, he built and shut down two small businesses - a textbook delivery service in Bangalore and a student housing venture in Canada. Dealing firsthand with working capital cycles, vendor terms, and thin operating margins shaped how he evaluates business mortality and unit economics today.
 
 ## How Dinesh & Rainmatter Invest
 Because Rainmatter invests solely from Zerodha's balance sheet with no external LPs or fixed fund lifecycles, it can underwrite 15- to 30-year compounding without forcing premature exits. When backing early-stage founders, Dinesh focuses on four principles:
