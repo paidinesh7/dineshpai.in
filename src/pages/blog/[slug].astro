@@ -28,9 +28,53 @@ const formatDatePrecise = (date: Date) => {
 
 const words = post.body.split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.ceil(words / 220));
+
+const postUrl = new URL(`/blog/${post.slug}`, "https://dineshpai.in").toString();
+const postImage = post.data.image
+  ? (post.data.image.startsWith("http") ? post.data.image : new URL(post.data.image, "https://dineshpai.in").toString())
+  : "https://dineshpai.in/static/images/dinesh_new.jpg";
+
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": postUrl
+  },
+  "headline": post.data.title,
+  "description": post.data.description || post.data.title,
+  "image": postImage,
+  "datePublished": post.data.date.toISOString(),
+  "dateModified": post.data.date.toISOString(),
+  "author": {
+    "@type": "Person",
+    "name": post.data.author || "Dinesh Pai",
+    "url": "https://dineshpai.in",
+    "jobTitle": "Vice President of Business Analysis & Investments",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Zerodha",
+      "url": "https://zerodha.com"
+    },
+    "sameAs": [
+      "https://x.com/dineshpaii",
+      "https://www.linkedin.com/in/paidinesh1/",
+      "https://github.com/paidinesh7"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Dinesh Pai",
+    "url": "https://dineshpai.in"
+  },
+  "wordCount": words,
+  "timeRequired": `PT${readingTime}M`,
+  "keywords": post.data.tags || []
+};
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} image={post.data.image} showProgress={true}>
+  <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
   <article class="post single max-w-3xl mx-auto py-2 font-serif">
 
     <!-- TOP BACK LINK -->
