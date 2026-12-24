@@ -219,5 +219,67 @@ const ogImageType = ogImageUrl.endsWith(".png") ? "image/png" : "image/jpeg";
       </div>
     </footer>
 
+    <!-- AI Crawler & Headless Agent Detector (Privacy-Preserving) -->
+    <script is:inline>
+      (function() {
+        try {
+          var sessionKey = 'dpai_bot_scanned_' + (window.location.pathname || '/');
+          if (window.sessionStorage && window.sessionStorage.getItem(sessionKey)) {
+            return;
+          }
+
+          var ua = navigator.userAgent || '';
+          var isWebdriver = navigator.webdriver === true;
+          var isHeadless = /headless/i.test(ua) || window.callPhantom || window._phantom || window.__nightmare;
+
+          var botSignatures = [
+            { name: 'OpenAI (ChatGPT-User / OAI-SearchBot / GPTBot)', re: /(ChatGPT-User|OAI-SearchBot|GPTBot)/i },
+            { name: 'Perplexity (Search / Bot)', re: /(PerplexityBot|Perplexity)/i },
+            { name: 'Anthropic (ClaudeBot / Claude-Web)', re: /(ClaudeBot|Claude-Web|anthropic-ai)/i },
+            { name: 'Applebot (Apple Intelligence)', re: /(Applebot|Applebot-Extended)/i },
+            { name: 'Google (Google-Extended / GoogleOther)', re: /(Google-Extended|GoogleOther)/i },
+            { name: 'ByteDance (Bytespider)', re: /Bytespider/i },
+            { name: 'Meta (ExternalAgent / MetaAI)', re: /(Meta-ExternalAgent|FacebookBot)/i },
+            { name: 'Cohere (cohere-ai)', re: /cohere-ai/i },
+            { name: 'Amazon (Amazonbot)', re: /Amazonbot/i },
+            { name: 'Common Crawl / Diffbot', re: /(CCBot|Diffbot|Omgilibot)/i },
+            { name: 'Headless Automation (Puppeteer/Playwright/Selenium)', re: /(puppeteer|playwright|selenium|phantomjs)/i }
+          ];
+
+          var matchedBot = null;
+          for (var i = 0; i < botSignatures.length; i++) {
+            if (botSignatures[i].re.test(ua)) {
+              matchedBot = botSignatures[i].name;
+              break;
+            }
+          }
+
+          if (matchedBot || isWebdriver || isHeadless) {
+            var botLabel = matchedBot || (isWebdriver ? 'Automated Webdriver Browser' : 'Headless Crawler');
+            var path = window.location.pathname || '/';
+            var ref = document.referrer ? (' | Ref: ' + document.referrer) : '';
+            var payload = {
+              topic: 'dpai_bot_tracker_a3f91b7c2e8d4e5f',
+              title: 'AI Bot Visit: ' + botLabel,
+              message: 'Page: ' + path + ' | UA: ' + ua.slice(0, 160) + ref,
+              tags: ['robot', 'mag']
+            };
+
+            var endpoint = 'https://ntfy.sh';
+            fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              keepalive: true
+            }).catch(function() {});
+
+            if (window.sessionStorage) {
+              window.sessionStorage.setItem(sessionKey, '1');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+
   </body>
 </html>
