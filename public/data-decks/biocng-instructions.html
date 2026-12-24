@@ -271,7 +271,7 @@
     <div>
       <div class="eyebrow">Methodology &amp; Data Notes</div>
       <h1>How we built the Bio-CNG siting map</h1>
-      <div class="subtitle">The siting rules, 5 TPD plant economics, data sources, and map setup behind the tool.</div>
+      <div class="subtitle">The siting rules, 6 TPD plant economics, data sources, and map setup behind the tool.</div>
     </div>
     <a href="biocng-hotspots-map.html" class="btn-back">&larr; Back to map</a>
   </header>
@@ -288,7 +288,7 @@
         <div class="card-title">Constraint 1: Transport Distance</div>
         <div class="card-stat" style="color: var(--brick);">Under 15 km radius</div>
         <div class="card-desc">
-          Wet agricultural waste (sugar pressmud, cattle dung, or green residue) is heavy and low in energy density. Hauling 55 tonnes per day beyond 15 to 25 km pushes trucking costs past ₹350 per tonne and wipes out operating margins.
+          Wet agricultural waste (sugar pressmud, cattle dung, or crop straw) is heavy and bulky. Hauling feedstock beyond 15 to 20 km pushes trucking costs past ₹350 to ₹500 per tonne, which quickly eats into operating margins.
         </div>
       </div>
       <div class="card">
@@ -311,16 +311,16 @@
     <div class="grid-3">
       <div class="card">
         <div class="card-title">1. Haul Radius (40%)</div>
-        <div class="card-stat">55 TPD supply</div>
+        <div class="card-stat">6 TPD Supply</div>
         <div class="card-desc">
-          Uses district crop production data from UPAg to estimate how many kilometres a plant must reach to gather 20,000 tonnes of waste a year.
+          Uses district crop production data from UPAg to estimate how many kilometres a plant must reach to gather feedstock for a 6 TPD commercial unit.
         </div>
       </div>
       <div class="card">
         <div class="card-title">2. Collection Ease (30%)</div>
         <div class="card-stat">Mill vs. Field</div>
         <div class="card-desc">
-          Sugar mills (pressmud) and dairy co-ops (dung) score highest because waste is already gathered at one point. Field paddy straw requires 100+ balers in a 20-day harvest window.
+          Sugar mills (pressmud) and dairy co-ops (dung) score highest because waste is gathered at one point. Field straw yields more gas (10-11% vs 3.5-4%) but requires 100+ balers in a short 20-day harvest window.
         </div>
       </div>
       <div class="card">
@@ -336,9 +336,9 @@
   <!-- SECTION 3 -->
   <div class="section">
     <span class="sec-num">03 / Unit Economics</span>
-    <h2>How one 5 TPD plant makes money</h2>
+    <h2>How one 6 TPD plant makes money</h2>
     <p>
-      All revenue and capacity numbers on the map are based on a standard <strong>5 Tonnes Per Day (5 TPD)</strong> Compressed Biogas plant under Ministry of Petroleum (SATAT) and Ministry of Chemicals (MDA) pricing:
+      All revenue and capacity numbers on the map are calibrated to a commercial <strong>6 Tonnes Per Day (6 TPD)</strong> Compressed Biogas plant under current commercial offtake pricing (<strong>₹100/kg</strong>) and verified CAPEX/OPEX benchmarks:
     </p>
     <div class="table-wrap">
       <table class="econ-table">
@@ -351,42 +351,56 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Raw waste input</strong></td>
-            <td>55 tonnes/day of pressmud, straw, or dung slurry</td>
-            <td class="mono">20,075 tonnes / yr</td>
+            <td><strong>Raw feedstock input (by type)</strong></td>
+            <td>
+              <strong>Paddy Straw / Agri waste (10-11% yield):</strong> ~55-60 TPD (~20,800 T/yr)<br>
+              <strong>Sugar Pressmud (3.5-4% yield):</strong> ~150-160 TPD (~56,500 T/yr)
+            </td>
+            <td class="mono">55t to 160t / day</td>
+          </tr>
+          <tr>
+            <td><strong>Landed Feedstock Cost</strong></td>
+            <td>
+              Baled straw: ₹1,800 - ₹2,400/T landed; Wet pressmud: ₹700 - ₹1,100/T landed
+            </td>
+            <td class="mono">~₹4.50 Cr / yr</td>
           </tr>
           <tr>
             <td><strong>Revenue 1: Green gas (CBG)</strong></td>
-            <td>5,000 kg/day &times; 365 days sold to IOCL/BPCL @ ₹60/kg</td>
-            <td class="mono">₹10.95 Cr / yr</td>
+            <td>6,000 kg/day &times; 365 days sold at modern offtake price @ ₹100/kg</td>
+            <td class="mono">₹21.90 Cr / yr</td>
           </tr>
           <tr>
             <td><strong>Revenue 2: Organic manure (FOM)</strong></td>
-            <td>15 tonnes/day solid manure &times; 365 days @ ₹3/kg</td>
-            <td class="mono">₹1.64 Cr / yr</td>
+            <td>~15 tonnes/day solid fermented manure &times; 365 days @ ₹2.5/kg net</td>
+            <td class="mono">₹1.37 Cr / yr</td>
           </tr>
           <tr class="highlight">
             <td><strong>Total annual revenue</strong></td>
             <td>Combined compressed gas + fermented organic manure</td>
-            <td class="mono">₹12.60 Cr / yr</td>
+            <td class="mono">₹23.27 Cr / yr</td>
           </tr>
           <tr>
             <td><strong>Operating expenses (OPEX)</strong></td>
-            <td>Raw waste purchase, local trucking, power, enzymes, staff</td>
-            <td class="mono">₹5.20 Cr / yr</td>
+            <td>Feedstock (~₹4.5 Cr) + parasitic power (~₹1.85 Cr) + consumables/enzymes (~₹1.2 Cr) + labor/O&amp;M/AMC (~₹1.8 Cr) + digestate handling &amp; overhead (~₹1.45 Cr)</td>
+            <td class="mono">₹10.80 Cr / yr</td>
           </tr>
           <tr class="highlight">
             <td><strong>Operating profit (EBITDA)</strong></td>
-            <td>~58% operating margin at steady capacity</td>
-            <td class="mono">₹7.40 Cr / yr</td>
+            <td>~53.5% operating margin after realistic OPEX</td>
+            <td class="mono">₹12.47 Cr / yr</td>
           </tr>
           <tr>
-            <td><strong>Plant setup cost (CAPEX)</strong></td>
-            <td>Digesters, gas upgrading, cascades, civil works</td>
-            <td class="mono">₹35.0 Cr (~4.5 yr payback)</td>
+            <td><strong>Base plant setup cost (CAPEX)</strong></td>
+            <td>₹7.0 Cr per TPD (without cascades) for a 6 TPD plant. Digesters, pre-treatment, membrane upgrading, decanters, civil &amp; electricals</td>
+            <td class="mono">₹42.0 Cr (~3.4 yr payback)</td>
           </tr>
         </tbody>
       </table>
+    </div>
+    <div class="note-box">
+      <strong>Important Sizing &amp; Cascade Note:</strong><br>
+      Commercial viability starts at a minimum of 6 TPD capacity. The ₹42 Cr CAPEX covers the complete mother plant setup (battery limits). If the plant does not have direct pipeline injection or on-site industrial off-take, mobile cylinder cascades (LCVs) and booster station compressors for retail dispensers add approximately ₹3 to ₹4 Cr to the capital budget.
     </div>
   </div>
 

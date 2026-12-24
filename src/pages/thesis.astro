@@ -869,7 +869,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <strong class="text-stone-950 dark:text-stone-50">The Power Grid:</strong> Setting up solar plants is no longer the main bottleneck; moving and storing that power is. As EVs, factories, and data centers grow, India needs grid batteries, transformers, fire-safety materials, and simpler ways for factories to buy clean power.
           </li>
           <li>
-            <strong class="text-stone-950 dark:text-stone-50">Engineering Around Missing Materials:</strong> Where India lacks local deposits of rare earths or lithium, there are two options: build refining and recycling capacity at home, or design products that do not need the imported material—like motors built without rare-earth magnets.
+            <strong class="text-stone-950 dark:text-stone-50">Engineering Around Missing Materials:</strong> Where India lacks local deposits of rare earths or lithium, there are two options: build refining and recycling capacity at home, or design products that do not need the imported material, such as motors built without rare-earth magnets.
           </li>
           <li>
             <strong class="text-stone-950 dark:text-stone-50">Factory Machines:</strong> Walk through an Indian factory making electronics or auto parts today, and almost all the CNC machines, spindles, and testing rigs are imported. Building precision factory tools in India is a multi-decade opportunity.
@@ -1113,7 +1113,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (!res.ok) throw new Error('Network error');
 
         form.reset();
-        statusEl.textContent = 'Saved — encrypted and queued for the 6:00 PM email digest.';
+        statusEl.textContent = 'Saved: encrypted and queued for the 6:00 PM email digest.';
         statusEl.className = 'font-mono text-xs text-brand-light dark:text-brand-dark';
       } catch {
         statusEl.textContent = 'Could not send right now. Please email dinesh@zerodha.com directly.';
@@ -1594,7 +1594,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     color: #a8a29e;
   }
 
-  /* Editorial Financial Tables — strictly aligned headers and cells */
+  /* Editorial Financial Tables: strictly aligned headers and cells */
   .data-table {
     width: 100%;
     border-collapse: collapse;

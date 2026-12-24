@@ -111,7 +111,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "Ajay Shah (Business Standard / The Leap Blog)",
         url: "https://www.mayin.org/ajayshah/MEDIA/2026/clean_consequences.html",
         category: "Energy & Industry",
-        takeaway: "For the first time since the Industrial Revolution, India beats the US on both labor costs and electricity prices. With daylight solar at ₹2.50/kWh and firm 24x7 solar-plus-storage at ₹5.25/kWh—cheaper than new coal—cheap power stops being just a climate goal and becomes a core industrial advantage."
+        takeaway: "For the first time since the Industrial Revolution, India beats the US on both labor costs and electricity prices. With daylight solar at ₹2.50/kWh and firm 24x7 solar-plus-storage at ₹5.25/kWh (cheaper than new coal), cheap power stops being just a climate goal and becomes a core industrial advantage."
       },
       {
         title: "AI 2027",
@@ -125,7 +125,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "The Leverage (Evan Armstrong)",
         url: "https://www.gettheleverage.com/p/what-the-heck-is-wonder",
         category: "Unit Economics",
-        takeaway: "A breakdown of Marc Lore's $9B food-tech roll-up—and a good lens on why high-capex kitchen robotics and multi-brand food delivery work differently in the US ($45 average orders) than in India (₹300 average orders and low kitchen labor costs)."
+        takeaway: "A breakdown of Marc Lore's $9B food-tech roll-up, and a good lens on why high-capex kitchen robotics and multi-brand food delivery work differently in the US ($45 average orders) than in India (₹300 average orders and low kitchen labor costs)."
       }
     ]
   },
@@ -172,7 +172,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "Open Standard (Visa / Stripe)",
         url: "https://finance.yahoo.com/markets/crypto/articles/ousd-stablecoin-goes-live-visa-212301843.html",
         category: "Fintech",
-        takeaway: "Instead of keeping interest income on reserves like Tether or Circle, Open USD shares reserve yield and network ownership with the platforms distributing it—a modern take on how Visa was originally built as a member-owned network."
+        takeaway: "Instead of keeping interest income on reserves like Tether or Circle, Open USD shares reserve yield and network ownership with the platforms distributing it: a modern take on how Visa was originally built as a member-owned network."
       },
       {
         title: "RIP, the Product Playbook",
@@ -199,7 +199,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "Kingswell (Alex Morris)",
         url: "https://www.kingswell.io/p/benjamin-graham-unscripted",
         category: "Market History",
-        takeaway: "Notes from a 1955 archival interview with Benjamin Graham: why Wall Street consensus is no better than a coin flip, why mechanical strategies like dollar-cost averaging fail when human emotions take over, and why credit leverage—not high prices alone—causes market crashes."
+        takeaway: "Notes from a 1955 archival interview with Benjamin Graham: why Wall Street consensus is no better than a coin flip, why mechanical strategies like dollar-cost averaging fail when human emotions take over, and why credit leverage, not high prices alone, causes market crashes."
       },
       {
         title: "The Mega-Million Dollar Customer",
@@ -246,7 +246,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "Moontower Meta (Kris Abdelmessih)",
         url: "https://moontower.substack.com/p/after-this-post-you-will-be-sizing",
         category: "Risk Management",
-        takeaway: "Kris Abdelmessih breaks down position sizing under uncertainty—why even a great bet can ruin you if you size it too aggressively, and why survival always comes before maximizing returns."
+        takeaway: "Kris Abdelmessih breaks down position sizing under uncertainty: why even a great bet can ruin you if you size it too aggressively, and why survival always comes before maximizing returns."
       },
       {
         title: "Nubank America & The AWS of Money",
@@ -260,7 +260,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "New York Times",
         url: "https://www.nytimes.com/2026/09/05/technology/kenya-college-essays-ai.html",
         category: "Livelihoods & AI",
-        takeaway: "A sobering look at how generative AI wiped out a 40,000-person freelance writing economy in Nairobi almost overnight—and a reminder of how fragile purely transactional digital work has become."
+        takeaway: "A sobering look at how generative AI wiped out a 40,000-person freelance writing economy in Nairobi almost overnight, and a reminder of how fragile purely transactional digital work has become."
       }
     ]
   },
@@ -280,7 +280,7 @@ export const weeklySignals: WeeklySignal[] = [
         source: "Business Standard (Sandeep Goyal)",
         url: "https://www.business-standard.com/opinion/columns/the-dauphin-discount-love-the-founder-126091101542_1.html",
         category: "Governance",
-        takeaway: "Why public markets often price in a 15–25% discount when second-generation heirs take over from founders—and how hard it is to pass down founder-level urgency and cost discipline."
+        takeaway: "Why public markets often price in a 15% to 25% discount when second-generation heirs take over from founders, and how hard it is to pass down founder-level urgency and cost discipline."
       },
       {
         title: "A Short History of Trend-Following and Momentum",
