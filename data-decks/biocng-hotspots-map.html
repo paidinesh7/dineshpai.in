@@ -988,7 +988,7 @@
       <div class="howto-title">What this map solves</div>
       <div class="howto-lead">Most Bio-CNG plants fail on local trucking and water permits, not digester technology.</div>
       <div class="howto-sub">
-        To run profitably, a plant needs <strong>55 tonnes of farm waste every day within 15 km</strong> (beyond 15 km, diesel freight eats the margin) and a <strong>safe groundwater block</strong> (digesters need 2,500 litres of water per tonne of waste). We combined crop residue and groundwater data to rank India's top 24 districts.
+        To run profitably, a commercial plant needs a <strong>minimum 6 TPD capacity</strong>, sourcing farm waste within a tight <strong>15 km haul radius</strong> (beyond 15 km, diesel freight eats the margin) and a <strong>safe groundwater block</strong> (digesters need 2,500 litres of water per tonne of waste). We combined crop residue, pressmud, and groundwater data to rank India's top 24 districts.
       </div>
     </div>
     <div>
@@ -1004,7 +1004,7 @@
         </div>
         <div class="howto-step">
           <span class="howto-step-num">Step 3: Check capacity</span>
-          See the right-hand card for how many 5 TPD plants that single district can support and their total gas value.
+          See the right-hand card for how many 6 TPD plants that single district can support and their total gas value (@ ₹100/kg).
         </div>
       </div>
     </div>
@@ -1013,29 +1013,29 @@
   <!-- 4-STEP UNIT ECONOMICS STRIP -->
   <div class="unit-strip-wrap">
     <div class="unit-strip-label">
-      <span>Reference Benchmark: How 1 Single Plant (5 TPD Standard Unit) Works</span>
-      <span>SATAT ₹60/kg Gas Floor &middot; MDA ₹3/kg Manure</span>
+      <span>Reference Benchmark: How 1 Single Plant (6 TPD Minimum Viable Scale) Works</span>
+      <span>₹100/kg Gas Off-take &middot; ₹7 Cr/TPD Base CAPEX (ex-cascades)</span>
     </div>
     <div class="unit-strip">
       <div class="unit-step">
-        <div class="unit-step-num">01 / Daily Input</div>
-        <div class="unit-step-val">55 tonnes / day</div>
-        <div class="unit-step-desc">Pressmud, animal dung, or crop straw gathered within a 15 km radius.</div>
+        <div class="unit-step-num">01 / Daily Input (Yield Difference)</div>
+        <div class="unit-step-val">55t Straw or 155t Pressmud</div>
+        <div class="unit-step-desc">Paddy straw yields 10-11% gas; wet pressmud yields 3.5-4% gas. Sourced within 15 km.</div>
       </div>
       <div class="unit-step">
         <div class="unit-step-num">02 / Daily Output</div>
-        <div class="unit-step-val">5,000 kg gas + 15t manure</div>
-        <div class="unit-step-desc">Compressed biogas sold to IOCL/BPCL (@ ₹60/kg) plus organic manure (@ ₹3/kg).</div>
+        <div class="unit-step-val">6,000 kg gas + 15t manure</div>
+        <div class="unit-step-desc">Compressed biogas sold @ ₹100/kg plus solid fermented organic manure @ ₹2.5/kg.</div>
       </div>
       <div class="unit-step">
         <div class="unit-step-num">03 / Annual Revenue (1 Plant)</div>
-        <div class="unit-step-val">₹12.6 Cr / yr</div>
-        <div class="unit-step-desc">₹11.0 Cr from green gas off-take + ₹1.6 Cr from fermented organic manure.</div>
+        <div class="unit-step-val">₹23.3 Cr / yr</div>
+        <div class="unit-step-desc">₹21.9 Cr from green gas off-take (2,190 tonnes) + ₹1.4 Cr from organic manure.</div>
       </div>
       <div class="unit-step">
-        <div class="unit-step-num">04 / Operating Profit (1 Plant)</div>
-        <div class="unit-step-val">₹7.4 Cr EBITDA</div>
-        <div class="unit-step-desc">On a ₹35 Cr plant setup cost (~4.5 year payback before central subsidy).</div>
+        <div class="unit-step-num">04 / Operating Profit &amp; CAPEX</div>
+        <div class="unit-step-val">₹12.5 Cr EBITDA</div>
+        <div class="unit-step-desc">After ₹10.8 Cr realistic OPEX on ₹42 Cr base plant CAPEX (~3.4 yr payback).</div>
       </div>
     </div>
   </div>
@@ -1112,13 +1112,13 @@
             <!-- Check 2: Haul Radius -->
             <div class="check-item">
               <div class="check-row">
-                <span class="check-label">2. Average Haul Radius (55 TPD)</span>
+                <span class="check-label">2. Feedstock Haul Radius</span>
                 <span class="check-val" id="p-radius">12 km</span>
               </div>
               <div class="bar-track">
                 <div class="bar-fill" id="p-radius-bar" style="width: 48%; background: var(--forest);"></div>
               </div>
-              <div class="check-hint">Viable limit is under 20 to 25 km one-way</div>
+              <div class="check-hint">Viable limit is under 15 to 20 km one-way</div>
             </div>
 
             <!-- Check 3: Water -->
@@ -1144,18 +1144,18 @@
       </div>
 
       <div class="capacity-box">
-        <div class="cap-heading">District Capacity (at 5 TPD per plant)</div>
+        <div class="cap-heading">District Capacity (at 6 TPD min. plant scale)</div>
         <div class="cap-grid">
           <div>
-            <div class="cap-stat-val" id="p-plants">8 to 10 Plants</div>
-            <div class="cap-stat-lbl">Viable units</div>
+            <div class="cap-stat-val" id="p-plants">6 to 8 Plants</div>
+            <div class="cap-stat-lbl">Viable units (6 TPD)</div>
           </div>
           <div>
-            <div class="cap-stat-val" id="p-gas-val">₹95 to ₹115 Cr</div>
+            <div class="cap-stat-val" id="p-gas-val">₹130 to ₹175 Cr</div>
             <div class="cap-stat-lbl">Annual gas value</div>
           </div>
           <div>
-            <div class="cap-stat-val" id="p-diesel">~20M Litres</div>
+            <div class="cap-stat-val" id="p-diesel">~18M Litres</div>
             <div class="cap-stat-lbl">Diesel replaced/yr</div>
           </div>
         </div>
@@ -1224,8 +1224,8 @@
           India's SATAT policy targets 5,000 Bio-CNG plants, but fewer than 150 run at scale today. When we looked at plants across Uttar Pradesh, Maharashtra, and Punjab, we found they rarely fail because of digester chemistry. They fail because of two siting mistakes made before construction starts:
         </p>
         <p>
-          <strong>First, transport distance:</strong> Wet farm waste (sugar pressmud or cattle dung) is heavy and low in energy density. Hauling 55 tonnes a day beyond 15 to 25 km pushes trucking costs past ₹350/tonne and wipes out operating profit.<br>
-          <strong>Second, groundwater permits:</strong> A 5 TPD plant needs roughly 2,500 litres of water per tonne of waste to mix digester slurry. Siting in an over-exploited water block (&gt;100% extraction) leads to Central Ground Water Board (CGWB) permit rejections.
+          <strong>First, transport distance:</strong> Wet farm waste is heavy and bulky. Sourcing beyond 15 km pushes hauling costs past ₹350 to ₹500/tonne and destroys operating contribution margins.<br>
+          <strong>Second, groundwater permits:</strong> Commercial digesters need roughly 2,500 litres of water per tonne of waste to mix slurry. Siting in an over-exploited water block (&gt;100% extraction) leads to Central Ground Water Board (CGWB) permit rejections.
         </p>
       </div>
 
@@ -1235,11 +1235,11 @@
         <div class="mini-grid">
           <div class="mini-box">
             <strong>Haul Radius (40%)</strong>
-            <span>How far a plant must reach to gather 20,000 tonnes/year of waste (using UPAg crop production data).</span>
+            <span>How far a plant must reach to gather feedstock for a 6 TPD commercial plant (using UPAg crop data).</span>
           </div>
           <div class="mini-box">
             <strong>Collection Ease (30%)</strong>
-            <span>Sugar mill pressmud and dairy co-op dung score highest because waste is already gathered at one point.</span>
+            <span>Sugar pressmud and dairy dung score highest because waste is consolidated at one gate rather than field-baled.</span>
           </div>
           <div class="mini-box">
             <strong>Water Safety (30%)</strong>
@@ -1249,23 +1249,30 @@
       </div>
 
       <div class="modal-block">
-        <h3>3. One 5 TPD plant: simple unit economics</h3>
+        <h3>3. One 6 TPD plant: verified unit economics</h3>
         <p>
-          Numbers are based on a standard 5 Tonnes Per Day (5 TPD) compressed biogas plant under Ministry of Petroleum (SATAT) pricing:
+          Numbers reflect a commercial <strong>6 Tonnes Per Day (6 TPD)</strong> minimum viable plant scale under modern off-take pricing (<strong>₹100/kg</strong>) and verified CAPEX/OPEX benchmarks:
         </p>
         <div class="mini-grid">
           <div class="mini-box">
-            <strong>₹10.95 Cr / yr</strong>
-            <span>Gas revenue: 5,000 kg/day &times; 365 days sold to oil companies at ₹60/kg floor price.</span>
+            <strong>₹21.90 Cr / yr</strong>
+            <span>Gas revenue: 6,000 kg/day &times; 365 days sold at current ₹100/kg commercial off-take price.</span>
           </div>
           <div class="mini-box">
-            <strong>₹1.64 Cr / yr</strong>
-            <span>Manure revenue: 15 tonnes/day of organic manure sold at ₹3/kg.</span>
+            <strong>₹1.37 Cr / yr</strong>
+            <span>Manure revenue: ~15 tonnes/day solid fermented organic manure sold at ₹2.5/kg net.</span>
           </div>
           <div class="mini-box">
-            <strong>₹7.40 Cr EBITDA</strong>
-            <span>After ₹5.20 Cr operating expenses on a ₹35 Cr plant (~4.5 year payback).</span>
+            <strong>₹12.47 Cr EBITDA</strong>
+            <span>After ₹10.80 Cr realistic OPEX on a ₹42 Cr base plant CAPEX (~3.4 year payback).</span>
           </div>
+        </div>
+        <div style="margin-top: 14px; font-size: 12.5px; line-height: 1.55; color: var(--ink-secondary);">
+          <p><strong>Key technical &amp; cost parameters:</strong></p>
+          <p>&bull; <strong>Yield difference by waste type:</strong> Paddy straw and dry crop residues yield 10% to 11% (100 to 110 kg gas per tonne dry biomass), requiring ~55 to 60 TPD input. Wet sugar pressmud yields 3.5% to 4.0% (35 to 40 kg gas per tonne wet filter cake due to 65% to 75% moisture), requiring ~150 to 160 TPD input.</p>
+          <p>&bull; <strong>Feedstock landed costs:</strong> Baled paddy straw lands at ₹1,800 to ₹2,400/tonne (₹1,200 to ₹1,600 baled farmgate + ₹600 to ₹800 trucking within 15 km). Wet pressmud lands at ₹700 to ₹1,100/tonne (₹400 to ₹800 mill gate tender + ₹250 to ₹350 hauling). Both equal ~₹4.5 Cr/yr raw feedstock expenditure for a 6 TPD plant.</p>
+          <p>&bull; <strong>Realistic OPEX structure:</strong> Real annual OPEX is ~₹10.80 Cr (~46% of revenue), covering feedstock (~₹4.5 Cr), parasitic power (~₹1.85 Cr at 1.0 kWh/kg gas), consumables/enzymes (~₹1.2 Cr), labor/AMC/insurance (~₹1.8 Cr), and digestate handling/dewatering (~₹1.45 Cr).</p>
+          <p>&bull; <strong>CAPEX benchmark:</strong> Viable plant sizing starts at a minimum of 6 TPD, benchmarked at ₹7 Cr per TPD without cascades (₹42 Cr base plant). Cylinder cascades and retail dispenser booster compressors add ₹3 to ₹4 Cr for off-grid retail dispensing.</p>
         </div>
       </div>
 
@@ -1400,9 +1407,9 @@ const HOTSPOTS = [
     waterPct: 82,
     waterLabel: "82% (Semi-critical)",
     waterStatus: "semi",
-    plants: "8 to 10 Plants",
-    gasVal: "₹95 to ₹115 Cr",
-    diesel: "~20M Litres",
+    plants: "6 to 8 Plants",
+    gasVal: "₹130 to ₹175 Cr",
+    diesel: "~16M to ~22M Litres",
     desc: "Co-located with large sugar mills. Pressmud is generated at the mill gate during the 150-day crushing season with zero field baling needed. Direct highway access to the Delhi-NCR gas grid."
   },
   {
@@ -1419,9 +1426,9 @@ const HOTSPOTS = [
     waterPct: 64,
     waterLabel: "64% (Safe)",
     waterStatus: "safe",
-    plants: "10 to 12 Plants",
-    gasVal: "₹120 to ₹140 Cr",
-    diesel: "~24M Litres",
+    plants: "7 to 9 Plants",
+    gasVal: "₹150 to ₹200 Cr",
+    diesel: "~19M to ~25M Litres",
     desc: "Safe groundwater table (64% extraction) fed by Western Ghats rivers. Dense cooperative sugar mills supply pressmud reliably, and local cane growers actively buy organic manure."
   },
   {
@@ -1438,9 +1445,9 @@ const HOTSPOTS = [
     waterPct: 68,
     waterLabel: "68% (Safe)",
     waterStatus: "safe",
-    plants: "10 to 14 Plants",
-    gasVal: "₹120 to ₹150 Cr",
-    diesel: "~26M Litres",
+    plants: "8 to 11 Plants",
+    gasVal: "₹175 to ₹240 Cr",
+    diesel: "~22M to ~30M Litres",
     desc: "Over 25 active sugar factories provide high pressmud volume. Safe water extraction (68%) allows smooth pollution board permits, and the NH-48 highway offers steady truck CNG demand."
   },
   {
@@ -1457,9 +1464,9 @@ const HOTSPOTS = [
     waterPct: 74,
     waterLabel: "74% (Semi-critical)",
     waterStatus: "semi",
-    plants: "8 to 10 Plants",
-    gasVal: "₹95 to ₹115 Cr",
-    diesel: "~20M Litres",
+    plants: "6 to 8 Plants",
+    gasVal: "₹130 to ₹175 Cr",
+    diesel: "~16M to ~22M Litres",
     desc: "Combines pressmud from 9 sugar mills with winter paddy straw. Plants here need a dry storage yard to hold baled cane trash and straw through the monsoon."
   },
   {
@@ -1476,9 +1483,9 @@ const HOTSPOTS = [
     waterPct: 51,
     waterLabel: "51% (Safe)",
     waterStatus: "safe",
-    plants: "8 to 11 Plants",
-    gasVal: "₹95 to ₹125 Cr",
-    diesel: "~22M Litres",
+    plants: "7 to 9 Plants",
+    gasVal: "₹150 to ₹200 Cr",
+    diesel: "~19M to ~25M Litres",
     desc: "Very safe water table (51% extraction) paired with Uttar Pradesh's largest sugarcane acreage. Siting on the Sitapur-Lakhimpur highway connects directly to Lucknow's city gas network."
   },
   {
@@ -1495,9 +1502,9 @@ const HOTSPOTS = [
     waterPct: 76,
     waterLabel: "76% (Semi-critical)",
     waterStatus: "semi",
-    plants: "8 to 11 Plants",
-    gasVal: "₹95 to ₹130 Cr",
-    diesel: "~22M Litres",
+    plants: "7 to 9 Plants",
+    gasVal: "₹150 to ₹200 Cr",
+    diesel: "~19M to ~25M Litres",
     desc: "Heart of Maharashtra's cooperative sugar belt. Over 20 mills generate 350,000+ tonnes of pressmud a year, with direct road links to Pune and Aurangabad CNG stations."
   },
   {
@@ -1514,9 +1521,9 @@ const HOTSPOTS = [
     waterPct: 42,
     waterLabel: "42% (Very Safe)",
     waterStatus: "safe",
-    plants: "6 to 8 Plants",
-    gasVal: "₹70 to ₹90 Cr",
-    diesel: "~16M Litres",
+    plants: "5 to 7 Plants",
+    gasVal: "₹110 to ₹150 Cr",
+    diesel: "~14M to ~19M Litres",
     desc: "India's largest rabi maize hub. Abundant groundwater (42% extraction) makes water clearances straightforward, and three crop cycles a year keep feedstock flowing."
   },
   {
@@ -1533,9 +1540,9 @@ const HOTSPOTS = [
     waterPct: 72,
     waterLabel: "72% (Semi-critical)",
     waterStatus: "semi",
-    plants: "7 to 9 Plants",
-    gasVal: "₹85 to ₹110 Cr",
-    diesel: "~18M Litres",
+    plants: "6 to 8 Plants",
+    gasVal: "₹130 to ₹175 Cr",
+    diesel: "~16M to ~22M Litres",
     desc: "Home to Banas Dairy, Asia's largest milk cooperative. Over 500,000 cattle across organized village societies allow daily dung collection along existing milk routes."
   },
   {
@@ -1552,9 +1559,9 @@ const HOTSPOTS = [
     waterPct: 71,
     waterLabel: "71% (Semi-critical)",
     waterStatus: "semi",
-    plants: "6 to 8 Plants",
-    gasVal: "₹75 to ₹95 Cr",
-    diesel: "~16M Litres",
+    plants: "5 to 7 Plants",
+    gasVal: "₹110 to ₹150 Cr",
+    diesel: "~14M to ~19M Litres",
     desc: "Close proximity to Pune's urban CNG grid guarantees full gas off-take without long truck cascades. Local horticulture farmers pay well for organic manure."
   },
   {
@@ -1571,9 +1578,9 @@ const HOTSPOTS = [
     waterPct: 83,
     waterLabel: "83% (Semi-critical)",
     waterStatus: "semi",
-    plants: "6 to 8 Plants",
-    gasVal: "₹70 to ₹95 Cr",
-    diesel: "~15M Litres",
+    plants: "5 to 7 Plants",
+    gasVal: "₹110 to ₹150 Cr",
+    diesel: "~14M to ~19M Litres",
     desc: "Dense sugar belt just 65 km from Delhi. Direct pipeline injection into the Indraprastha Gas (IGL) network removes road transport costs for compressed gas."
   },
   {
@@ -1590,9 +1597,9 @@ const HOTSPOTS = [
     waterPct: 63,
     waterLabel: "63% (Safe)",
     waterStatus: "safe",
-    plants: "5 to 7 Plants",
-    gasVal: "₹60 to ₹85 Cr",
-    diesel: "~14M Litres",
+    plants: "4 to 6 Plants",
+    gasVal: "₹90 to ₹130 Cr",
+    diesel: "~11M to ~16M Litres",
     desc: "Cauvery canal irrigation keeps groundwater safe (63%). Siting near the Bengaluru-Mysuru highway gives immediate access to commercial vehicle CNG pumps."
   },
   {
@@ -1609,9 +1616,9 @@ const HOTSPOTS = [
     waterPct: 46,
     waterLabel: "46% (Safe)",
     waterStatus: "safe",
-    plants: "6 to 8 Plants",
-    gasVal: "₹70 to ₹90 Cr",
-    diesel: "~16M Litres",
+    plants: "5 to 7 Plants",
+    gasVal: "₹110 to ₹150 Cr",
+    diesel: "~14M to ~19M Litres",
     desc: "Two paddy harvests a year cut down the need for 10-month straw storage. Abundant delta canal water means minimal reliance on borewell extraction."
   },
   {
@@ -1628,9 +1635,9 @@ const HOTSPOTS = [
     waterPct: 79,
     waterLabel: "79% (Semi-critical)",
     waterStatus: "semi",
-    plants: "5 to 7 Plants",
-    gasVal: "₹60 to ₹85 Cr",
-    diesel: "~14M Litres",
+    plants: "4 to 6 Plants",
+    gasVal: "₹90 to ₹130 Cr",
+    diesel: "~11M to ~16M Litres",
     desc: "Amul's home district. Mixing daily cattle dung with shredded crop stalks balances the carbon-to-nitrogen ratio in the digester and boosts methane yield."
   },
   {
@@ -1647,9 +1654,9 @@ const HOTSPOTS = [
     waterPct: 66,
     waterLabel: "66% (Safe)",
     waterStatus: "safe",
-    plants: "6 to 8 Plants",
-    gasVal: "₹70 to ₹95 Cr",
-    diesel: "~16M Litres",
+    plants: "5 to 7 Plants",
+    gasVal: "₹110 to ₹150 Cr",
+    diesel: "~14M to ~19M Litres",
     desc: "Rohilkhand belt with both sugar mills and paddy rotation. Safe groundwater (66%) and NH-24 connectivity make year-round plant operations reliable."
   },
   {
@@ -1666,9 +1673,9 @@ const HOTSPOTS = [
     waterPct: 81,
     waterLabel: "81% (Semi-critical)",
     waterStatus: "semi",
-    plants: "5 to 7 Plants",
-    gasVal: "₹60 to ₹80 Cr",
-    diesel: "~14M Litres",
+    plants: "4 to 6 Plants",
+    gasVal: "₹90 to ₹130 Cr",
+    diesel: "~11M to ~16M Litres",
     desc: "Dudhsagar Dairy network provides steady village-level dung collection. Existing Gujarat Gas pipeline network allows direct grid injection."
   },
   {
@@ -1685,9 +1692,9 @@ const HOTSPOTS = [
     waterPct: 58,
     waterLabel: "58% (Safe)",
     waterStatus: "safe",
-    plants: "5 to 7 Plants",
-    gasVal: "₹60 to ₹80 Cr",
-    diesel: "~14M Litres",
+    plants: "4 to 6 Plants",
+    gasVal: "₹90 to ₹130 Cr",
+    diesel: "~11M to ~16M Litres",
     desc: "Safe groundwater (58%) and high maize acreage. Located 110 km north of Nagpur, giving easy access to central India's highway trucking fleets."
   },
   {
@@ -1704,9 +1711,9 @@ const HOTSPOTS = [
     waterPct: 44,
     waterLabel: "44% (Very Safe)",
     waterStatus: "safe",
-    plants: "5 to 7 Plants",
-    gasVal: "₹60 to ₹80 Cr",
-    diesel: "~14M Litres",
+    plants: "4 to 6 Plants",
+    gasVal: "₹90 to ₹130 Cr",
+    diesel: "~11M to ~16M Litres",
     desc: "Adjacent to Purnia in Bihar's maize belt with abundant groundwater (44% extraction). Commercial grain shelling hubs centralize corn cob and husk waste."
   },
   {
@@ -1723,9 +1730,9 @@ const HOTSPOTS = [
     waterPct: 78,
     waterLabel: "78% (Semi-critical)",
     waterStatus: "semi",
-    plants: "4 to 6 Plants",
-    gasVal: "₹50 to ₹75 Cr",
-    diesel: "~12M Litres",
+    plants: "4 to 5 Plants",
+    gasVal: "₹90 to ₹110 Cr",
+    diesel: "~11M to ~14M Litres",
     desc: "Organized Sabar Dairy collection centers simplify daily slurry procurement, with direct highway access to Ahmedabad's municipal and industrial gas grid."
   },
   {
@@ -1742,9 +1749,9 @@ const HOTSPOTS = [
     waterPct: 59,
     waterLabel: "59% (Safe)",
     waterStatus: "safe",
-    plants: "5 to 7 Plants",
-    gasVal: "₹60 to ₹80 Cr",
-    diesel: "~14M Litres",
+    plants: "4 to 6 Plants",
+    gasVal: "₹90 to ₹130 Cr",
+    diesel: "~11M to ~16M Litres",
     desc: "Multiple paddy cycles in the Cauvery delta spread straw availability across the year, reducing storage costs while safe water (59%) eases permitting."
   },
   {
@@ -1761,9 +1768,9 @@ const HOTSPOTS = [
     waterPct: 62,
     waterLabel: "62% (Safe)",
     waterStatus: "safe",
-    plants: "4 to 6 Plants",
-    gasVal: "₹50 to ₹70 Cr",
-    diesel: "~12M Litres",
+    plants: "3 to 5 Plants",
+    gasVal: "₹65 to ₹110 Cr",
+    diesel: "~8M to ~14M Litres",
     desc: "Safe water table (62%) supported by canal irrigation. Requires heavy-duty shredders to pre-treat woody cotton stalks alongside paddy straw."
   },
   {
@@ -1780,9 +1787,9 @@ const HOTSPOTS = [
     waterPct: 132,
     waterLabel: "132% (Over-exploited)",
     waterStatus: "over",
-    plants: "8 to 10 Plants",
-    gasVal: "₹95 to ₹120 Cr",
-    diesel: "~20M Litres",
+    plants: "6 to 8 Plants",
+    gasVal: "₹130 to ₹175 Cr",
+    diesel: "~16M to ~22M Litres",
     desc: "High straw density on NH-44, but groundwater is over-exploited (132%). Plants must secure canal water or treated municipal sewage to get environmental clearance."
   },
   {
@@ -1799,9 +1806,9 @@ const HOTSPOTS = [
     waterPct: 148,
     waterLabel: "148% (Over-exploited)",
     waterStatus: "over",
-    plants: "10 to 14 Plants",
-    gasVal: "₹120 to ₹160 Cr",
-    diesel: "~26M Litres",
+    plants: "8 to 11 Plants",
+    gasVal: "₹175 to ₹240 Cr",
+    diesel: "~22M to ~30M Litres",
     desc: "India's densest paddy stubble belt (55 TPD available within 9 km). However, 148% groundwater extraction means fresh borewell permits are blocked; surface water tie-up is mandatory."
   },
   {
@@ -1818,9 +1825,9 @@ const HOTSPOTS = [
     waterPct: 156,
     waterLabel: "156% (Over-exploited)",
     waterStatus: "over",
-    plants: "8 to 12 Plants",
-    gasVal: "₹95 to ₹140 Cr",
-    diesel: "~22M Litres",
+    plants: "7 to 9 Plants",
+    gasVal: "₹150 to ₹200 Cr",
+    diesel: "~19M to ~25M Litres",
     desc: "Strong local industrial gas demand and dense straw supply, but severe water depletion (156%). Viable only when linked to treated municipal STP water."
   },
   {
@@ -1837,9 +1844,9 @@ const HOTSPOTS = [
     waterPct: 141,
     waterLabel: "141% (Over-exploited)",
     waterStatus: "over",
-    plants: "6 to 8 Plants",
-    gasVal: "₹70 to ₹95 Cr",
-    diesel: "~16M Litres",
+    plants: "5 to 7 Plants",
+    gasVal: "₹110 to ₹150 Cr",
+    diesel: "~14M to ~19M Litres",
     desc: "Requires 100+ balers operating in a 20-day window after harvest, plus canal water linkage to bypass the 141% over-exploited groundwater block."
   }
 ];
