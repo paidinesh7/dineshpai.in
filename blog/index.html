@@ -79,4 +79,63 @@ Notes on private markets, startup unit economics, and building enduring business
 </span> </article><article class="py-3.5 sm:py-4 grid grid-cols-1 sm:grid-cols-[110px_1fr_80px] gap-1 sm:gap-6 items-baseline"> <div class="flex items-center gap-2 font-mono text-xs text-stone-500 dark:text-stone-400 tabular-nums"> <time datetime="2023-09-09T00:00:00.000Z"> Sep 09 </time> <span class="sm:hidden text-stone-400 dark:text-stone-500">&middot; 26 min</span> </div> <div> <h3 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 leading-snug"> <a href="/blog/indian-financial-service-in-numbers" class="hover:text-brand-light dark:hover:text-brand-dark hover:underline"> Indian financial services in numbers </a> </h3> <p class="text-stone-600 dark:text-stone-400 text-xs sm:text-sm mt-1 leading-relaxed max-w-3xl"> A data-driven summary of Indian banking, credit, insurance, and capital markets compared to global peers. </p> </div> <span class="hidden sm:inline font-mono text-[11px] text-stone-400 dark:text-stone-500 sm:text-right tabular-nums"> 26 min
 </span> </article><article class="py-3.5 sm:py-4 grid grid-cols-1 sm:grid-cols-[110px_1fr_80px] gap-1 sm:gap-6 items-baseline"> <div class="flex items-center gap-2 font-mono text-xs text-stone-500 dark:text-stone-400 tabular-nums"> <time datetime="2023-07-10T00:00:00.000Z"> Jul 10 </time> <span class="sm:hidden text-stone-400 dark:text-stone-500">&middot; 18 min</span> </div> <div> <h3 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 leading-snug"> <a href="/blog/venture-capital-in-2023-and-what-lies-ahead" class="hover:text-brand-light dark:hover:text-brand-dark hover:underline"> Venture Capital: 2023 and beyond </a> </h3> <p class="text-stone-600 dark:text-stone-400 text-xs sm:text-sm mt-1 leading-relaxed max-w-3xl"> The state of venture capital in 2023 in India and what lies ahead. </p> </div> <span class="hidden sm:inline font-mono text-[11px] text-stone-400 dark:text-stone-500 sm:text-right tabular-nums"> 18 min
 </span> </article> </div> </section> </div> </div>  </main> <!-- Footer --> <footer class="border-t border-stone-300/80 dark:border-stone-800 py-6 sm:py-8 mt-6 sm:mt-8"> <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 font-mono text-xs text-stone-500 dark:text-stone-400"> <div>
-Dinesh Pai &middot; <a href="mailto:dinesh@zerodha.com" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">dinesh@zerodha.com</a> </div> <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-wider"> <a href="https://x.com/dineshpaii" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">X / Twitter</a> <a href="https://www.linkedin.com/in/paidinesh1/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">LinkedIn</a> <a href="https://github.com/paidinesh7" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">GitHub</a> <a href="/index.xml" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">RSS</a> <a href="/llms.txt" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">llms.txt</a> </div> </div> </footer> </body></html>
+Dinesh Pai &middot; <a href="mailto:dinesh@zerodha.com" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">dinesh@zerodha.com</a> </div> <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-wider"> <a href="https://x.com/dineshpaii" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">X / Twitter</a> <a href="https://www.linkedin.com/in/paidinesh1/" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">LinkedIn</a> <a href="https://github.com/paidinesh7" target="_blank" rel="noopener noreferrer" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">GitHub</a> <a href="/index.xml" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">RSS</a> <a href="/llms.txt" class="hover:text-stone-900 dark:hover:text-stone-100 hover:underline">llms.txt</a> </div> </div> </footer> <!-- AI Crawler & Headless Agent Detector (Privacy-Preserving) --> <script>
+      (function() {
+        try {
+          var sessionKey = 'dpai_bot_scanned_' + (window.location.pathname || '/');
+          if (window.sessionStorage && window.sessionStorage.getItem(sessionKey)) {
+            return;
+          }
+
+          var ua = navigator.userAgent || '';
+          var isWebdriver = navigator.webdriver === true;
+          var isHeadless = /headless/i.test(ua) || window.callPhantom || window._phantom || window.__nightmare;
+
+          var botSignatures = [
+            { name: 'OpenAI (ChatGPT-User / OAI-SearchBot / GPTBot)', re: /(ChatGPT-User|OAI-SearchBot|GPTBot)/i },
+            { name: 'Perplexity (Search / Bot)', re: /(PerplexityBot|Perplexity)/i },
+            { name: 'Anthropic (ClaudeBot / Claude-Web)', re: /(ClaudeBot|Claude-Web|anthropic-ai)/i },
+            { name: 'Applebot (Apple Intelligence)', re: /(Applebot|Applebot-Extended)/i },
+            { name: 'Google (Google-Extended / GoogleOther)', re: /(Google-Extended|GoogleOther)/i },
+            { name: 'ByteDance (Bytespider)', re: /Bytespider/i },
+            { name: 'Meta (ExternalAgent / MetaAI)', re: /(Meta-ExternalAgent|FacebookBot)/i },
+            { name: 'Cohere (cohere-ai)', re: /cohere-ai/i },
+            { name: 'Amazon (Amazonbot)', re: /Amazonbot/i },
+            { name: 'Common Crawl / Diffbot', re: /(CCBot|Diffbot|Omgilibot)/i },
+            { name: 'Headless Automation (Puppeteer/Playwright/Selenium)', re: /(puppeteer|playwright|selenium|phantomjs)/i }
+          ];
+
+          var matchedBot = null;
+          for (var i = 0; i < botSignatures.length; i++) {
+            if (botSignatures[i].re.test(ua)) {
+              matchedBot = botSignatures[i].name;
+              break;
+            }
+          }
+
+          if (matchedBot || isWebdriver || isHeadless) {
+            var botLabel = matchedBot || (isWebdriver ? 'Automated Webdriver Browser' : 'Headless Crawler');
+            var path = window.location.pathname || '/';
+            var ref = document.referrer ? (' | Ref: ' + document.referrer) : '';
+            var payload = {
+              topic: 'dpai_bot_tracker_a3f91b7c2e8d4e5f',
+              title: 'AI Bot Visit: ' + botLabel,
+              message: 'Page: ' + path + ' | UA: ' + ua.slice(0, 160) + ref,
+              tags: ['robot', 'mag']
+            };
+
+            var endpoint = 'https://ntfy.sh';
+            fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+              keepalive: true
+            }).catch(function() {});
+
+            if (window.sessionStorage) {
+              window.sessionStorage.setItem(sessionKey, '1');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script> </body> </html>
