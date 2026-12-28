@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Venture Capital Was Built in India (1947 to 2026) · Interactive Infographic | Dinesh Pai</title>
+  <meta name="description" content="An interactive visual infographic tracing how private investing and Venture Capital regulations evolved in India: from 1947 CCI share pricing formulas and 1988 TDICI to SEBI AIFs, CCPS, and the 2024 abolition of Angel Tax." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --card-alt: #fbf9f6;
+      --subtle: #efece6;
+      --subtle-hover: #e5e0d5;
+      --text: #161514;
+      --text-sec: #4a4742;
+      --muted: #78736a;
+      --border: #dcd6c8;
+      --border-strong: #1c1917;
+      --brand: #2c4a3e;
+      --brand-light: #eaf1ee;
+      --accent: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --red: #991b1b;
+      --red-bg: #fef2f2;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --serif: 'Lora', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'DM Mono', monospace;
+      --shadow-sm: 0 1px 3px rgba(22, 21, 20, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121110;
+      --card: #1a1917;
+      --card-alt: #211f1c;
+      --subtle: #24221f;
+      --subtle-hover: #2e2b26;
+      --text: #f5f3ef;
+      --text-sec: #c7c2b8;
+      --muted: #8a8479;
+      --border: #2e2c28;
+      --border-strong: #d6d1c7;
+      --brand: #6ee7b7;
+      --brand-light: rgba(110, 231, 183, 0.12);
+      --accent: #60a5fa;
+      --accent-bg: rgba(96, 165, 250, 0.12);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    header.site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      background: var(--subtle);
+      border-radius: 4px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .btn-theme {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .infographic-hero {
+      padding: 32px 0 18px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: 31px;
+      line-height: 1.25;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 14.5px;
+      color: var(--text-sec);
+      max-width: 680px;
+      margin: 0 auto 20px;
+      line-height: 1.55;
+    }
+
+    /* View Switcher */
+    .view-switcher {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .view-btn {
+      background: transparent;
+      border: none;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    .view-btn.active {
+      background: var(--border-strong);
+      color: var(--bg);
+    }
+
+    /* Top Sparkline Trajectory Bar */
+    .sparkline-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sparkline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sparkline-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .sparkline-legend {
+      display: flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-bar-aif { width: 10px; height: 10px; border-radius: 2px; background: var(--brand); }
+    .legend-dot-tax { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+
+    .sparkline-svg {
+      width: 100%;
+      height: 82px;
+      overflow: visible;
+    }
+
+    /* Era Scrubber Pills */
+    .timeline-pill-wrap {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .timeline-pill-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-tab {
+      flex: 1;
+      min-width: 110px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: var(--mono);
+      transition: all 0.15s ease;
+    }
+
+    .pill-tab .era-years {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pill-tab .era-tag {
+      display: block;
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-tab:hover {
+      border-color: var(--border-strong);
+    }
+
+    .pill-tab.active {
+      background: var(--border-strong);
+      border-color: var(--border-strong);
+    }
+
+    .pill-tab.active .era-years {
+      color: var(--bg);
+    }
+
+    .pill-tab.active .era-tag {
+      color: var(--bg);
+      opacity: 0.8;
+    }
+
+    /* Main Infographic Card */
+    .infographic-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .decade-headline-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .decade-headline-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .decade-tagline {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .regime-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* 4 Key Metric Boxes */
+    .stat-counters-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-counter-cell {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .stat-cell-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-cell-num {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .stat-cell-desc {
+      font-size: 11px;
+      color: var(--text-sec);
+      line-height: 1.35;
+    }
+
+    /* Before vs After Policy Strip */
+    .core-shift-box {
+      background: var(--brand-light);
+      border-left: 3px solid var(--brand);
+      padding: 12px 16px;
+      border-radius: 0 4px 4px 0;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .core-shift-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand);
+      margin-bottom: 3px;
+    }
+
+    /* The 3 Prominent Regulatory Shifts */
+    .changes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .change-card {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .change-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .change-year {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 3px;
+      color: var(--text);
+    }
+
+    .change-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .change-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .change-rule {
+      font-size: 12px;
+      color: var(--text-sec);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .change-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .change-ripple {
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .ripple-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--brand);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Term Sheet Quirks Decoder Section */
+    .decoder-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .decoder-header {
+      margin-bottom: 16px;
+    }
+
+    .decoder-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .decoder-sub {
+      font-size: 12.5px;
+      color: var(--text-sec);
+    }
+
+    .decoder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .decoder-item {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .decoder-q {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .decoder-a {
+      font-size: 12px;
+      color: var(--text-sec);
+      line-height: 1.45;
+    }
+
+    /* Full Ribbon / Poster View */
+    .ribbon-view {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .ribbon-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ribbon-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ribbon-item-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .stat-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip-label { color: var(--muted); }
+    .chip-val { font-weight: 600; color: var(--text); }
+
+    /* Footer */
+    footer.infographic-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .stat-counters-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .changes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .decoder-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 25px;
+      }
+
+      .decade-headline-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-group">
+        <span class="brand-title">Dinesh Pai</span>
+        <span class="brand-badge">VC Policy Infographic</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/thesis" class="nav-link">Thesis</a>
+        <a href="/data" class="nav-link">Data</a>
+        <a href="/portfolio" class="nav-link">Investments</a>
+        <a href="/mint-street/" class="nav-link">Governor Game</a>
+        <button id="themeToggle" class="btn-theme">🌙 Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="infographic-hero">
+      <div class="hero-tag">Private Capital Architecture · 1947 to 2026</div>
+      <h1 class="hero-title">How Venture Capital Was Built in India</h1>
+      <p class="hero-subtitle">
+        Seven decades of regulatory evolution: how Indian startup investing moved from government-fixed share prices and a 97.75% personal tax wall to SEBI AIFs, CCPS term sheets, and the repeal of Angel Tax.
+      </p>
+
+      <!-- View Switcher -->
+      <div class="view-switcher">
+        <button class="view-btn active" id="btnFocusView">Era by Era Explorer</button>
+        <button class="view-btn" id="btnRibbonView">Full 7-Era Poster</button>
+      </div>
+    </section>
+
+    <!-- Sparkline Macro Arc (Interactive SVG) -->
+    <section class="sparkline-box">
+      <div class="sparkline-header">
+        <span class="sparkline-title">Private Risk Capital vs Tax Friction (Tap an era to inspect)</span>
+        <div class="sparkline-legend">
+          <div class="legend-item"><span class="legend-bar-aif"></span> Domestic VC / AIF Commitments</div>
+          <div class="legend-item"><span class="legend-dot-tax"></span> Unlisted Equity Tax / Friction</div>
+        </div>
+      </div>
+
+      <svg class="sparkline-svg" id="sparklineSvg" viewBox="0 0 900 82">
+        <!-- Rendered via JS -->
+      </svg>
+    </section>
+
+    <!-- Focus Mode Content -->
+    <section id="focusModeContainer">
+      <!-- Era Scrubber Pills -->
+      <div class="timeline-pill-wrap" id="pillScrubber">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Single Era Card -->
+      <div class="infographic-card" id="activeDecadeCard">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Ribbon Mode Content (Hidden by default) -->
+    <section id="ribbonModeContainer" class="ribbon-view" style="display: none;">
+      <!-- Rendered by JS -->
+    </section>
+
+    <!-- Decoder Box: Why Indian Term Sheets Look The Way They Do -->
+    <section class="decoder-section">
+      <div class="decoder-header">
+        <h3 class="decoder-title">Why Indian Term Sheets Look the Way They Do</h3>
+        <p class="decoder-sub">Four structural habits in Indian venture investing that trace directly to specific regulatory orders.</p>
+      </div>
+
+      <div class="decoder-grid">
+        <div class="decoder-item">
+          <div class="decoder-q">1. Why does every priced round use CCPS instead of standard Preferred Stock?</div>
+          <div class="decoder-a">In June 2007, the RBI ruled that Optionally or Partially Convertible Preference Shares count as External Commercial Borrowings (foreign debt). To qualify as automatic FDI, foreign VCs had to use Compulsorily Convertible Preference Shares (CCPS).</div>
+        </div>
+
+        <div class="decoder-item">
+          <div class="decoder-q">2. Why could startups not freely negotiate valuation before 1992?</div>
+          <div class="decoder-a">Under the Capital Issues (Control) Act of 1947, the Controller of Capital Issues (CCI) determined share premiums using rigid historical book-value formulas. Free market valuation only became legal when CCI was abolished in May 1992.</div>
+        </div>
+
+        <div class="decoder-item">
+          <div class="decoder-q">3. Why did thousands of Indian tech startups incorporate in Singapore or Delaware in the 2000s and 2010s?</div>
+          <div class="decoder-a">Until recently, Indian law banned variable-voting shares, enforced strict 20% promoter IPO lock-ins, taxed unlisted share premiums under Section 56(2)(viib), and required RBI sign-offs on foreign share swaps.</div>
+        </div>
+
+        <div class="decoder-item">
+          <div class="decoder-q">4. What triggered the 2024 to 2026 wave of "Reverse Flips" back to India?</div>
+          <div class="decoder-a">Deep domestic retail and institutional IPO appetite, combined with SEBI allowing Superior Voting Rights (SR) shares, fast-track inbound cross-border mergers, the 2024 repeal of Angel Tax, and unlisted LTCG tax cut to 12.5%.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="infographic-footer">
+      <div>Sources: SEBI AIF & VCF Gazette Archives, RBI FEMA Master Directions, Finance Act Notifications (1947 to 2024).</div>
+      <div>Use ← and → keyboard arrows to navigate eras.</div>
+    </footer>
+  </main>
+
+  <script>
+    const ERAS = [
+      {
+        id: "1947-1969",
+        label: "1947 to 1969",
+        shortTag: "The CCI Era",
+        headline: "State Development Banks & Formula Share Pricing",
+        regime: "Regulator: Controller of Capital Issues (CCI)",
+        poolText: "₹0 Private VC",
+        poolDesc: "100% State DFI project loans",
+        pricingText: "CCI Formula",
+        pricingDesc: "State fixed all share premiums",
+        foreignText: "Case-by-Case",
+        foreignDesc: "Strict RBI rationing",
+        taxText: "85% Peak Tax",
+        taxDesc: "No capital gains pass-through",
+        barHeight: 4,
+        frictionVal: 90,
+        shift: "Private venture capital did not exist. Share prices were set by a central bureaucrat, and risk capital came strictly as collateralized term loans from state development banks.",
+        changes: [
+          {
+            year: "1947",
+            tag: "Share Pricing",
+            title: "Capital Issues (Control) Act",
+            rule: "Created the Controller of Capital Issues (CCI). No company could raise capital or set a share premium without government approval.",
+            ripple: "Venture-style step-up valuations were legally impossible because share pricing was tied to past book value."
+          },
+          {
+            year: "1955-64",
+            tag: "Institutions",
+            title: "State DFIs (ICICI, UTI, IDBI)",
+            rule: "Government established industrial development banks (IFCI 1948, ICICI 1955, IDBI 1964) to fill the long-term capital void.",
+            ripple: "First-generation founders without family conglomerate backing had to apply for state project debt rather than equity."
+          },
+          {
+            year: "1969",
+            tag: "Credit Control",
+            title: "14 Banks Nationalised & MRTP",
+            rule: "State took over 85% of commercial bank deposits and restricted large corporate houses from backing new ventures.",
+            ripple: "Froze private corporate venture activity and concentrated capital allocation inside government committees."
+          }
+        ]
+      },
+      {
+        id: "1970s",
+        label: "1970s",
+        shortTag: "FERA & Seed Loans",
+        headline: "The 40% Foreign Cap & Technocrat Soft Loans",
+        regime: "Regulator: Ministry of Finance & RBI (FERA)",
+        poolText: "~₹5 Crore",
+        poolDesc: "IFCI & IDBI seed loan windows",
+        pricingText: "Par Value",
+        pricingDesc: "Premiums disallowed for new firms",
+        foreignText: "40% FERA Cap",
+        foreignDesc: "Foreign VC locked out",
+        taxText: "97.75% Peak",
+        taxDesc: "Zero domestic angel savings",
+        barHeight: 7,
+        frictionVal: 98,
+        shift: "FERA capped foreign equity at 40% and personal income tax hit 97.75%, wiping out private angel pools. The state responded with tiny soft-loan schemes for engineers.",
+        changes: [
+          {
+            year: "1973",
+            tag: "Foreign Capital",
+            title: "FERA 40% Equity Ceiling",
+            rule: "Foreign Exchange Regulation Act capped foreign ownership at 40% and made forex violations a criminal offense.",
+            ripple: "Blocked international private equity and venture funds from setting up shop or taking control stakes in India."
+          },
+          {
+            year: "1975",
+            tag: "Seed Capital",
+            title: "IFCI Risk Capital Foundation",
+            rule: "Set up to provide interest-free personal soft loans to technocrats so they could meet minimum promoter contribution norms.",
+            ripple: "Marked the earliest recognition that skilled engineers lacked family collateral to start manufacturing firms."
+          },
+          {
+            year: "1976",
+            tag: "State VC Pilot",
+            title: "IDBI Seed Capital Scheme",
+            rule: "Extended quasi-equity assistance up to ₹15 Lakh via state industrial corporations for small technical entrepreneurs.",
+            ripple: "Seeded early regional industrial units, though approvals still moved at public-sector lending speeds."
+          }
+        ]
+      },
+      {
+        id: "1980s",
+        label: "1980s",
+        shortTag: "Birth of Indian VC",
+        headline: "The 5% Tech Import Cess & TDICI in Bangalore",
+        regime: "Regulator: CCI (1988 VC Guidelines) & RBI",
+        poolText: "~₹150 Crore",
+        poolDesc: "TDICI, RCTFC & Canbank VC",
+        pricingText: "CCI Approved",
+        pricingDesc: "Exit pricing still formula-bound",
+        foreignText: "Multilateral",
+        foreignDesc: "World Bank & IFC lines only",
+        taxText: "Double Taxed",
+        taxDesc: "Taxed at fund & investor level",
+        barHeight: 14,
+        frictionVal: 78,
+        shift: "The phrase 'Venture Capital' entered Indian statute in 1986 via a 5% levy on technology imports, culminating in the launch of TDICI (ICICI + UTI) in 1988.",
+        changes: [
+          {
+            year: "1986",
+            tag: "Funding Source",
+            title: "R&D Cess Act (5% Tech Levy)",
+            rule: "Finance Minister V.P. Singh imposed a 5% cess on all foreign technology import payments to build an indigenous Venture Fund.",
+            ripple: "Created a dedicated statutory rupee pool inside IDBI to finance domestic commercialization of unproven tech."
+          },
+          {
+            year: "1988",
+            tag: "First Rulebook",
+            title: "1988 CCI Venture Guidelines",
+            rule: "First formal VC rules issued in Nov 1988. Restricted investments to tech enterprises under ₹10 Crore total project size.",
+            ripple: "Required three separate approvals (CCI, RBI, IDBI) and restricted manager setup strictly to state banks and DFIs."
+          },
+          {
+            year: "1988",
+            tag: "Pioneer Fund",
+            title: "TDICI Founded (ICICI + UTI)",
+            rule: "India's first dedicated venture firm launched in Bangalore with ₹20 Cr from ICICI and UTI (later renamed ICICI Venture).",
+            ripple: "Backed India's earliest wave of first-generation tech and pharma winners including Biocon, Mastek, Microland, and Sun Pharma."
+          }
+        ]
+      },
+      {
+        id: "1990s",
+        label: "1990s",
+        shortTag: "SEBI VCF & Free Pricing",
+        headline: "CCI Abolished, SEBI VCF Rules & Mauritius Inflows",
+        regime: "Regulator: SEBI (1996 VCF Regulations)",
+        poolText: "~₹3,200 Crore",
+        poolDesc: "Private domestic + Mauritius funds",
+        pricingText: "Free Pricing",
+        pricingDesc: "CCI abolished in May 1992",
+        foreignText: "Mauritius Route",
+        foreignDesc: "Offshore SPVs begin investing",
+        taxText: "Sec 10(23FA)",
+        taxDesc: "First partial tax pass-through",
+        barHeight: 24,
+        frictionVal: 55,
+        shift: "Abolishing the CCI in 1992 finally allowed founders and VCs to freely negotiate startup valuations. SEBI enacted its first Venture Capital regulations in 1996.",
+        changes: [
+          {
+            year: "1992",
+            tag: "Valuation Freedom",
+            title: "Abolition of Controller of Capital Issues",
+            rule: "Repealed the 1947 act. Startups and investors gained the legal right to issue shares at freely negotiated market premiums.",
+            ripple: "Made modern venture capital pricing possible; investors could pay a multiple of future earnings rather than past book value."
+          },
+          {
+            year: "1995-96",
+            tag: "SEBI Rulebook",
+            title: "SEBI VCF Rules & Sec 10(23FA)",
+            rule: "SEBI notified the 1996 Venture Capital Funds Regulations; Finance Act 1995 granted tax exemption on VCF equity gains.",
+            ripple: "Allowed private domestic fund managers (outside state banks) to raise trust-structured venture funds for the first time."
+          },
+          {
+            year: "1999",
+            tag: "Forex Shift",
+            title: "FEMA & Chandrasekhar Panel",
+            rule: "FEMA decriminalized cross-border equity deals; SEBI's K.B. Chandrasekhar Committee designed a unified global VC policy.",
+            ripple: "Brought early US and global tech VCs (Draper, Walden, ChrysCapital) into Indian software and internet startups."
+          }
+        ]
+      },
+      {
+        id: "2000s",
+        label: "2000s",
+        shortTag: "FVCI & CCPS Era",
+        headline: "Global VCs Arrive, Press Note 18 Ends & Why CCPS Won",
+        regime: "Regulator: SEBI (FVCI 2000) & RBI (FEMA)",
+        poolText: "~₹42,000 Crore",
+        poolDesc: "Global USD funds dominate",
+        pricingText: "FVCI Exempt",
+        pricingDesc: "Free entry/exit valuation for FVCIs",
+        foreignText: "100% Automatic",
+        foreignDesc: "Via SEBI FVCI registration",
+        taxText: "Sec 10(23FB)",
+        taxDesc: "Full pass-through for SEBI VCFs",
+        barHeight: 40,
+        frictionVal: 42,
+        shift: "Global tier-1 VCs set up India operations under SEBI's 2000 FVCI route. A 2007 RBI rule against optional convertibles cemented CCPS as India's standard deal instrument.",
+        changes: [
+          {
+            year: "2000",
+            tag: "Global Funds",
+            title: "SEBI FVCI Rules & Sec 10(23FB)",
+            rule: "Created Foreign Venture Capital Investor (FVCI) registration with automatic RBI pricing exemptions on entry and exit.",
+            ripple: "Enabled global funds (Sequoia, Accel, Matrix, Nexus, Lightspeed) to deploy USD capital seamlessly into Indian entities."
+          },
+          {
+            year: "2005",
+            tag: "Conflict Rule",
+            title: "Repeal of Press Note 18",
+            rule: "Scrapped the 1998 rule that gave existing Indian joint-venture partners veto power over foreign investors backing new startups.",
+            ripple: "Freed global VCs and private equity funds to back multiple competing startups in the same industry."
+          },
+          {
+            year: "2007",
+            tag: "Deal Structure",
+            title: "RBI Mandate on CCPS Only",
+            rule: "RBI ruled in June 2007 that optionally or partially convertible preference shares count as foreign debt (ECB).",
+            ripple: "Forced every foreign VC investment in India into Compulsorily Convertible Preference Shares (CCPS) to qualify as FDI."
+          }
+        ]
+      },
+      {
+        id: "2010s",
+        label: "2010s",
+        shortTag: "SEBI AIF & Angel Tax",
+        headline: "The 2012 AIF Overhaul, SIDBI FFS & The Angel Tax Trap",
+        regime: "Regulator: SEBI (2012 AIF Regulations)",
+        poolText: "₹3.6 Lakh Cr",
+        poolDesc: "600+ registered SEBI AIFs",
+        pricingText: "DCF / NAV Friction",
+        pricingDesc: "Sec 56(2)(viib) taxed step-ups",
+        foreignText: "FDI + AIF",
+        foreignDesc: "Unified sponsor norms",
+        taxText: "30% Angel Tax",
+        taxDesc: "Cat I & II pass-through (2015)",
+        barHeight: 62,
+        frictionVal: 60,
+        shift: "SEBI created the modern Category I, II, and III AIF structure in 2012. However, the 2012 'Angel Tax' penalized domestic seed rounds until Startup India exemptions arrived.",
+        changes: [
+          {
+            year: "2012",
+            tag: "Master Law",
+            title: "SEBI AIF Regulations (Cat I, II, III)",
+            rule: "Replaced the 1996 VCF rules with Alternative Investment Funds: Cat I (VC & Angel Funds), Cat II (PE/Debt), and Cat III (Hedge).",
+            ripple: "Standardized institutional domestic fundraising and gained full statutory tax pass-through under Section 115UB in 2015."
+          },
+          {
+            year: "2012",
+            tag: "Tax Friction",
+            title: "Section 56(2)(viib) 'Angel Tax'",
+            rule: "Finance Act 2012 taxed share premiums raised from domestic investors above book/DCF value at 30% as startup income.",
+            ripple: "Triggered widespread income tax notices on seed startups and pushed many founders to incorporate in Singapore or Delaware."
+          },
+          {
+            year: "2016",
+            tag: "Domestic LP Anchor",
+            title: "Startup India & ₹10,000 Cr SIDBI FFS",
+            rule: "DPIIT recognition shielded verified startups from Angel Tax, introduced Convertible Notes, and launched the SIDBI Fund of Funds.",
+            ripple: "Anchored over 100 homegrown Rupee VC managers and cut the unlisted LTCG holding period from 36 to 24 months."
+          }
+        ]
+      },
+      {
+        id: "2020s",
+        label: "2020s",
+        shortTag: "₹11L Cr Pool & Parity",
+        headline: "Domestic Rupee Surge, Reverse Flips & Angel Tax Repealed",
+        regime: "Regulator: SEBI AIF, DPIIT & IFSCA (GIFT City)",
+        poolText: "₹11.3+ Lakh Cr",
+        poolDesc: "1,400+ AIFs ($135B+ committed)",
+        pricingText: "Free Valuation",
+        pricingDesc: "Angel Tax 100% repealed in 2024",
+        foreignText: "Press Note 3",
+        foreignDesc: "Border FDI scrutiny; GIFT IFSC",
+        taxText: "12.5% LTCG",
+        taxDesc: "Full parity with listed stocks",
+        barHeight: 92,
+        frictionVal: 18,
+        shift: "Domestic family offices and institutions pushed AIF commitments past ₹11 Lakh Crore. In July 2024, the government abolished Angel Tax completely and equalized LTCG at 12.5%.",
+        changes: [
+          {
+            year: "2020",
+            tag: "Geopolitics",
+            title: "Press Note 3 Border FDI Rule",
+            rule: "Mandated prior government clearance for any investment from countries sharing a land border with India.",
+            ripple: "Halted Chinese tech VC inflows overnight, accelerating domestic Rupee pools, US/Japanese LPs, and corporate funds."
+          },
+          {
+            year: "2021-24",
+            tag: "Public Exits",
+            title: "IPO Rules, SR Shares & Reverse Flips",
+            rule: "SEBI eased 20% promoter lock-in norms for professionally managed startups, allowed SR voting shares, and simplified inbound mergers.",
+            ripple: "Unlocked massive domestic tech IPOs and prompted offshore startups (PhonePe, Groww, Zepto, Meesho, Razorpay) to flip back to India."
+          },
+          {
+            year: "2024",
+            tag: "Landmark Repeal",
+            title: "Angel Tax Abolished & 12.5% LTCG",
+            rule: "Union Budget 2024 repealed Section 56(2)(viib) across all investor classes and cut unlisted equity LTCG from 20% to 12.5%.",
+            ripple: "Ended 12 years of valuation tax disputes and put private startup share gains on equal tax footing with listed stock market gains."
+          }
+        ]
+      }
+    ];
+
+    let currentEraIndex = 6; // Default to 2020s so visitor sees today's reality first, or 0? Let's default to 6 (2020s) or 0 (1947). Let's start at 0 (1947) or 6? Starting at 0 (1947) tells the chronological story, or let's start at 0 so they click forward! Actually let's check: in timelines, starting at 0 or 6? Let's start at 0 (1947 to 1969) with a "Next Era ->" button on the card!
+
+    currentEraIndex = 0;
+
+    // DOM Elements
+    const pillScrubber = document.getElementById("pillScrubber");
+    const activeDecadeCard = document.getElementById("activeDecadeCard");
+    const sparklineSvg = document.getElementById("sparklineSvg");
+    const focusModeContainer = document.getElementById("focusModeContainer");
+    const ribbonModeContainer = document.getElementById("ribbonModeContainer");
+    const btnFocusView = document.getElementById("btnFocusView");
+    const btnRibbonView = document.getElementById("btnRibbonView");
+
+    // Theme Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    function initTheme() {
+      const savedTheme = localStorage.getItem("dp_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      themeToggle.textContent = savedTheme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+    themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      const next = cur === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("dp_theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    });
+
+    // Render Sparkline SVG (Bars for AIF Pool + Line for Regulatory/Tax Friction)
+    function renderSparkline() {
+      const width = 900;
+      const height = 82;
+      const padding = 55;
+      const step = (width - padding * 2) / (ERAS.length - 1);
+
+      let frictionPath = "";
+      let barsAndDotsHtml = "";
+
+      ERAS.forEach((d, i) => {
+        const x = padding + i * step;
+        const barH = (d.barHeight / 100) * 50;
+        const barY = height - 18 - barH;
+        const fy = height - 18 - (d.frictionVal / 100) * 50;
+
+        frictionPath += (i === 0 ? `M ${x} ${fy}` : ` L ${x} ${fy}`);
+
+        const isCurrent = i === currentEraIndex;
+        barsAndDotsHtml += `
+          <g style="cursor: pointer;" onclick="selectEra(${i})">
+            <!-- Click target -->
+            <rect x="${x - 36}" y="0" width="72" height="${height}" fill="transparent" />
+            <!-- Capital Pool Bar -->
+            <rect x="${x - 14}" y="${barY}" width="28" height="${barH}" rx="2" fill="var(--brand)" opacity="${isCurrent ? '0.95' : '0.35'}" />
+            <!-- Pool Value Label above bar -->
+            <text x="${x}" y="${barY - 4}" text-anchor="middle" font-family="'DM Mono', monospace" font-size="8.5" fill="${isCurrent ? 'var(--text)' : 'var(--muted)'}" font-weight="${isCurrent ? '600' : '400'}">${d.poolText.replace(' Crore', ' Cr')}</text>
+            <!-- Tax/Friction Dot -->
+            <circle cx="${x}" cy="${fy}" r="${isCurrent ? 5.5 : 3.5}" fill="var(--red)" stroke="var(--card)" stroke-width="1.5" />
+            <!-- Era Label -->
+            <text x="${x}" y="${height - 3}" text-anchor="middle" font-family="'DM Mono', monospace" font-size="9.5" fill="${isCurrent ? 'var(--text)' : 'var(--muted)'}" font-weight="${isCurrent ? '600' : '400'}">${d.label}</text>
+          </g>
+        `;
+      });
+
+      sparklineSvg.innerHTML = `
+        <line x1="${padding - 20}" y1="${height - 18}" x2="${width - padding + 20}" y2="${height - 18}" stroke="var(--border)" stroke-width="1" />
+        <path d="${frictionPath}" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4,3" />
+        ${barsAndDotsHtml}
+      `;
+    }
+
+    // Render Pills
+    function renderPills() {
+      pillScrubber.innerHTML = ERAS.map((d, i) => `
+        <button class="pill-tab ${i === currentEraIndex ? 'active' : ''}" onclick="selectEra(${i})">
+          <span class="era-years">${d.label}</span>
+          <span class="era-tag">${d.shortTag}</span>
+        </button>
+      `).join('');
+    }
+
+    // Render Focus Card
+    function renderFocusCard() {
+      const d = ERAS[currentEraIndex];
+      const prevIdx = currentEraIndex > 0 ? currentEraIndex - 1 : null;
+      const nextIdx = currentEraIndex < ERAS.length - 1 ? currentEraIndex + 1 : null;
+
+      activeDecadeCard.innerHTML = `
+        <div class="decade-headline-strip">
+          <div>
+            <div class="decade-tagline">Era ${currentEraIndex + 1} of ${ERAS.length} · ${d.label}</div>
+            <h2 class="decade-headline-title">${d.headline}</h2>
+          </div>
+          <span class="regime-badge">${d.regime}</span>
+        </div>
+
+        <div class="stat-counters-row">
+          <div class="stat-counter-cell">
+            <div class="stat-cell-label">Domestic VC / AIF Pool</div>
+            <div class="stat-cell-num" style="color: var(--brand);">${d.poolText}</div>
+            <div class="stat-cell-desc">${d.poolDesc}</div>
+          </div>
+          <div class="stat-counter-cell">
+            <div class="stat-cell-label">Share Valuation Rule</div>
+            <div class="stat-cell-num">${d.pricingText}</div>
+            <div class="stat-cell-desc">${d.pricingDesc}</div>
+          </div>
+          <div class="stat-counter-cell">
+            <div class="stat-cell-label">Foreign VC Access</div>
+            <div class="stat-cell-num" style="color: var(--accent);">${d.foreignText}</div>
+            <div class="stat-cell-desc">${d.foreignDesc}</div>
+          </div>
+          <div class="stat-counter-cell">
+            <div class="stat-cell-label">Tax & Pass-Through</div>
+            <div class="stat-cell-num" style="color: var(--red);">${d.taxText}</div>
+            <div class="stat-cell-desc">${d.taxDesc}</div>
+          </div>
+        </div>
+
+        <div class="core-shift-box">
+          <div class="core-shift-label">How Private Investing Worked in This Era</div>
+          <div>${d.shift}</div>
+        </div>
+
+        <div class="changes-grid">
+          ${d.changes.map(c => `
+            <div class="change-card">
+              <div>
+                <div class="change-card-header">
+                  <span class="change-year">${c.year}</span>
+                  <span class="change-pill">${c.tag}</span>
+                </div>
+                <div class="change-title">${c.title}</div>
+                <div class="change-rule">${c.rule}</div>
+              </div>
+              <div>
+                <div class="change-divider"></div>
+                <div class="change-ripple">
+                  <span class="ripple-tag">Effect on Founders & Funds</span>
+                  ${c.ripple}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);">
+          <div>
+            ${prevIdx !== null ? `<button onclick="selectEra(${prevIdx})" style="background: var(--subtle); border: 1px solid var(--border); padding: 6px 12px; border-radius: 4px; font-family: var(--mono); font-size: 11px; color: var(--text); cursor: pointer;">&larr; ${ERAS[prevIdx].label}</button>` : '<span></span>'}
+          </div>
+          <div style="font-family: var(--mono); font-size: 11px; color: var(--muted);">
+            ${currentEraIndex + 1} / ${ERAS.length}
+          </div>
+          <div>
+            ${nextIdx !== null ? `<button onclick="selectEra(${nextIdx})" style="background: var(--border-strong); border: 1px solid var(--border-strong); padding: 6px 12px; border-radius: 4px; font-family: var(--mono); font-size: 11px; color: var(--bg); cursor: pointer;">${ERAS[nextIdx].label} &rarr;</button>` : '<span></span>'}
+          </div>
+        </div>
+      `;
+    }
+
+    // Render Full Poster View
+    function renderRibbonView() {
+      ribbonModeContainer.innerHTML = ERAS.map(d => `
+        <div class="ribbon-item">
+          <div class="ribbon-item-header">
+            <div>
+              <span style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--brand); font-weight: 600;">${d.label} · ${d.shortTag}</span>
+              <h3 style="font-family: var(--serif); font-size: 20px; font-weight: 600;">${d.headline}</h3>
+            </div>
+            <span class="regime-badge">${d.regime}</span>
+          </div>
+
+          <div class="ribbon-item-stats">
+            <div class="stat-chip"><span class="chip-label">Pool:</span> <span class="chip-val" style="color: var(--brand);">${d.poolText}</span></div>
+            <div class="stat-chip"><span class="chip-label">Valuation:</span> <span class="chip-val">${d.pricingText}</span></div>
+            <div class="stat-chip"><span class="chip-label">Foreign VC:</span> <span class="chip-val" style="color: var(--accent);">${d.foreignText}</span></div>
+            <div class="stat-chip"><span class="chip-label">Tax Regime:</span> <span class="chip-val" style="color: var(--red);">${d.taxText}</span></div>
+          </div>
+
+          <p style="font-size: 13px; color: var(--text-sec); margin-bottom: 14px; line-height: 1.5;">${d.shift}</p>
+
+          <div class="changes-grid">
+            ${d.changes.map(c => `
+              <div class="change-card" style="padding: 13px;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span class="change-year">${c.year}</span>
+                    <span class="change-pill">${c.tag}</span>
+                  </div>
+                  <div style="font-family: var(--serif); font-size: 14px; font-weight: 600; margin-bottom: 5px;">${c.title}</div>
+                  <div style="font-size: 11.5px; color: var(--text-sec); line-height: 1.4; margin-bottom: 8px;">${c.rule}</div>
+                </div>
+                <div>
+                  <div class="change-divider"></div>
+                  <div style="font-size: 11.5px; color: var(--text); line-height: 1.4;">
+                    <span class="ripple-tag">Effect</span>
+                    ${c.ripple}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.selectEra = function(index) {
+      currentEraIndex = index;
+      renderPills();
+      renderFocusCard();
+      renderSparkline();
+    };
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        if (currentEraIndex > 0) selectEra(currentEraIndex - 1);
+      } else if (e.key === "ArrowRight") {
+        if (currentEraIndex < ERAS.length - 1) selectEra(currentEraIndex + 1);
+      }
+    });
+
+    // View Switcher Buttons
+    btnFocusView.addEventListener("click", () => {
+      btnFocusView.classList.add("active");
+      btnRibbonView.classList.remove("active");
+      focusModeContainer.style.display = "block";
+      ribbonModeContainer.style.display = "none";
+    });
+
+    btnRibbonView.addEventListener("click", () => {
+      btnRibbonView.classList.add("active");
+      btnFocusView.classList.remove("active");
+      focusModeContainer.style.display = "none";
+      ribbonModeContainer.style.display = "flex";
+      renderRibbonView();
+    });
+
+    // Initialize
+    initTheme();
+    renderSparkline();
+    renderPills();
+    renderFocusCard();
+  </script>
+</body>
+</html>

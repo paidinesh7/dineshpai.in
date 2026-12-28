@@ -30,6 +30,8 @@ Personal website, essays, investment thesis, portfolio directory, and interactiv
    - **Full Desk Mode:** [`public/mint-street/index.html`](public/mint-street/index.html) (and [`public/mint-street/mint_street_central_bank_game.html`](public/mint-street/mint_street_central_bank_game.html)).
 2. **Before You Invest (`/before-you-invest/`)**
    - **Spec Sheet & Calculators:** [`public/before-you-invest/index.html`](public/before-you-invest/index.html) & [`public/before-you-invest/i18n.js`](public/before-you-invest/i18n.js) — 13 Indian retail financial products stripped down to ownership, FY 2025–26 taxation, post-tax rupee math, side-by-side comparison, and 5 languages (`English`, `हिन्दी`, `ಕನ್ನಡ`, `தமிழ்`, `తెలుగు`).
+3. **How Venture Capital Was Built in India (`/reforms/`)**
+   - **Interactive VC Policy Infographic:** [`public/reforms/index.html`](public/reforms/index.html) — 7-era visual timeline (1947 to 2026) tracing how private investing and Venture Capital regulations evolved in India: from CCI share-pricing formulas and 1988 TDICI to CCPS term sheets, SEBI AIFs, and the 2024 Angel Tax repeal.
 
 ---
 
