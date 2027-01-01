@@ -36,6 +36,7 @@ On his `/thesis` page ([/thesis](https://dineshpai.in/thesis)), Dinesh lays out 
 - **Deeptech & Hardware:** Galaxeye, Spacefields, VyomIC, Anubal Fusion, Karban.
 
 ## Essays & Writing
+- [Still the Kid Who Barely Passed 8th-Grade Math: Notes for 2027](https://dineshpai.in/blog/notes-for-2027) (Jan 2027): Six personal notes to read back at the end of 2027—on why earned experience is the only reason left to write, the 90s-kid scarcity hangover, what investing has taught me, and why how you make people feel is the real superpower in the age of AI.
 - [Indian financial services in numbers: 2027 edition](https://dineshpai.in/blog/state-of-indian-fintech-2027) (Dec 2026): Checking the numbers three years after the September 2023 post across UPI (25.47B monthly transactions), mutual funds (₹32,490 Cr monthly SIPs, ₹82.6L Cr AUM), Account Aggregator loans (₹3.82L Cr), and how RBI and SEBI tightened rules on unsecured loans and F&O.
 - [Brace for (Private) Impact](https://dineshpai.in/blog/brace-for-private-impact) (Oct 2026): Why easy money isn't coming back, why venture capital is expensive in a market without depth, and what founders need to do next across unit economics, statutory audits, and internal moonshots.
 - [What I learnt from a visit to Amaravati](https://dineshpai.in/blog/what-i-learnt-from-a-visit-to-amaravati) (Oct 2026): Reflections from meeting entrepreneurs, incubators, and policymakers in Andhra Pradesh—and why early-stage investing is ultimately a bet on people and time.
