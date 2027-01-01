@@ -107,6 +107,12 @@ Rainmatter has backed over 29 startups across Fintech, Climate & Agri, Health & 
 
 Complete essays are accessible at https://dineshpai.in/blog. Key research briefings include:
 
+0. **Still the Kid Who Barely Passed 8th-Grade Math: Notes for 2027 (Jan 2027):**
+   - Why earned experience and direct skin in the game are the only reasons left to write in an era of LLM-generated prose.
+   - The 1990s Indian middle-class scarcity hangover: how the fear of not having enough money drove a generation to hustle to safety at the cost of exploring what they loved, and the hope that AI gives the next generation that breathing room.
+   - Why early-stage investing is simply a way to spend time with people obsessed with ideas, execution, and learning.
+   - As AI commoditizes technical skills, how you make other people feel becomes the only durable superpower left.
+
 1. **Indian Financial Services in Numbers: 2027 Edition (Dec 2026):**
    - UPI handles over 25.47 billion monthly transactions.
    - Monthly Systematic Investment Plan (SIP) contributions crossed ₹32,490 Crore; Mutual Fund AUM reached ₹82.6 Lakh Crore.
