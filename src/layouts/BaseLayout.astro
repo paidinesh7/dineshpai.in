@@ -1,7 +1,7 @@
 ---
 import ThemeToggle from '../components/ThemeToggle';
 import ReadingProgressBar from '../components/ReadingProgressBar';
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import { personSchema, websiteSchema, GOATCOUNTER_CODE, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } from '../data/site';
 import '../styles/global.css';
 
@@ -139,7 +139,7 @@ if (!isHome) {
     )}
 
     <!-- Native View Transitions -->
-    <ViewTransitions />
+    <ClientRouter />
 
     <!-- Theme Initialization Script -->
     <script is:inline>
