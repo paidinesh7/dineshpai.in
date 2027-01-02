@@ -56,13 +56,17 @@ const dineshPodcasts = [
 ---
 
 <BaseLayout
-  title="Home"
-  description="Dinesh Pai leads private market investments at Zerodha's Rainmatter fund and long-term ecological capital allocation at the Rainmatter Foundation."
+  title="Dinesh Pai: Investments at Rainmatter and Zerodha"
+  description="Dinesh Pai leads private market investments at Rainmatter, Zerodha's investment arm in Bangalore. Essays, data briefs and notes on startups and Indian markets."
+  image="/static/og/home.png"
 >
   <div class="space-y-10 sm:space-y-14 py-1 sm:py-2 font-serif">
 
     <!-- BIO & PORTRAIT MASTHEAD -->
     <section class="grid grid-cols-1 md:grid-cols-[1fr_200px] gap-5 md:gap-8 items-start">
+      <h1 class="md:col-span-2 font-serif text-xl sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-100 leading-snug max-w-3xl">
+        I'm Dinesh Pai. I lead private market investments at Rainmatter, backed by Zerodha.
+      </h1>
       <div class="text-stone-800 dark:text-stone-200 leading-relaxed text-[15px] sm:text-base space-y-4 max-w-3xl">
         <div class="float-right ml-4 mb-2 w-24 h-24 sm:w-32 sm:h-32 md:hidden editorial-card p-1 overflow-hidden shrink-0">
           <img
@@ -91,6 +95,10 @@ const dineshPodcasts = [
           <span aria-hidden="true">&middot;</span>
           <a href="https://www.linkedin.com/in/paidinesh1/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-light dark:hover:text-brand-dark hover:underline">
             LinkedIn
+          </a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/about/" class="hover:text-brand-light dark:hover:text-brand-dark hover:underline">
+            More about me
           </a>
         </div>
       </div>
@@ -161,7 +169,7 @@ const dineshPodcasts = [
     <section class="space-y-4">
       <div class="section-rule">
         <h2 class="section-heading">Essays &amp; Writing</h2>
-        <a href="/blog" class="section-meta hover:text-brand-light dark:hover:text-brand-dark hover:underline">
+        <a href="/blog/" class="section-meta hover:text-brand-light dark:hover:text-brand-dark hover:underline">
           View all {sortedPosts.length} essays &rarr;
         </a>
       </div>
@@ -177,7 +185,7 @@ const dineshPodcasts = [
             </time>
             <div class="flex-grow">
               <a
-                href={`/blog/${post.slug}`}
+                href={`/blog/${post.slug}/`}
                 class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
               >
                 {post.data.title}
@@ -197,7 +205,7 @@ const dineshPodcasts = [
     <section class="space-y-4">
       <div class="section-rule">
         <h2 class="section-heading">Data &amp; Visual Briefs</h2>
-        <a href="/data" class="section-meta hover:text-brand-light dark:hover:text-brand-dark hover:underline">
+        <a href="/data/" class="section-meta hover:text-brand-light dark:hover:text-brand-dark hover:underline">
           Explore all 12 visual briefs &rarr;
         </a>
       </div>
@@ -211,7 +219,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#ev-bus-market-india"
+              href="/data/#ev-bus-market-india"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               Electric Buses in India: Market Sizing, Who Makes Money &amp; Where We Can Win
@@ -229,7 +237,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#state-of-indian-fintech-2027"
+              href="/data/#state-of-indian-fintech-2027"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               Indian Financial Services in Numbers (2023 to 2027)
@@ -248,7 +256,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#us-elections-india-markets"
+              href="/data/#us-elections-india-markets"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               What Happens to the Indian Stock Market When Power Shifts in the US?
@@ -267,7 +275,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#global-imports-india"
+              href="/data/#global-imports-india"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               The World’s Top 10 Imports Total $7.28 Trillion; 55% Are Built in Factories
@@ -286,7 +294,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#indian-it-revenue"
+              href="/data/#indian-it-revenue"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               Where Do India’s Top 6 IT Companies Get Their Revenue? (FY26)
@@ -305,13 +313,13 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#fii-dii-ownership"
+              href="/data/#fii-dii-ownership"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               Who Owns the Indian Stock Market (2000 to 2026)
             </a>
             <p class="text-stone-600 dark:text-stone-400 text-xs sm:text-sm mt-0.5 leading-relaxed">
-              How domestic institutions and households (27.4%) overtook foreign investors (16.5%) for the first time in 25 years.
+              How domestic institutions (19.2%) overtook foreign investors (16.1%) for the first time in 25 years.
             </p>
           </div>
         </div>
@@ -324,7 +332,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#foreign-bank-nbfc-deals"
+              href="/data/#foreign-bank-nbfc-deals"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               Why Foreign Investors Put ₹1.81 Lakh Cr Into Indian Banks &amp; NBFCs
@@ -343,13 +351,13 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data#yes-bank-at1-bonds"
+              href="/data/#yes-bank-at1-bonds"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               Yes Bank’s ₹8,415 Cr AT1 Bond Case - And What Changed
             </a>
             <p class="text-stone-600 dark:text-stone-400 text-xs sm:text-sm mt-0.5 leading-relaxed">
-              Why ₹8,415 Cr in Additional Tier-1 bonds was wiped out before equity, the April 2026 Supreme Court judgment, and SEBI's ₹1 Cr rule.
+              Why ₹8,415 Cr in Additional Tier-1 bonds was wiped out before equity, why the Supreme Court cancelled that in October 2026, and SEBI's ₹1 Cr rule.
             </p>
           </div>
         </div>
@@ -362,7 +370,7 @@ const dineshPodcasts = [
           </div>
           <div>
             <a
-              href="/data"
+              href="/data/"
               class="font-serif font-bold text-stone-900 dark:text-stone-100 hover:text-brand-light dark:hover:text-brand-dark hover:underline text-[15px] sm:text-base"
             >
               25 Years of Nifty Corrections &middot; 20 Years of Stock Market Taxes &middot; Jio Platforms DRHP &rarr;
@@ -499,7 +507,7 @@ const dineshPodcasts = [
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <a
-          href="/grants"
+          href="/grants/"
           class="editorial-card p-4 sm:p-5 hover:border-stone-900 dark:hover:border-stone-300 transition-colors group no-underline space-y-1.5"
         >
           <div class="flex items-center justify-between">

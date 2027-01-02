@@ -1,5 +1,7 @@
 ---
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
+import { PERSON_ID } from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -29,10 +31,11 @@ const formatDatePrecise = (date: Date) => {
 const words = post.body.split(/\s+/).filter(Boolean).length;
 const readingTime = Math.max(1, Math.ceil(words / 220));
 
-const postUrl = new URL(`/blog/${post.slug}`, "https://dineshpai.in").toString();
-const postImage = post.data.image
-  ? (post.data.image.startsWith("http") ? post.data.image : new URL(post.data.image, "https://dineshpai.in").toString())
-  : "https://dineshpai.in/static/images/dinesh_new.jpg";
+const postUrl = new URL(`/blog/${post.slug}/`, "https://dineshpai.in").toString();
+// Essays without their own image use the generated share card (npm run og)
+const card = `/static/og/blog-${post.slug}.png`;
+const shareImage = post.data.image ?? (existsSync(`public${card}`) ? card : "/static/og/home.png");
+const postImage = new URL(shareImage, "https://dineshpai.in").toString();
 
 const blogPostingSchema = {
   "@context": "https://schema.org",
@@ -46,40 +49,22 @@ const blogPostingSchema = {
   "image": postImage,
   "datePublished": post.data.date.toISOString(),
   "dateModified": post.data.date.toISOString(),
-  "author": {
-    "@type": "Person",
-    "name": post.data.author || "Dinesh Pai",
-    "url": "https://dineshpai.in",
-    "jobTitle": "Vice President of Business Analysis & Investments",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Zerodha",
-      "url": "https://zerodha.com"
-    },
-    "sameAs": [
-      "https://x.com/dineshpaii",
-      "https://www.linkedin.com/in/paidinesh1/",
-      "https://github.com/paidinesh7"
-    ]
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Dinesh Pai",
-    "url": "https://dineshpai.in"
-  },
+  "author": { "@type": "Person", "@id": PERSON_ID, "name": "Dinesh Pai", "url": "https://dineshpai.in/about/" },
+  "publisher": { "@id": PERSON_ID },
+  "inLanguage": "en-IN",
   "wordCount": words,
   "timeRequired": `PT${readingTime}M`,
   "keywords": post.data.tags || []
 };
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} image={post.data.image} showProgress={true}>
+<BaseLayout title={post.data.title} description={post.data.description} image={shareImage} type="article" publishedTime={post.data.date.toISOString()} showProgress={true}>
   <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
   <article class="post single max-w-3xl mx-auto py-2 font-serif">
 
     <!-- TOP BACK LINK -->
     <div class="font-mono text-xs uppercase tracking-wider mb-6">
-      <a href="/blog" class="text-stone-500 dark:text-stone-400 hover:text-brand-light dark:hover:text-brand-dark hover:underline inline-flex items-center gap-1">
+      <a href="/blog/" class="text-stone-500 dark:text-stone-400 hover:text-brand-light dark:hover:text-brand-dark hover:underline inline-flex items-center gap-1">
         &larr; All Essays
       </a>
     </div>
@@ -117,7 +102,7 @@ const blogPostingSchema = {
       <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-stone-300/80 dark:border-stone-800 font-serif">
         <div>
           {olderPost && (
-            <a href={`/blog/${olderPost.slug}`} class="group block space-y-1">
+            <a href={`/blog/${olderPost.slug}/`} class="group block space-y-1">
               <span class="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 block">
                 &larr; Previous Essay
               </span>
@@ -129,7 +114,7 @@ const blogPostingSchema = {
         </div>
         <div class="sm:text-right">
           {newerPost && (
-            <a href={`/blog/${newerPost.slug}`} class="group block space-y-1">
+            <a href={`/blog/${newerPost.slug}/`} class="group block space-y-1">
               <span class="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 block">
                 Next Essay &rarr;
               </span>

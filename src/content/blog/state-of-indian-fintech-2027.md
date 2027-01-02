@@ -6,7 +6,7 @@ author: dinesh
 description: "An update to my 2023 post on Indian financial services. Looking at the numbers for UPI, mutual funds, F&O, lending, and insurance as we head into 2027."
 ---
 
-Back in September 2023, right before the Cricket World Cup here in India, I wrote a post called [Indian financial services in numbers](/blog/indian-financial-service-in-numbers). The whole reason I wrote it was pretty simple. I had blanked on a couple of basic economy stats at a speaking event the month before, and I wanted one place where I could write down the market sizes for banking, debt, insurance, stock markets, and fintech.
+Back in September 2023, right before the Cricket World Cup here in India, I wrote a post called [Indian financial services in numbers](/blog/indian-financial-service-in-numbers/). The whole reason I wrote it was pretty simple. I had blanked on a couple of basic economy stats at a speaking event the month before, and I wanted one place where I could write down the market sizes for banking, debt, insurance, stock markets, and fintech.
 
 Three and a half years have passed since then. A few weeks ago, I went back and read that post again.
 
@@ -16,7 +16,7 @@ Until 2023, most of fintech in India was a distribution game. Thanks to Aadhaar,
 
 The last three years were a reality check. Between the RBI and SEBI, almost every business model built on regulatory gray areas got shut down. Today, getting someone to install an app is the easy part. Keeping your licence clean, managing credit risk when borrowers default, and actually making a profit after all costs is where the real work is.
 
-So I thought I would redo the exercise from 2023 and put the latest numbers in one place. *(I have also put the charts into a short [6-slide deck on the Data page](/data#state-of-indian-fintech-2027) if you prefer flipping through slides).*
+So I thought I would redo the exercise from 2023 and put the latest numbers in one place. *(I have also put the charts into a short [6-slide deck on the Data page](/data/#state-of-indian-fintech-2027) if you prefer flipping through slides).*
 
 ---
 

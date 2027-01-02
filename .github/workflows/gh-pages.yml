@@ -33,3 +33,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           cname: dineshpai.in
+
+      - name: Tell Bing and other IndexNow search engines
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/indexnow.mjs
